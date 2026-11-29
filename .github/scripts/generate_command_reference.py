@@ -141,15 +141,15 @@ def render(rows, release, development=None):
         if type(build) is not int or build < 1 or not re.fullmatch(r"[0-9a-f]{40}", commit):
             raise ValueError("Invalid development build provenance")
         lines[1] = "title: VotingPlugin Development Command Tables"
+        lines[3] = "published: false"
         heading = lines.index(f"# Commands & Permissions — VotingPlugin {release}")
         lines[heading:] = [
             "# Commands & Permissions — Development build",
             "",
             f"> **Development only:** These commands come from [Jenkins build #{build}]"
             f"(https://bencodez.com/job/VotingPlugin/{build}/), commit `{commit[:12]}`.",
-            "> Public releases may not include them. See the [released command tables]"
-            "(/VotingPlugin/Commands-From-Source) for stable servers.",
-            "{.is-warning}",
+            "> For a public release, see the [Commands & Permissions guide]"
+            "(https://wiki.bencodez.com/en/VotingPlugin/Commands-%26-Permissions).",
             "",
             "These tables show representative Bukkit registrations and their first permission node.",
             "Use your server's help and permission commands to confirm runtime availability.",
@@ -182,7 +182,8 @@ def render(rows, release, development=None):
         "Some administrator commands require the server console; a permission alone does not make them available in chat.",
         "",
         "For proxy administration (`/votingpluginproxy`), see",
-        "[Proxy Setups](/VotingPlugin/Proxy-Setups).",
+        "[Proxy Setups](https://wiki.bencodez.com/en/VotingPlugin/Proxy-Setups)." if development
+        else "[Proxy Setups](/VotingPlugin/Proxy-Setups).",
         "For command access on a running server, use `/av perms` or",
         "`/av permsplayer <player>`.",
         "",

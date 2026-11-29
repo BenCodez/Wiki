@@ -71,7 +71,7 @@ def generate(source, pin):
         "---",
         f"title: VotingPlugin {label} PlaceholderAPI Reference",
         "description: Generated inventory of VotingPlugin PlaceholderAPI registrations",
-        "published: true",
+        f"published: {'false' if dev else 'true'}",
         "date: 2026-11-29T00:00:00.000Z",
         "tags:",
         "editor: markdown",
@@ -88,12 +88,12 @@ def generate(source, pin):
         lines += [
             f"> **Development only:** This inventory is from [Jenkins build #{build}]"
             f"(https://bencodez.com/job/VotingPlugin/{build}/), commit `{pin['commit'][:12]}`.",
-            "> For a public release, use the [released PlaceholderAPI reference](/VotingPlugin/PlaceholderAPI-Released).",
-            "{.is-warning}",
+            "> Public releases may not support all identifiers shown here.",
             "",
         ]
     lines += [
-        "This generated inventory complements the [PlaceholderAPI guide](/VotingPlugin/PlaceHolderAPI-placeholders).",
+        "This generated inventory complements the [PlaceholderAPI guide]"
+        "(https://wiki.bencodez.com/en/VotingPlugin/PlaceHolderAPI-placeholders).",
         "Use that guide for cache modifiers, examples, and the difference between chat and other output paths.",
         "",
         "## Registered identifiers",

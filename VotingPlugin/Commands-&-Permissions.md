@@ -63,16 +63,13 @@ command-map implementation prevented VotingPlugin from releasing them. Check
 the complete warning and any command conflicts before assuming another plugin
 can claim those names.
 
-For a versioned lookup table, see the [released command tables](/VotingPlugin/Commands-From-Source).
-
 ## Generated command reference
 
 Use `/av perms` to view the sender's permissions, or `/av permsplayer <player>`
 to view a specific player's permissions. For another page, use
 `/av perms <number>` or `/av permsplayer <player> <number>`.
 
-A pipe (`|`) separates permission nodes in the command definitions shown below.
-The effective permission depends on your installed version and server settings.
+| splits permissions up, meaning it can be either one before/after the |
 
 ```
      Command
@@ -90,7 +87,7 @@ The effective permission depends on your installed version and server settings.
       Open VoteShop GUI
     /vote Shop (Text)
       VotingPlugin.Commands.Vote.Shop|VotingPlugin.Player
-      Buy the identified shop item if eligible; a successful purchase spends vote points
+      Open VoteShop GUI
     /vote URL (SiteName)
       VotingPlugin.Commands.Vote.URL.VoteSite
       Open VoteURL GUI for VoteSite

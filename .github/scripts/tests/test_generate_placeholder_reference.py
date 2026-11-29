@@ -36,8 +36,9 @@ class PlaceholderTest(unittest.TestCase):
         self.assertIn("omitted 1 registration", output)
         self.assertIn("Points &#124; coins &lt;script&gt;", output)
 
-    def test_development_is_marked_and_links_back_to_the_release(self):
+    def test_development_is_marked_and_links_to_existing_guide(self):
         output = papi.generate(self.source, {"build": 42, "commit": "a" * 40})
         self.assertIn("Development only", output)
         self.assertIn("/job/VotingPlugin/42/", output)
-        self.assertIn("/VotingPlugin/PlaceholderAPI-Released", output)
+        self.assertIn("/VotingPlugin/PlaceHolderAPI-placeholders", output)
+        self.assertIn("published: false", output)
