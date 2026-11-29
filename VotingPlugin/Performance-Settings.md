@@ -40,9 +40,12 @@ LoadTopVoter:
 MaxiumNumberOfTopVotersToLoad: 1000
 ```
 
-`LoadTopVoter` categories must be enabled for their matching top voter views
-and awards. Reducing `MaxiumNumberOfTopVotersToLoad` can limit work on servers
-with a very large user table.
+Keep the `LoadTopVoter` categories enabled for features that use those loaded
+rankings. Monthly awards are an exception when the server uses date-based
+monthly totals as its primary totals; see [top voter awards](/VotingPlugin/Special-Rewards#top-voter-awards).
+`MaxiumNumberOfTopVotersToLoad` caps the retained rankings. When awards use
+those rankings, keep enough entries for every prize position and any tied
+winners, or use `-1` to remove the cap.
 
 ## Optional processing
 
@@ -96,7 +99,7 @@ ExtraBackgroundUpdate: false
 | Setting | Guidance |
 |---|---|
 | `AlwaysUpdate` | Leave `false` so background work runs only when needed |
-| `UpdateWithPlayersOnlineOnly` | Set `true` if delayed updates while the server is empty are acceptable |
+| `UpdateWithPlayersOnlineOnly` | Leave `false` if period-end awards use loaded rankings. With `true`, an empty server can skip the refresh before the awards run. |
 | `DelayBetweenUpdates` | Uses a duration such as `3m` or `10m`; longer values reduce frequency but delay visible updates |
 | `ExtraBackgroundUpdate` | Leave `false` unless additional cross-server player checks are required |
 
