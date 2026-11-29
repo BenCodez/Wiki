@@ -8,6 +8,12 @@ from pathlib import Path
 CONSTRUCTOR = re.compile(r"new\s+(?:Player)?CommandHandler\s*\(")
 PERMISSION_VARS = {"adminPerm": "VotingPlugin.Admin", "playerPerm": "VotingPlugin.Player",
                    "modPerm": "VotingPlugin.Mod", "adminPermission": "VotingPlugin.Admin"}
+DESCRIPTION_OVERRIDES = {
+    ("/av", "MergeOfflineUUIDs (Boolean)"):
+        "Server console only. Use false to preview the offline UUID repair and true to apply it.",
+    ("/vote", "Shop (Text)"):
+        "Buy the identified shop item if eligible; a successful purchase spends vote points.",
+}
 
 
 def split_top_level(text):
@@ -81,7 +87,7 @@ def extract(source, filename, root):
         arg_match = re.fullmatch(r"new\s+String\s*\[\s*\]\s*\{(.*)\}", fields[1], re.DOTALL)
         if arg_match:
             parsed = [expression(item) for item in split_top_level(arg_match.group(1)) if item]
-            args = " ".join(item[0].replace("&", "/") for item in parsed)
+            args = " ".join(item[0].split("&", 1)[0] for item in parsed)
             dynamic = any(item[1] for item in parsed)
         else:
             args, dynamic = "<configuration-defined arguments>", True
@@ -98,14 +104,14 @@ def cell(text):
     return text.replace("|", "\\|").replace("\n", " ").replace(chr(96), "&#96;")
 
 
-def render(rows):
+def render(rows, release):
     """Generate user-facing administrator tables without implementation links."""
     visible = [row for row in rows if not row["dynamic"]]
     omitted = len(rows) - len(visible)
     marker = chr(96)
     lines = [
         "---",
-        "title: VotingPlugin Commands & Permissions (Development)",
+        f"title: VotingPlugin {release} Command Tables",
         "description: Automatically generated command and permission reference for server administrators",
         "published: true",
         "date: 2026-11-09T00:00:00.000Z",
@@ -114,13 +120,14 @@ def render(rows):
         "dateCreated: 2026-11-09T00:00:00.000Z",
         "---",
         "",
-        "# Commands & Permissions — Development",
+        f"# Commands & Permissions — VotingPlugin {release}",
         "",
-        "These command tables are automatically maintained from VotingPlugin's development",
-        "command definitions. They are intended for **server administrators**, not for",
-        "players learning how to vote. The latest stable release may have different commands.",
-        "For the released-version reference, see",
-        "[Commands & Permissions](/VotingPlugin/Commands-&-Permissions).",
+        "These tables show representative Bukkit command forms registered by this release.",
+        "Where a command has several aliases, the tables show the first form.",
+        "Parentheses indicate values to supply, without the parentheses.",
+        "The permission column shows the first registered node for each form.",
+        "Effective access can also come from inherited permissions and server settings.",
+        "See [Commands & Permissions](/VotingPlugin/Commands-&-Permissions) for setup and permission guidance.",
         "",
         "> **Availability:** Some commands depend on server settings, permissions, or",
         "> optional features. Use `/av help`, `/av perms` and `/vote help` on your server",
@@ -137,9 +144,11 @@ def render(rows):
                          key=lambda row: (row["args"].casefold(), row["permission"].casefold()))
         for row in entries:
             syntax = root + (" " + row["args"] if row["args"] else "")
+            description = DESCRIPTION_OVERRIDES.get((root, row["args"]), row["description"])
+            permission = row["permission"].split("|", 1)[0]
             lines.append("| " + marker + cell(syntax) + marker
-                         + " | " + marker + cell(row["permission"]) + marker
-                         + " | " + cell(row["description"]) + " |")
+                         + " | " + marker + cell(permission) + marker
+                         + " | " + cell(description) + " |")
         lines.append("")
     lines.extend([
         "## Optional and dynamically configured commands",
@@ -149,6 +158,7 @@ def render(rows):
         "rather than displaying Java expressions as usable commands.",
         "Commands registered through configuration, optional integrations, and",
         "other command dispatchers can also differ from these tables.",
+        "Some administrator commands require the server console; a permission alone does not make them available in chat.",
         "",
         "For proxy administration (`/votingpluginproxy`), see",
         "[Proxy Setups](/VotingPlugin/Proxy-Setups).",
@@ -159,23 +169,27 @@ def render(rows):
     return "\n".join(lines)
 
 
-def generate(loader, streak):
+def generate(loader, release, streak=None):
     boundary = loader.index("private void loadVoteCommand()")
     rows = extract(loader, "CommandLoader.java", lambda i: "/av" if i < boundary else "/vote")
-    rows += extract(streak, "VoteStreaksCommand.java", lambda i: "/vote")
+    if streak is not None:
+        rows += extract(streak, "VoteStreaksCommand.java", lambda i: "/vote")
     if len(rows) < 100:
         raise ValueError("Source format changed or too few handlers found")
-    return render(rows)
+    return render(rows, release)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--loader", required=True, type=Path)
-    parser.add_argument("--streak", required=True, type=Path)
+    parser.add_argument("--streak", type=Path)
+    parser.add_argument("--release", required=True)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    output = generate(args.loader.read_text(encoding="utf-8"),
-                      args.streak.read_text(encoding="utf-8"))
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", args.release):
+        parser.error("--release must be a stable version number")
+    output = generate(args.loader.read_text(encoding="utf-8"), args.release,
+                      args.streak.read_text(encoding="utf-8") if args.streak else None)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(output, encoding="utf-8")
 

@@ -1,4 +1,4 @@
-name: Sync VotingPlugin source command reference
+name: Check released VotingPlugin command reference
 
 on:
   workflow_dispatch:
@@ -9,60 +9,52 @@ on:
       - ".github/workflows/sync-command-reference.yml"
       - "VotingPlugin/Commands-From-Source.md"
   schedule:
-    # 18:45 in Saskatchewan (UTC-6)
     - cron: "45 0 * * *"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
-concurrency:
-  group: wiki-command-source-sync
-  cancel-in-progress: false
+env:
+  VOTINGPLUGIN_RELEASE: '7.1.1'
+  VOTINGPLUGIN_COMMIT: '39f4717f363beb1d338b353a060630eba6b60cbb'
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Test source parser
         run: python -m unittest discover -s .github/scripts/tests -p test_generate_command_reference.py -v
-      - name: Fetch source code
+      - name: Verify the checked-in reference
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/vp"
-          BASE=https://raw.githubusercontent.com/BenCodez/VotingPlugin/master/VotingPlugin/src/main/java/com/bencodez/votingplugin
-          curl -fsSL --retry 3 "$BASE/commands/CommandLoader.java" -o "$RUNNER_TEMP/vp/CommandLoader.java"
-          curl -fsSL --retry 3 "$BASE/streaks/VoteStreaksCommand.java" -o "$RUNNER_TEMP/vp/VoteStreaksCommand.java"
-      - name: Generate source documentation
-        run: |
-          python .github/scripts/generate_command_reference.py \
-            --loader "$RUNNER_TEMP/vp/CommandLoader.java" \
-            --streak "$RUNNER_TEMP/vp/VoteStreaksCommand.java" \
-            --output VotingPlugin/Commands-From-Source.md
-      - name: Propose update only if changed
-        if: github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if git diff --quiet -- VotingPlugin/Commands-From-Source.md; then
-            echo "No changes in command registrations"
-            exit 0
+          repo=https://github.com/BenCodez/VotingPlugin.git
+          ref="refs/tags/$VOTINGPLUGIN_RELEASE"
+          refs=$(git ls-remote --exit-code "$repo" "$ref" "$ref^{}")
+          actual=$(awk -v ref="$ref" '$2 == ref { tag=$1 } $2 == ref "^{}" { target=$1 } END { print target ? target : tag }' <<< "$refs")
+          if [[ "$actual" != "$VOTINGPLUGIN_COMMIT" ]]; then
+            echo "::error::The configured VotingPlugin tag does not resolve to the pinned commit."
+            exit 1
           fi
-          BRANCH=automation/votingplugin-command-source
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" || true
-          git checkout -B "$BRANCH"
-          git add VotingPlugin/Commands-From-Source.md
-          git commit -m "docs: update source-derived command reference"
-          git push --force-with-lease origin HEAD:refs/heads/"$BRANCH"
-          if ! gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length > 0' | grep -qx true; then
-            gh pr create --base main --head "$BRANCH" \
-              --title "docs: update command handlers from VotingPlugin source" \
-              --body "Generated from VotingPlugin master Java CommandHandler definitions; please review dynamic registrations and feature gates."
+          curl -fsSL --retry 3 "https://api.github.com/repos/BenCodez/VotingPlugin/releases/tags/$VOTINGPLUGIN_RELEASE" \
+            | jq -e --arg tag "$VOTINGPLUGIN_RELEASE" '.tag_name == $tag and (.prerelease | not) and (.draft | not)' >/dev/null
+          URL="https://raw.githubusercontent.com/BenCodez/VotingPlugin/$VOTINGPLUGIN_COMMIT/VotingPlugin/src/main/java/com/bencodez/votingplugin/commands/CommandLoader.java"
+          curl -fsSL --retry 3 "$URL" -o "$RUNNER_TEMP/CommandLoader.java"
+          python .github/scripts/generate_command_reference.py \
+            --loader "$RUNNER_TEMP/CommandLoader.java" \
+            --release "$VOTINGPLUGIN_RELEASE" \
+            --output "$RUNNER_TEMP/Commands-From-Source.md"
+          diff -u VotingPlugin/Commands-From-Source.md "$RUNNER_TEMP/Commands-From-Source.md"
+      - name: Check for a newer public release
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          release=$(curl -fsSL --retry 3 https://api.github.com/repos/BenCodez/VotingPlugin/releases/latest | jq -er .tag_name)
+          if [[ "$release" != "$VOTINGPLUGIN_RELEASE" ]]; then
+            echo "::warning::A different public VotingPlugin release is available. Verify its commands and update the pinned release and commit in a draft PR."
           fi

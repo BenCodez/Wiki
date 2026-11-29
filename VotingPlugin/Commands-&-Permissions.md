@@ -63,7 +63,7 @@ command-map implementation prevented VotingPlugin from releasing them. Check
 the complete warning and any command conflicts before assuming another plugin
 can claim those names.
 
-> **Development commands:** The [source-derived command reference](/VotingPlugin/Commands-From-Source) is automatically generated from VotingPlugin's Java `CommandHandler` definitions, without adding a runtime exporter.
+For a versioned lookup table, see the [released command tables](/VotingPlugin/Commands-From-Source).
 
 ## Generated command reference
 
