@@ -39,7 +39,7 @@ Start Codex with both variables available. Run `codex mcp list` to confirm the e
 
 ## Review and apply a vote-site change
 
-1. Give Codex the exact backend node ID and the case-sensitive key under `VoteSites`. Ask it to read the current site and preview the intended change. This guided workflow targets one backend and the main `VoteSites.yml`. The existing and proposed vote URLs must use HTTP or HTTPS without embedded credentials, a query string, or a fragment. Use the existing administrator workflow for split files or sites with URLs that need those components.
+1. Give Codex the exact backend node ID and the case-sensitive key under `VoteSites`. Ask it to read the current site and preview the intended change. The key must be 1–64 characters and contain only ASCII letters, digits, underscores, or hyphens. This guided workflow targets one backend and the main `VoteSites.yml`. The existing and proposed vote URLs must use HTTP or HTTPS without embedded credentials, a query string, or a fragment. Use the existing administrator workflow for split files, keys outside this format, or sites with URLs that need those components.
 2. Sign in to Control and open the returned review path or select **Activity → Review agent preview**. Check the target, the current and proposed values, and all changed paths. The guided preset proposes `DisplayItem.Amount: 1`. If you need to keep a different amount, use the existing administrator workflow.
 3. Approve the preview in the browser only if the changes match your intent. Watch the operation until it reports a final result. If the file or node session changed, or the grant expired, obtain a fresh eligible preview and review it again.
 
@@ -49,6 +49,7 @@ Start Codex with both variables available. Run `codex mcp list` to confirm the e
 | --- | --- |
 | Codex lists the MCP entry but cannot list nodes | Check that MCP management is enabled, the client inherited both environment variables, and the grant has not expired or been invalidated by a Control restart. |
 | Codex can see other nodes but cannot preview on the target | Check the exact node ID, accepted backend capabilities, and the grant's scope and actions. A proxy grant does not automatically add newly reported backends. |
+| Reading the site reports `DIFF_UNAVAILABLE` | The guided workflow refuses existing fields it cannot review, such as a legacy numeric `VoteDelay: 24`. Use the Full YAML editor or edit the file manually if the site's current values need to be preserved. |
 | The review is gone or cannot be approved | Check whether the grant was revoked or expired, or the underlying preview became stale. Request a new preview after correcting the cause. |
 
 When finished, revoke the grant in **Access → Agent access**. Turning off MCP management there revokes all grants and blocks approval of their pending previews. Work you already approved can still complete. To use MCP again, enable it and issue a fresh grant.
