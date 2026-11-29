@@ -16,6 +16,7 @@ class PlaceholderTest(unittest.TestCase):
           placeholders.add(new PlaceHolder<User>("Last_" + voteSite.getKey()) {});
           placeholders.add(new CalculatingPlaceholder<User>("Next_" + voteSite.getKey()) {});
           placeholders.add(new PlaceHolder<User>("Total_" + top.toString()) {});
+          placeholders.add(platformOwnedWithOfflineWorkerFallback(new PlaceHolder<User>("SitesAvailable") {}.withDescription("Site count")));
           nonPlayerPlaceholders.add(new NonPlayerPlaceHolder<User>("Top_All_") {}.useStartsWith());
           placeholders.add(new PlaceHolder<User>("Unknown_" + resolve()) {});
         """
@@ -26,6 +27,7 @@ class PlaceholderTest(unittest.TestCase):
         self.assertIn("`%votingplugin_last_<site>%`", output)
         self.assertIn("`%votingplugin_next_<site>%`", output)
         self.assertIn("`%votingplugin_total_<period>%` | Period family", output)
+        self.assertIn("`%votingplugin_sitesavailable%` | Exact identifier | Site count", output)
         self.assertIn("`votingplugin_top_all_` | Prefix", output)
         self.assertNotIn("%votingplugin_top_all_%", output)
         self.assertNotIn("commented", output.lower())

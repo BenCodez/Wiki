@@ -147,11 +147,13 @@ def prepare(track, root, getter: Callable = fetch):
     return pin
 
 
-def verify(track, root, getter: Callable = fetch, check_build=False):
+def verify(track, root, getter: Callable = fetch, check_build=False, allow_legacy_development=False):
     manifest = root / ".github" / "command-reference" / f"{track}.json"
     page = root / PAGES[track]
     placeholders = root / PLACEHOLDER_PAGES[track]
     if track == "development" and not any(item.exists() for item in (manifest, page, placeholders)):
+        if check_build:
+            raise ValueError("The pinned development snapshot was removed")
         return
     pin = json.loads(manifest.read_text())
     if track == "release":
@@ -164,6 +166,9 @@ def verify(track, root, getter: Callable = fetch, check_build=False):
         verify_build(pin, getter)
     if page.read_text() != render_page(track, pin, getter):
         raise ValueError(f"{page} does not match the pinned source")
+    if track == "development" and allow_legacy_development and not check_build and not placeholders.exists():
+        # A previously merged command-only snapshot is completed by the next proposal.
+        return
     if placeholders.read_text() != render_placeholder_page(pin, getter):
         raise ValueError(f"{placeholders} does not match the pinned source")
 
@@ -174,9 +179,12 @@ def main():
     parser.add_argument("track", choices=PAGES)
     parser.add_argument("--check-build", action="store_true",
                         help="Validate a changed development pin against its numbered Jenkins build")
+    parser.add_argument("--allow-legacy-development", action="store_true",
+                        help="Allow a dev pin from a base containing only command documentation")
     args = parser.parse_args()
     if args.action == "verify":
-        verify(args.track, Path("."), check_build=args.check_build)
+        verify(args.track, Path("."), check_build=args.check_build,
+               allow_legacy_development=args.allow_legacy_development)
     else:
         pin = prepare(args.track, Path("."))
         if pin:

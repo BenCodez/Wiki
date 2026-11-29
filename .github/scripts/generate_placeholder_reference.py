@@ -7,6 +7,7 @@ from generate_command_reference import constructor_body, split_top_level
 
 REGISTRATION = re.compile(r"\b(?:nonPlayerPlaceholders|placeholders)\s*\.add\s*\(")
 CONSTRUCTOR = re.compile(r"new\s+(?:(?:NonPlayer)?PlaceHolder|CalculatingPlaceholder)\s*<[^>]*>\s*\(")
+EXECUTION_WRAPPER = re.compile(r"platformOwnedWithOfflineWorkerFallback\s*\(")
 JAVA_TOKEN = re.compile(r"""(?P<literal>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|/\*[\s\S]*?\*/|//[^\r\n]*""")
 DESCRIPTION = re.compile(r'\.withDescription\(\s*("(?:\\.|[^"\\])*")\s*\)')
 FAMILIES = {"voteSite.getKey()": "<site>", "groupId": "<group>", "identifier": "<item>",
@@ -19,6 +20,9 @@ def registrations(source):
     omitted = 0
     for hit in REGISTRATION.finditer(source):
         entry = constructor_body(source, hit.end() - 1).strip()
+        wrapper = EXECUTION_WRAPPER.match(entry)
+        if wrapper:
+            entry = constructor_body(entry, wrapper.end() - 1).strip()
         found = CONSTRUCTOR.match(entry)
         if not found:
             omitted += 1

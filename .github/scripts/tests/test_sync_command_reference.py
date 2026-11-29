@@ -37,3 +37,21 @@ class SyncTest(unittest.TestCase):
         content = "\n## Administrator commands\n| Command |\n"
         self.assertTrue(sync.compare_development("Build 42" + content, "Build 43" + content))
         self.assertFalse(sync.compare_development("Build 42" + content, "Build 43" + content + "New row\n"))
+
+    def test_command_only_development_requires_explicit_migration(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            manifest = root / ".github/command-reference/development.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(json.dumps({"build": 42, "commit": SHA}))
+            page = root / sync.PAGES["development"]
+            page.parent.mkdir()
+            page.write_text("Existing command snapshot")
+            with patch.object(sync, "render_page", return_value=page.read_text()):
+                sync.verify("development", root, allow_legacy_development=True)
+                with self.assertRaises(FileNotFoundError):
+                    sync.verify("development", root)
+            manifest.unlink()
+            page.unlink()
+            with self.assertRaisesRegex(ValueError, "snapshot was removed"):
+                sync.verify("development", root, check_build=True)

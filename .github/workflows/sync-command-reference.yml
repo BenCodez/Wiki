@@ -41,6 +41,9 @@ jobs:
           if [[ -n "$BASE_SHA" ]] && ! git diff --quiet "$BASE_SHA" HEAD -- .github/command-reference/development.json; then
             flags+=(--check-build)
           fi
+          if ! git cat-file -e "${BASE_SHA:-HEAD}:VotingPlugin/PlaceholderAPI-Development.md"; then
+            flags+=(--allow-legacy-development)
+          fi
           python .github/scripts/sync_command_reference.py verify development "${flags[@]}"
 
   propose:
@@ -87,7 +90,9 @@ jobs:
         run: |
           set -euo pipefail
           prefix="automation/votingplugin-reference-$TRACK-"
-          branch="$prefix$UPSTREAM_REFERENCE"
+          # Keep detecting older open drafts, but allow the expanded inventory
+          # to propose a snapshot for an already-reviewed command-only build.
+          branch="$prefix$UPSTREAM_REFERENCE-papi"
           open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --limit 100 --json headRefName,headRepositoryOwner,url)
           existing=$(jq -r --arg prefix "$prefix" --arg owner "$GITHUB_REPOSITORY_OWNER" '.[] | select(.headRepositoryOwner.login == $owner and (.headRefName | startswith($prefix))) | .url' <<< "$open_prs")
           if [[ -n "$existing" ]]; then
