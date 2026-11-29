@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Source-only command reference generator. Does not load or modify VotingPlugin."""
 import argparse
+import html
 import json
 import re
 from pathlib import Path
@@ -104,7 +105,7 @@ def cell(text):
     return text.replace("|", "\\|").replace("\n", " ").replace(chr(96), "&#96;")
 
 
-def render(rows, release):
+def render(rows, release, development=None):
     """Generate user-facing administrator tables without implementation links."""
     visible = [row for row in rows if not row["dynamic"]]
     omitted = len(rows) - len(visible)
@@ -135,6 +136,25 @@ def render(rows, release):
         "{.is-info}",
         "",
     ]
+    if development is not None:
+        build, commit = development
+        if type(build) is not int or build < 1 or not re.fullmatch(r"[0-9a-f]{40}", commit):
+            raise ValueError("Invalid development build provenance")
+        lines[1] = "title: VotingPlugin Development Command Tables"
+        heading = lines.index(f"# Commands & Permissions — VotingPlugin {release}")
+        lines[heading:] = [
+            "# Commands & Permissions — Development build",
+            "",
+            f"> **Development only:** These commands come from [Jenkins build #{build}]"
+            f"(https://bencodez.com/job/VotingPlugin/{build}/), commit `{commit[:12]}`.",
+            "> Public releases may not include them. See the [released command tables]"
+            "(/VotingPlugin/Commands-From-Source) for stable servers.",
+            "{.is-warning}",
+            "",
+            "These tables show representative Bukkit registrations and their first permission node.",
+            "Use your server's help and permission commands to confirm runtime availability.",
+            "",
+        ]
     for root, heading in (("/av", "Administrator commands (`/av`)"),
                           ("/vote", "Voting commands (`/vote`)")):
         lines.extend(["## " + heading, "",
@@ -148,7 +168,8 @@ def render(rows, release):
             permission = row["permission"].split("|", 1)[0]
             lines.append("| " + marker + cell(syntax) + marker
                          + " | " + marker + cell(permission) + marker
-                         + " | " + cell(description) + " |")
+                         + " | " + cell(html.escape(description, quote=False)
+                                         .replace("[", "&#91;").replace("]", "&#93;")) + " |")
         lines.append("")
     lines.extend([
         "## Optional and dynamically configured commands",
@@ -169,14 +190,14 @@ def render(rows, release):
     return "\n".join(lines)
 
 
-def generate(loader, release, streak=None):
+def generate(loader, release, streak=None, development=None):
     boundary = loader.index("private void loadVoteCommand()")
     rows = extract(loader, "CommandLoader.java", lambda i: "/av" if i < boundary else "/vote")
     if streak is not None:
         rows += extract(streak, "VoteStreaksCommand.java", lambda i: "/vote")
     if len(rows) < 100:
         raise ValueError("Source format changed or too few handlers found")
-    return render(rows, release)
+    return render(rows, release, development)
 
 
 def main():

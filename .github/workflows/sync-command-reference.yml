@@ -1,22 +1,19 @@
-name: Check released VotingPlugin command reference
+name: Sync VotingPlugin command reference
 
 on:
   workflow_dispatch:
   pull_request:
     paths:
-      - ".github/scripts/generate_command_reference.py"
-      - ".github/scripts/tests/test_generate_command_reference.py"
+      - ".github/command-reference/**"
+      - ".github/scripts/*command_reference.py"
+      - ".github/scripts/tests/*command_reference.py"
       - ".github/workflows/sync-command-reference.yml"
-      - "VotingPlugin/Commands-From-Source.md"
+      - "VotingPlugin/Commands-*.md"
   schedule:
     - cron: "45 0 * * *"
 
 permissions:
   contents: read
-
-env:
-  VOTINGPLUGIN_RELEASE: '7.1.1'
-  VOTINGPLUGIN_COMMIT: '39f4717f363beb1d338b353a060630eba6b60cbb'
 
 jobs:
   sync:
@@ -24,37 +21,107 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - name: Test source parser
-        run: python -m unittest discover -s .github/scripts/tests -p test_generate_command_reference.py -v
-      - name: Verify the checked-in reference
+      - name: Verify both checked-in references
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          repo=https://github.com/BenCodez/VotingPlugin.git
-          ref="refs/tags/$VOTINGPLUGIN_RELEASE"
-          refs=$(git ls-remote --exit-code "$repo" "$ref" "$ref^{}")
-          actual=$(awk -v ref="$ref" '$2 == ref { tag=$1 } $2 == ref "^{}" { target=$1 } END { print target ? target : tag }' <<< "$refs")
-          if [[ "$actual" != "$VOTINGPLUGIN_COMMIT" ]]; then
-            echo "::error::The configured VotingPlugin tag does not resolve to the pinned commit."
-            exit 1
+          python -m unittest discover -s .github/scripts/tests
+          python .github/scripts/sync_command_reference.py verify release
+          flags=()
+          if [[ -n "$BASE_SHA" ]] && ! git diff --quiet "$BASE_SHA" HEAD -- .github/command-reference/development.json; then
+            flags+=(--check-build)
           fi
-          curl -fsSL --retry 3 "https://api.github.com/repos/BenCodez/VotingPlugin/releases/tags/$VOTINGPLUGIN_RELEASE" \
-            | jq -e --arg tag "$VOTINGPLUGIN_RELEASE" '.tag_name == $tag and (.prerelease | not) and (.draft | not)' >/dev/null
-          URL="https://raw.githubusercontent.com/BenCodez/VotingPlugin/$VOTINGPLUGIN_COMMIT/VotingPlugin/src/main/java/com/bencodez/votingplugin/commands/CommandLoader.java"
-          curl -fsSL --retry 3 "$URL" -o "$RUNNER_TEMP/CommandLoader.java"
-          python .github/scripts/generate_command_reference.py \
-            --loader "$RUNNER_TEMP/CommandLoader.java" \
-            --release "$VOTINGPLUGIN_RELEASE" \
-            --output "$RUNNER_TEMP/Commands-From-Source.md"
-          diff -u VotingPlugin/Commands-From-Source.md "$RUNNER_TEMP/Commands-From-Source.md"
-      - name: Check for a newer public release
-        if: github.event_name != 'pull_request'
+          python .github/scripts/sync_command_reference.py verify development "${flags[@]}"
+
+  propose:
+    if: github.repository == 'BenCodez/Wiki' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [release, development]
+    concurrency:
+      group: wiki-command-reference-${{ matrix.track }}
+      cancel-in-progress: false
+    env:
+      TRACK: ${{ matrix.track }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - id: prepare
+        name: Prepare and validate documentation
         run: |
           set -euo pipefail
-          release=$(curl -fsSL --retry 3 https://api.github.com/repos/BenCodez/VotingPlugin/releases/latest | jq -er .tag_name)
-          if [[ "$release" != "$VOTINGPLUGIN_RELEASE" ]]; then
-            echo "::warning::A different public VotingPlugin release is available. Verify its commands and update the pinned release and commit in a draft PR."
+          version=$(python .github/scripts/sync_command_reference.py prepare "$TRACK")
+          if [[ -z "$version" ]]; then
+            echo "No reference update needed."
+            exit 0
           fi
+          python -m unittest discover -s .github/scripts/tests
+          python .github/scripts/validate_wiki.py --all
+          git diff --check
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Open a draft if no update is awaiting review
+        if: steps.prepare.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_REFERENCE: ${{ steps.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          prefix="automation/votingplugin-reference-$TRACK-"
+          branch="$prefix$UPSTREAM_REFERENCE"
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --limit 100 --json headRefName,headRepositoryOwner,url)
+          existing=$(jq -r --arg prefix "$prefix" --arg owner "$GITHUB_REPOSITORY_OWNER" '.[] | select(.headRepositoryOwner.login == $owner and (.headRefName | startswith($prefix))) | .url' <<< "$open_prs")
+          if [[ -n "$existing" ]]; then
+            echo "An update for this track is already open: $existing"
+            exit 0
+          fi
+          previous=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --state all --json number --jq 'length')
+          if [[ "$previous" != 0 ]]; then
+            echo "An update for this exact release or build has already been reviewed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ".github/command-reference/$TRACK.json" VotingPlugin/Commands-*.md
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs: update $TRACK command reference"
+          gh auth setup-git
+          if [[ -n "$(git ls-remote origin "refs/heads/$branch")" ]]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            if ! git diff --quiet HEAD FETCH_HEAD; then
+              echo "::error::The update branch already exists with different content; refusing to overwrite it."
+              exit 1
+            fi
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          provenance=$(jq -r .commit ".github/command-reference/$TRACK.json")
+          if [[ "$TRACK" == release ]]; then
+            summary="Regenerates the released command tables from VotingPlugin $UPSTREAM_REFERENCE at $provenance."
+          else
+            summary="Updates the separate development-only command tables from Jenkins build #$UPSTREAM_REFERENCE at $provenance. Keep these instructions separate from the public-release reference."
+          fi
+          body="$RUNNER_TEMP/command-reference-pr.md"
+          {
+            printf '%s\n\n' "$summary"
+            printf '%s\n\n' 'Automated documentation proposal. Source validation passed before opening this draft. Review the generated differences and approve the PR workflows if GitHub asks before running the checks.'
+            printf '%s\n' 'AI disclosure: This content was written with assistance from ChatGPT.'
+          } > "$body"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --draft \
+            --title "docs: sync $TRACK commands ($UPSTREAM_REFERENCE)" --body-file "$body"
