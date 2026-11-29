@@ -14,6 +14,7 @@ SOURCE = "https://raw.githubusercontent.com/BenCodez/VotingPlugin"
 JAVA = "VotingPlugin/src/main/java/com/bencodez/votingplugin"
 JENKINS = "https://bencodez.com/job/VotingPlugin"
 BUILD_FIELDS = "?tree=number,result,building,actions%5BlastBuiltRevision%5BSHA1%5D%5D"
+PAGES = ("Commands-Development.md", "PlaceholderAPI-Development.md")
 
 
 def fetch(url):
@@ -70,11 +71,31 @@ def snapshot(output: Path, getter: Callable = fetch):
     return pin["build"]
 
 
+def stage_pages(snapshot_dir: Path, wiki: Path):
+    # Read and check all expected pages before changing any wiki file.
+    pages = {}
+    for name in PAGES:
+        original = (snapshot_dir / name).read_text(encoding="utf-8")
+        front, separator, body = original[4:].partition("\n---\n")
+        if (not original.startswith("---\n") or not separator
+                or "\npublished: false\n" not in front + "\n"
+                or "> **Development only:**" not in body):
+            raise ValueError(f"Invalid generated development page: {name}")
+        pages[name] = "---\n" + front.replace("\npublished: false", "\npublished: true", 1) + separator + body
+    for name, content in pages.items():
+        (wiki / name).write_text(content, encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output-directory", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output-directory", type=Path)
+    mode.add_argument("--stage-pages-from", type=Path, help="Stage only the fixed development pages in VotingPlugin/")
     args = parser.parse_args()
-    print(snapshot(args.output_directory))
+    if args.stage_pages_from:
+        stage_pages(args.stage_pages_from, Path("VotingPlugin"))
+    else:
+        print(snapshot(args.output_directory))
 
 
 if __name__ == "__main__":

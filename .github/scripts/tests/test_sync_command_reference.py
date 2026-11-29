@@ -49,3 +49,27 @@ class SyncTest(unittest.TestCase):
             self.assertIn("%votingplugin_p0%", (output / "PlaceholderAPI-Development.md").read_text())
             self.assertEqual(page.read_text(), "existing wiki page")
         self.assertTrue(all(SHA in url for url in urls[2:]))
+
+    def test_stage_replaces_exactly_two_development_pages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            wiki, artifact = root / "wiki", root / "artifact"
+            wiki.mkdir()
+            artifact.mkdir()
+            page = "---\ntitle: Development\npublished: false\n---\n> **Development only:** build 42\n"
+            (artifact / "Commands-Development.md").write_text(page)
+            (artifact / "PlaceholderAPI-Development.md").write_text(page)
+            (artifact / "Commands-&-Permissions.md").write_text("unexpected replacement")
+            regular = wiki / "Commands-&-Permissions.md"
+            regular.write_text("regular guide")
+            sync.stage_pages(artifact, wiki)
+            self.assertEqual(regular.read_text(), "regular guide")
+            self.assertEqual((wiki / "Commands-Development.md").read_text(), page.replace("false", "true"))
+            self.assertEqual((wiki / "PlaceholderAPI-Development.md").read_text(), page.replace("false", "true"))
+            self.assertEqual(len(list(wiki.iterdir())), 3)
+
+            (artifact / "Commands-Development.md").write_text(page.replace("42", "43"))
+            (artifact / "PlaceholderAPI-Development.md").unlink()
+            with self.assertRaises(FileNotFoundError):
+                sync.stage_pages(artifact, wiki)
+            self.assertIn("build 42", (wiki / "Commands-Development.md").read_text())

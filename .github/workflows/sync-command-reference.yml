@@ -16,9 +16,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: wiki-development-reference-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.snapshot.outputs.build }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -42,3 +48,58 @@ jobs:
           path: ${{ runner.temp }}/votingplugin-development-reference/
           if-no-files-found: error
           retention-days: 14
+      - name: Validate generated wiki pages
+        run: |
+          set -euo pipefail
+          python .github/scripts/sync_command_reference.py --stage-pages-from "$RUNNER_TEMP/votingplugin-development-reference"
+          python .github/scripts/validate_wiki.py --all
+
+  publish:
+    if: github.repository == 'BenCodez/Wiki' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: sync
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v8
+        with:
+          name: votingplugin-development-reference-${{ needs.sync.outputs.build }}
+          path: ${{ runner.temp }}/votingplugin-development-reference/
+      - name: Update only the generated development pages
+        run: |
+          set -euo pipefail
+          python .github/scripts/sync_command_reference.py --stage-pages-from "$RUNNER_TEMP/votingplugin-development-reference"
+          python .github/scripts/validate_wiki.py --all
+          git add -- VotingPlugin/Commands-Development.md VotingPlugin/PlaceholderAPI-Development.md
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -m "docs: refresh VotingPlugin development references"
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Refresh publication mirrors when needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          failed=0
+          for workflow in deploy-pages.yml mirror-to-votingplugin-wiki.yml; do
+            if ! covered=$(gh run list --workflow "$workflow" --branch main --commit "$sha" --limit 20 \
+              --json status,conclusion --jq 'any(.[]; .conclusion == "success" or .status != "completed")'); then
+              failed=1
+              continue
+            fi
+            if [[ "$covered" == false ]] && ! gh workflow run "$workflow" --ref main; then
+              failed=1
+            fi
+          done
+          exit "$failed"
