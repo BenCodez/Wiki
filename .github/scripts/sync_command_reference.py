@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a downloadable command snapshot from a successful Jenkins build."""
+"""Generate command and PlaceholderAPI snapshots from a successful Jenkins build."""
 import argparse
 from collections.abc import Callable
 import json
@@ -8,12 +8,13 @@ import re
 from urllib.request import Request, urlopen
 
 from generate_command_reference import generate
+from generate_placeholder_reference import generate as generate_placeholders
 
 SOURCE = "https://raw.githubusercontent.com/BenCodez/VotingPlugin"
 JAVA = "VotingPlugin/src/main/java/com/bencodez/votingplugin"
 JENKINS = "https://bencodez.com/job/VotingPlugin"
 BUILD_FIELDS = "?tree=number,result,building,actions%5BlastBuiltRevision%5BSHA1%5D%5D"
-PAGES = ("Commands-Development.md",)
+PAGES = ("Commands-Development.md", "PlaceholderAPI-Development.md")
 
 
 def fetch(url):
@@ -62,8 +63,10 @@ def snapshot(output: Path, getter: Callable = fetch):
     pin = latest_build(getter)
     base = f"{SOURCE}/{pin['commit']}/{JAVA}"
     commands = render_commands(base, pin, getter)
+    placeholders = generate_placeholders(getter(f"{base}/placeholders/PlaceHolders.java"), pin)
     output.mkdir(parents=True, exist_ok=True)
     (output / "Commands-Development.md").write_text(commands, encoding="utf-8")
+    (output / "PlaceholderAPI-Development.md").write_text(placeholders, encoding="utf-8")
     (output / "development.json").write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8")
     return pin["build"]
 

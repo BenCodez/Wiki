@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/scripts/*command_reference.py"
       - ".github/scripts/tests/*command_reference.py"
+      - ".github/scripts/*placeholder_reference.py"
+      - ".github/scripts/tests/*placeholder_reference.py"
       - ".github/workflows/sync-command-reference.yml"
   schedule:
     # Daily at 18:45 Saskatchewan time (UTC−06:00).
@@ -75,7 +77,7 @@ jobs:
           set -euo pipefail
           python .github/scripts/sync_command_reference.py --stage-pages-from "$RUNNER_TEMP/votingplugin-development-reference"
           python .github/scripts/validate_wiki.py --all
-          git add -- VotingPlugin/Commands-Development.md
+          git add -- VotingPlugin/Commands-Development.md VotingPlugin/PlaceholderAPI-Development.md
           git diff --cached --check
           if ! git diff --cached --quiet; then
             git -c user.name="github-actions[bot]" \
