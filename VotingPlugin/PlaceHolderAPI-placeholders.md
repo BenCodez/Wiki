@@ -10,6 +10,8 @@ dateCreated: 2025-08-30T22:18:20.126Z
 
 # 🧩 PlaceholderAPI Support
 
+See the [released PlaceholderAPI reference](/VotingPlugin/PlaceholderAPI-Released) for generated identifiers.
+
 VotingPlugin provides full **PlaceholderAPI** integration for use in other plugins (scoreboards, menus, holograms, etc.).  
 Install **PlaceholderAPI** and then install the VotingPlugin expansion.
 

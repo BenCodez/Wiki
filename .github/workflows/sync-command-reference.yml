@@ -1,4 +1,4 @@
-name: Sync VotingPlugin command reference
+name: Sync VotingPlugin command and PlaceholderAPI references
 
 on:
   workflow_dispatch:
@@ -7,8 +7,12 @@ on:
       - ".github/command-reference/**"
       - ".github/scripts/*command_reference.py"
       - ".github/scripts/tests/*command_reference.py"
+      - ".github/scripts/*placeholder_reference.py"
+      - ".github/scripts/tests/*placeholder_reference.py"
       - ".github/workflows/sync-command-reference.yml"
       - "VotingPlugin/Commands-*.md"
+      - "VotingPlugin/PlaceholderAPI-*.md"
+      - "VotingPlugin/PlaceHolderAPI-placeholders.md"
   schedule:
     - cron: "45 0 * * *"
 
@@ -97,10 +101,11 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ".github/command-reference/$TRACK.json" VotingPlugin/Commands-*.md
+          git add ".github/command-reference/$TRACK.json" VotingPlugin/Commands-*.md \
+            VotingPlugin/PlaceholderAPI-*.md VotingPlugin/PlaceHolderAPI-placeholders.md
           git diff --cached --check
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "docs: update $TRACK command reference"
+          git commit -m "docs: update $TRACK command and PlaceholderAPI references"
           gh auth setup-git
           if [[ -n "$(git ls-remote origin "refs/heads/$branch")" ]]; then
             git fetch --no-tags origin "refs/heads/$branch"
@@ -113,9 +118,9 @@ jobs:
           fi
           provenance=$(jq -r .commit ".github/command-reference/$TRACK.json")
           if [[ "$TRACK" == release ]]; then
-            summary="Regenerates the released command tables from VotingPlugin $UPSTREAM_REFERENCE at $provenance."
+            summary="Regenerates the released command and PlaceholderAPI references from VotingPlugin $UPSTREAM_REFERENCE at $provenance."
           else
-            summary="Updates the separate development-only command tables from Jenkins build #$UPSTREAM_REFERENCE at $provenance. Keep these instructions separate from the public-release reference."
+            summary="Updates the separate development-only command and PlaceholderAPI references from Jenkins build #$UPSTREAM_REFERENCE at $provenance. Keep these instructions separate from the public-release reference."
           fi
           body="$RUNNER_TEMP/command-reference-pr.md"
           {
@@ -124,4 +129,4 @@ jobs:
             printf '%s\n' 'AI disclosure: This content was written with assistance from ChatGPT.'
           } > "$body"
           gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --draft \
-            --title "docs: sync $TRACK commands ($UPSTREAM_REFERENCE)" --body-file "$body"
+            --title "docs: sync $TRACK commands and PlaceholderAPI ($UPSTREAM_REFERENCE)" --body-file "$body"

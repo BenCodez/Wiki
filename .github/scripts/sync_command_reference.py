@@ -9,6 +9,7 @@ import subprocess
 from urllib.request import Request, urlopen
 
 from generate_command_reference import generate
+from generate_placeholder_reference import generate as generate_placeholders
 
 GITHUB = "https://api.github.com/repos/BenCodez/VotingPlugin"
 SOURCE = "https://raw.githubusercontent.com/BenCodez/VotingPlugin"
@@ -19,8 +20,14 @@ PAGES = {
     "release": "VotingPlugin/Commands-From-Source.md",
     "development": "VotingPlugin/Commands-Development.md",
 }
+PLACEHOLDER_PAGES = {
+    "release": "VotingPlugin/PlaceholderAPI-Released.md",
+    "development": "VotingPlugin/PlaceholderAPI-Development.md",
+}
 LINK = "Development users can see the [development build command tables](/VotingPlugin/Commands-Development)."
 ANCHOR = "For a versioned lookup table, see the [released command tables](/VotingPlugin/Commands-From-Source)."
+PAPI_ANCHOR = "See the [released PlaceholderAPI reference](/VotingPlugin/PlaceholderAPI-Released) for generated identifiers."
+PAPI_LINK = "Development users can see the [development PlaceholderAPI reference](/VotingPlugin/PlaceholderAPI-Development)."
 
 
 def fetch(url):
@@ -84,15 +91,33 @@ def render_page(track, pin, getter: Callable = fetch):
     return generate(loader, pin.get("version", ""), streak, development)
 
 
-def compare_development(old, new):
+def render_placeholder_page(pin, getter: Callable = fetch):
+    commit = require_sha(pin["commit"])
+    source = getter(f"{SOURCE}/{commit}/{JAVA}/placeholders/PlaceHolders.java")
+    if len(source) > 2_000_000:
+        raise ValueError("Unexpected placeholder source size")
+    return generate_placeholders(source, pin)
+
+
+def compare_development(old, new, heading="## Administrator commands"):
     # Ignore Jenkins provenance when none of the documented commands changed.
-    heading = "## Administrator commands"
-    return old.partition(heading)[2] == new.partition(heading)[2]
+    old_body, new_body = old.partition(heading), new.partition(heading)
+    return bool(old_body[1] and new_body[1]) and old_body[2] == new_body[2]
+
+
+def add_link(index, anchor, link):
+    text = index.read_text()
+    if link in text:
+        return
+    if text.count(anchor) != 1:
+        raise ValueError("Could not locate the reference landing link: " + str(index))
+    index.write_text(text.replace(anchor, anchor + "\n\n" + link))
 
 
 def prepare(track, root, getter: Callable = fetch):
     manifest = root / ".github" / "command-reference" / f"{track}.json"
     page = root / PAGES[track]
+    placeholders = root / PLACEHOLDER_PAGES[track]
     if track == "release":
         tag = check_release(json.loads(getter(f"{GITHUB}/releases/latest")))
         pin = {"version": tag, "commit": resolve_release(tag)}
@@ -100,32 +125,33 @@ def prepare(track, root, getter: Callable = fetch):
         pin = parse_build(json.loads(getter(f"{JENKINS}/lastStableBuild/api/json{BUILD_FIELDS}")))
 
     old = json.loads(manifest.read_text()) if manifest.exists() else None
-    if old == pin and page.exists():
+    if old == pin and page.exists() and placeholders.exists():
         return None
-    if track == "development" and old and pin["build"] <= old["build"]:
+    if track == "development" and old and pin != old and pin["build"] <= old["build"]:
         raise ValueError("Jenkins returned an older or changed build; refusing to replace the published snapshot")
 
     rendered = render_page(track, pin, getter)
-    if track == "development" and page.exists() and compare_development(page.read_text(), rendered):
+    rendered_placeholders = render_placeholder_page(pin, getter)
+    if (track == "development" and page.exists() and placeholders.exists()
+            and compare_development(page.read_text(), rendered)
+            and compare_development(placeholders.read_text(), rendered_placeholders, "## Registered identifiers")):
         return None
     if track == "development":
         verify_build(pin, getter)
-        index = root / "VotingPlugin" / "Commands-&-Permissions.md"
-        text = index.read_text()
-        if LINK not in text:
-            if text.count(ANCHOR) != 1:
-                raise ValueError("Could not locate the command reference landing link")
-            index.write_text(text.replace(ANCHOR, ANCHOR + "\n\n" + LINK))
+        add_link(root / "VotingPlugin/Commands-&-Permissions.md", ANCHOR, LINK)
+        add_link(root / "VotingPlugin/PlaceHolderAPI-placeholders.md", PAPI_ANCHOR, PAPI_LINK)
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest.write_text(json.dumps(pin, indent=2) + "\n")
     page.write_text(rendered)
+    placeholders.write_text(rendered_placeholders)
     return pin
 
 
 def verify(track, root, getter: Callable = fetch, check_build=False):
     manifest = root / ".github" / "command-reference" / f"{track}.json"
     page = root / PAGES[track]
-    if track == "development" and not manifest.exists() and not page.exists():
+    placeholders = root / PLACEHOLDER_PAGES[track]
+    if track == "development" and not any(item.exists() for item in (manifest, page, placeholders)):
         return
     pin = json.loads(manifest.read_text())
     if track == "release":
@@ -138,6 +164,8 @@ def verify(track, root, getter: Callable = fetch, check_build=False):
         verify_build(pin, getter)
     if page.read_text() != render_page(track, pin, getter):
         raise ValueError(f"{page} does not match the pinned source")
+    if placeholders.read_text() != render_placeholder_page(pin, getter):
+        raise ValueError(f"{placeholders} does not match the pinned source")
 
 
 def main():
