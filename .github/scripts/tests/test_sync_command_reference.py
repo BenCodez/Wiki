@@ -46,3 +46,19 @@ class SyncTest(unittest.TestCase):
             self.assertIn("Development only", (output / "Commands-Development.md").read_text())
             self.assertEqual(page.read_text(), "existing wiki page")
         self.assertTrue(all(SHA in url for url in urls[2:]))
+
+    def test_stage_replaces_only_the_single_development_page(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            wiki, artifact = root / "wiki", root / "artifact"
+            wiki.mkdir()
+            artifact.mkdir()
+            page = "---\ntitle: Development\npublished: false\n---\n> **Development only:** build 42\n"
+            (artifact / "Commands-Development.md").write_text(page)
+            (artifact / "Commands-&-Permissions.md").write_text("unexpected replacement")
+            regular = wiki / "Commands-&-Permissions.md"
+            regular.write_text("regular guide")
+            sync.stage_pages(artifact, wiki)
+            self.assertEqual(regular.read_text(), "regular guide")
+            self.assertEqual((wiki / "Commands-Development.md").read_text(), page.replace("false", "true"))
+            self.assertEqual(len(list(wiki.iterdir())), 2)
