@@ -71,7 +71,8 @@ Use `/av perms` to view the sender's permissions, or `/av permsplayer <player>`
 to view a specific player's permissions. For another page, use
 `/av perms <number>` or `/av permsplayer <player> <number>`.
 
-| splits permissions up, meaning it can be either one before/after the |
+A pipe (`|`) separates permission nodes in the command definitions shown below.
+The effective permission depends on your installed version and server settings.
 
 ```
      Command
@@ -89,7 +90,7 @@ to view a specific player's permissions. For another page, use
       Open VoteShop GUI
     /vote Shop (Text)
       VotingPlugin.Commands.Vote.Shop|VotingPlugin.Player
-      Open VoteShop GUI
+      Buy the identified shop item if eligible; a successful purchase spends vote points
     /vote URL (SiteName)
       VotingPlugin.Commands.Vote.URL.VoteSite
       Open VoteURL GUI for VoteSite
