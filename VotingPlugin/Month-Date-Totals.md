@@ -12,20 +12,16 @@ dateCreated: 2025-08-30T22:18:14.680Z
 
 ## 🧪 Feature Overview
 
-This feature is **still a WIP**, but is considered **stable for general use**.
+In VotingPlugin **7.1.1**, storing dated monthly totals and using them as the primary monthly total are separate options. Both default to `false`. The primary mode is experimental.
 
 By default, **VotingPlugin** stores monthly totals under the key `MonthTotal`, which resets automatically each month.  
-However, this default system doesn’t preserve previous months’ totals after a reset.
+The default rollover keeps the previous month's total separately but does not build the dated history used by the command below.
 
 The **Month Date Totals** system introduces a new format:  
 **`MonthTotal-MONTH-YEAR`**, for example:  
 `MonthTotal-DECEMBER-2024`
 
-This allows VotingPlugin to:
-
-- ✅ Automatically reset monthly totals instantly on the first of each month  
-- 📊 Keep a full history of past months’ totals (viewable anytime)  
-- 🔄 Keep the standard `MonthTotal` value in sync for legacy features  
+With `StoreMonthTotalsWithDate` enabled, regular vote updates also record the dated value. Enabling the setting does not backfill dated records for previous months.
 
 ---
 
@@ -33,15 +29,17 @@ This allows VotingPlugin to:
 
 | Setting | Behavior |
 |----------|-----------|
-| **Disabled (default)** | Uses a single `MonthTotal` key, resets each month, overwriting prior data. |
-| **Enabled** | Stores month totals in the format `MonthTotal-MONTH-YEAR` and automatically updates `MonthTotal`. |
+| Both options disabled (default) | Monthly totals use `MonthTotal`, which resets each month. |
+| Only `StoreMonthTotalsWithDate: true` | Records dated monthly totals. The backend still reads `MonthTotal` as its primary monthly counter. |
+| Both options enabled | The backend reads the date-keyed value as its primary monthly counter. Daily, weekly, and all-time totals keep their own keys. |
 
 ---
 
 ## 🧾 Command
 
-Use `/vote previousmonthtotals`  
-→ Lists all previous months with available vote total data.
+After enabling `StoreMonthTotalsWithDate` on the backend and restarting, run `/vote PreviousMonthsTotals` in game. The command requires `VotingPlugin.Commands.Vote.PreviousMonthsTotals` and opens rankings for previous months with stored dated totals. If no prior month is available, there is no history to display yet.
+
+In 7.1.1, the backend loads these rankings at startup. If the backend stays online through a month change, restart it to add the newly finished month to this view.
 
 ---
 
@@ -54,8 +52,7 @@ Use `/vote previousmonthtotals`
     # Same options apply for proxy servers
     ###########################################
 
-    # Copies MonthTotal into a new format (MonthTotal-MONTH-YEAR)
-    # Safe to enable; keeps MonthTotal synced
+    # Also record monthly totals from votes under MonthTotal-MONTH-YEAR
     StoreMonthTotalsWithDate: false
 
     # Uses MonthTotal-MONTH-YEAR as the active total tracker
@@ -68,9 +65,5 @@ Use `/vote previousmonthtotals`
 
 ## 🔍 Notes
 
-- Enabling `StoreMonthTotalsWithDate` is safe and recommended for networks wanting monthly tracking history.  
-- Enabling `UseMonthDateTotalsAsPrimaryTotal` switches **all total tracking** to this new date-based format — only enable this if you understand the implications.  
-- Both options support proxy setups and automatically synchronize across servers when `GlobalData` is enabled.
-
-> 🧠 **Tip:** Keep `StoreMonthTotalsWithDate` enabled even if you don’t use the new system yet — it future-proofs your data with no downside.
-{.is-info}
+- For history without changing the primary counter, enable only `StoreMonthTotalsWithDate`. Before switching to primary mode on an existing server, back up user storage and verify the current month's dated totals. The backend reads a missing dated value as zero in primary mode.
+- If the proxy manages totals, configure the matching options in the proxy's `bungeeconfig.yml` and on each participating backend's `Config.yml`. See [Proxy Setups](/VotingPlugin/Proxy-Setups) for shared storage and routing.
