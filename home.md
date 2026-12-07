@@ -1,11 +1,11 @@
 ---
 title: Welcome
-description: 
+description: ''
 published: true
-date: 2026-01-27T01:06:15.744Z
-tags: 
+date: '2026-11-09T23:10:36.924Z'
+tags: []
 editor: markdown
-dateCreated: 2025-08-30T22:20:27.063Z
+dateCreated: '2025-08-30T22:20:27.063Z'
 ---
 
 # Welcome
@@ -26,3 +26,4 @@ dateCreated: 2025-08-30T22:20:27.063Z
 
 ## Request changes
 Please request changes on GitHub: https://github.com/BenCodez/Wiki
+

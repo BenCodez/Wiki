@@ -1,4 +1,5 @@
 """Focused tests for the wiki source validator."""
+import shutil
 import json
 import sys
 import tempfile
@@ -21,9 +22,11 @@ class WikiValidationTest(unittest.TestCase):
         (self.root / "home.md").write_text(HEADER + "# Home\n")
         self.page = self.root / "VotingPlugin" / "Guide.md"
         self.page.write_text(HEADER + "[Home](/)\n")
-        self.nav = self.root / ".wikijs" / "navigation.json"
-        self.nav.write_text(json.dumps({"locales": [{"items": [
-            {"id": "a", "targetType": "page", "target": "/en/VotingPlugin/Guide"}
+        schema = Path(__file__).resolve().parents[3] / ".wikijs/navigation-v3.schema.json"
+        shutil.copy(schema, self.root / ".wikijs")
+        self.nav = self.root / ".wikijs" / "navigation-v3.json"
+        self.nav.write_text(json.dumps({"schemaVersion": 3, "locales": [{"locale": "en", "items": [
+            {"id": "a", "type": "link", "target": "/en/VotingPlugin/Guide"}
         ]}]}))
 
     def test_valid_page_and_navigation(self):
@@ -47,6 +50,20 @@ class WikiValidationTest(unittest.TestCase):
         content["locales"][0]["items"][0]["target"] = "/en/VotingPlugin/Gone"
         self.nav.write_text(json.dumps(content))
         self.assertTrue(any("missing navigation page" in e for e in validate(self.root, [self.page])))
+
+    def test_nested_v3_links_are_checked(self):
+        data = json.loads(self.nav.read_text())
+        link = {"type": "link", "id": "child", "target": "/en/Missing"}
+        data["locales"][0]["items"][0]["children"] = [link]
+        self.nav.write_text(json.dumps(data))
+        self.assertTrue(any("missing navigation page" in e for e in validate(self.root, [])))
+
+    def test_legacy_url_resolves_to_new_filename(self):
+        target = self.root / "votingplugin" / "commands-permissions.md"
+        target.parent.mkdir()
+        target.write_text(HEADER + "# Commands")
+        self.page.write_text(HEADER + "[Commands](/VotingPlugin/Commands-&-Permissions)")
+        self.assertEqual([], validate(self.root, [self.page]))
 
     def test_missing_frontmatter(self):
         self.page.write_text("# No metadata\n")

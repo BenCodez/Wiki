@@ -52,6 +52,7 @@ jobs:
 
           # Wiki.js renders attribute-only lines such as "{.is-info}", but
           # MkDocs displays them as text. Remove them from the staged copy.
+          python3 .github/scripts/prepare-mirror.py docs
           python .github/scripts/strip-wikijs-attributes.py docs
 
           # Wiki.js and the GitHub Wiki mirror use extensionless page links.

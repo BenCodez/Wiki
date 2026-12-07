@@ -54,6 +54,8 @@ jobs:
             --exclude "README.md" \
             "$SRC/" "$DST/"
 
+          python "$SRC/.github/scripts/prepare-mirror.py" "$DST"
+
           # GitHub Wiki front page
           if [ -f "$DST/home.md" ]; then
             mv "$DST/home.md" "$DST/Home.md"

@@ -4,8 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from pathlib import Path
+
+
+# Convert canonical v3 paths to the existing URLs in the published mirror.
+MIRROR_PATHS = json.loads(Path(__file__).with_name("mirror-paths.json").read_text())
 
 
 MARKDOWN_LINK = re.compile(r"(?P<prefix>!?\[[^\]]*\]\()(?P<target><[^>]+>|[^)\s]+)(?P<suffix>\))")
@@ -21,6 +26,12 @@ def rewrite_link(match: re.Match[str], source: Path, root: Path) -> str:
     if not path.startswith("/"):
         return match.group(0)
 
+    if path.startswith("/en/"):
+        path = path[3:]
+    if path.startswith("/"):
+        mapped = MIRROR_PATHS.get(path[1:] + ".md")
+        if mapped:
+            path = "/" + mapped[:-3]
     candidate = (root / path.lstrip("/")).resolve()
     try:
         candidate.relative_to(root)

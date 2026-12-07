@@ -2,10 +2,10 @@
 title: Sidebar
 description: Sidebar for the GitHub wiki mirror
 published: true
-date: 2026-08-14T00:00:00.000Z
-tags:
+date: '2026-11-10T00:06:06.747Z'
+tags: []
 editor: markdown
-dateCreated: 2026-01-27T00:14:29.606Z
+dateCreated: '2026-01-27T00:14:29.606Z'
 ---
 
 [Primary Wiki](https://wiki.bencodez.com)
@@ -105,3 +105,4 @@ dateCreated: 2026-01-27T00:14:29.606Z
 - [DiscordSRV](https://github.com/BenCodez/VotingPlugin/wiki/DiscordSRV)
 - [Web Support](https://github.com/BenCodez/VotingPlugin/wiki/Web-Support)
 - [VotingPlugin Presets](https://github.com/BenCodez/VotingPlugin/wiki/VotingPlugin-Presets)
+

@@ -1,0 +1,31 @@
+---
+title: Multi Proxy Setup
+description: ''
+published: true
+date: '2026-09-17T02:00:43.658Z'
+tags: []
+editor: markdown
+dateCreated: '2025-08-30T22:18:15.618Z'
+---
+
+# Multi-Proxy Setup
+
+> This should only be used if each proxy has different backend servers, otherwise votes will duplicate
+{.is-warning}
+
+> Setup each proxy as its own proxy network for VotingPlugin before setting multi-proxy up, each proxy can use a different proxy method
+{.is-info}
+
+> Note if using REDIS (Not for multi-proxy method) you will need to set a different redis prefix for each proxy network (This is so that all proxies can use REDIS at the same time without issue)
+{.is-warning}
+
+> Check connection status with `/votingpluginproxy multiproxystatus`; each proxy should log the status message.
+{.is-info}
+
+
+
+## 2 Methods available:
+- [REDIS](/VotingPlugin/Multi-Proxy-REDIS) (Recommended)
+- [Sockets](/VotingPlugin/Multi-Proxy-Sockets)
+
+

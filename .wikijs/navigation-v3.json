@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 3,
+  "locales": [
+    {
+      "locale": "en",
+      "items": [
+        {
+          "id": "da9b9663-915f-530e-9f30-734172d74c99",
+          "type": "link",
+          "label": "Home",
+          "icon": "mdi:home",
+          "target": "/",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "c02f1006-2811-52f3-b6d1-823127f57d64",
+          "type": "header",
+          "label": "VotingPlugin",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "351bf8b4-8c38-518c-a623-42dd025aaf52",
+          "type": "link",
+          "label": "VotingPlugin",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "17c2b99a-a52c-5310-bc23-64f6545c19e0",
+          "type": "separator",
+          "label": "",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "98efc533-169a-5e10-a1ea-3bfe20cf8f84",
+          "type": "header",
+          "label": "Getting Started",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "af19c841-e618-5596-a808-5c72913dc25c",
+          "type": "link",
+          "label": "Start Here",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Getting-Started",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8b06f55b-ea73-5103-a3ef-0ce103849cb0",
+          "type": "link",
+          "label": "Standalone Quick Start",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Getting-Started-Standalone",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "5c7f8749-37e1-5b42-addb-7f8acfdff1f4",
+          "type": "link",
+          "label": "Proxy Network Quick Start",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Getting-Started-Proxy",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "a70d6146-552f-55d9-8617-43eebe29ecc3",
+          "type": "link",
+          "label": "Verify Your First Vote",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Getting-Started-Verification",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "9fd1a1fa-7e78-5afd-bdf1-613001560723",
+          "type": "separator",
+          "label": "",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8b134fdb-b62f-5539-8a42-8f4f8cc0ce79",
+          "type": "header",
+          "label": "Configuration & Reference",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "6323a454-e896-52da-8886-23956aa78c3d",
+          "type": "link",
+          "label": "Setup",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/setup",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "a35463cc-56da-58a8-af76-f1577ab019df",
+          "type": "link",
+          "label": "Votifier Troubleshooting",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Votifier-Troubleshooting",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "b94f3f99-cd23-5fdb-bf58-5a0c1c156d8d",
+          "type": "link",
+          "label": "Where to set rewards",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Where-to-set-rewards",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8dad219c-1c9c-5ee7-b119-bbb0a40aa112",
+          "type": "link",
+          "label": "Commands & Permissions",
+          "icon": "mdi:chevron-right",
+          "target": "/votingplugin/commands-permissions",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "0675dd56-eb80-5cb9-9e10-cdf11ebb23f5",
+          "type": "link",
+          "label": "All reward possibilities",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/All-Reward-Possibilities",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "0f3cccb4-678d-508e-9fe2-7f70182c2a31",
+          "type": "link",
+          "label": "Item Configuration",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Item-Configuration",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8ca62cc4-dd9a-580b-87b7-14b8e4fb480e",
+          "type": "separator",
+          "label": "",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "00c42639-6e39-5576-96aa-0d0dd69e39bc",
+          "type": "header",
+          "label": "Proxy",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "07a55c56-6a60-5a1b-804e-0553f68348ae",
+          "type": "link",
+          "label": "Proxy Setups",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Proxy-Setups",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "1aa70a2c-4700-5730-bc43-e156d2748e75",
+          "type": "link",
+          "label": "Dedicated Voting Proxy",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Dedicated-Voting-Proxy",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "1c869ce7-4a43-56ad-be16-2b6c7cb6b969",
+          "type": "link",
+          "label": "Control WebUI",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Control-WebUI",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "ac44573e-0fa2-5a65-a318-b30bb499b851",
+          "type": "link",
+          "label": "Multi-Proxy",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Multi-Proxy-Setup",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "3f48a0b8-1116-5300-bd78-8f2c55639986",
+          "type": "link",
+          "label": "Proxy Global Data Handling",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Global-Data-Handling",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "d1a74bd0-7266-5c8a-8567-d9482a9e118e",
+          "type": "link",
+          "label": "HTTP Proxy Transport",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/proxy-method-HTTP",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "7090f114-820b-5176-86eb-1a23eb0dc0fa",
+          "type": "separator",
+          "label": "",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "c62e895c-807a-5962-a71c-2874355ca055",
+          "type": "header",
+          "label": "Voting Systems",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "96773134-9578-5ebf-ae78-9349d4b338c9",
+          "type": "link",
+          "label": "Rewards Cookbook",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Reward-Cookbook",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "3de16034-7787-5705-b7f6-ef60d4730d2f",
+          "type": "link",
+          "label": "Reward System",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/reward-system",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "c80d0429-cef2-5dcb-b886-f5fc909acf0d",
+          "type": "link",
+          "label": "Special Rewards",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Special-Rewards",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "973b58ad-b794-5980-b05c-8992af904430",
+          "type": "link",
+          "label": "AdvancedPriority Rewards",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/AdvancedPriority-Rewards",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "aa3146c1-8eef-56dd-98aa-bde5aba63a4a",
+          "type": "link",
+          "label": "Vote Broadcasts",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Vote-Broadcast-System",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "5ba6a909-536b-5b21-bfaf-921315094cf8",
+          "type": "link",
+          "label": "VoteLogging",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/VoteLogging",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "ee5ee30a-a7a4-526e-94f4-cd3e926d4837",
+          "type": "link",
+          "label": "VoteStreaks",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/VoteStreak-System",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "b4d7a05a-c711-5ec8-a002-8b873fb4f570",
+          "type": "link",
+          "label": "VoteMilestones",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/VoteMilestones",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "34ee9989-a42b-5cb3-8d0d-c21978f1f899",
+          "type": "link",
+          "label": "Vote Reminders",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/VoteReminders",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "83fe04e5-44e5-5f5d-b18d-4097112b9a9e",
+          "type": "link",
+          "label": "VoteShop",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/voteshop",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "516cb9d0-106c-5fb5-b48b-e5009f8311dd",
+          "type": "link",
+          "label": "Webhooks",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/webhooks",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "cf600e27-059d-5fcc-97a1-04b9166694bc",
+          "type": "header",
+          "label": "Additional Info",
+          "target": "",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "5e751a61-c256-5342-bfdf-6347c84c6995",
+          "type": "link",
+          "label": "Time changes",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Time-Changes",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "b20e0cd1-ce86-5a66-9d23-febe28aedd49",
+          "type": "link",
+          "label": "Minecraft Server Lists",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Minecraft-Server-Lists",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "0dab1b25-d938-5ddd-ab92-8bfcb5ae3981",
+          "type": "link",
+          "label": "File Layout",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/File-Layout",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "c7654d81-7684-54b8-a1f4-7585f803f13b",
+          "type": "link",
+          "label": "Month Date Totals",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Month-Date-Totals",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "cd831f6b-cd0c-5f9b-8843-f89ada96beaa",
+          "type": "link",
+          "label": "Bedrock Player Support",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Bedrock-Player-Support",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "2b008715-0d23-53a3-815e-50bd2b59a051",
+          "type": "link",
+          "label": "Online/Offline Mode",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Online-Offline-Mode",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "9a4a20fa-a41c-5355-be2a-a5ff86d605ad",
+          "type": "link",
+          "label": "Performance settings",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Performance-Settings",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "65ce5911-9390-58e1-88b6-ad7b747a6855",
+          "type": "link",
+          "label": "Signs",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Signs",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "0bcf9077-0c2c-5aae-8754-654c3df83f9e",
+          "type": "link",
+          "label": "Changing Storage Types",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Transferring-data-storage-within-plugin",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "b1056b41-5c27-5469-90cf-cfea7af714bf",
+          "type": "link",
+          "label": "API",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/API",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "0427afb5-c44d-571c-ad61-aa9c465d6ded",
+          "type": "link",
+          "label": "PlaceholderAPI Placeholders",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/PlaceHolderAPI-placeholders",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "b0b726ab-24e8-5714-a27d-3ec1c9ca7649",
+          "type": "link",
+          "label": "Web Support",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Web-Support",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "7da02a15-b62f-5a8a-b4a8-7fa465a97771",
+          "type": "link",
+          "label": "FAQ",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/faq",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        }
+      ]
+    }
+  ]
+}

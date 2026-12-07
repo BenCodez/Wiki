@@ -7,7 +7,9 @@ navigation targets. --all validates the entire source for a deeper audit.
 
 from __future__ import annotations
 
+from functools import lru_cache
 import argparse
+import jsonschema
 import json
 import re
 import subprocess
@@ -20,6 +22,12 @@ FENCE = re.compile(r"^\s*((?:\x60){3,}|~{3,})")
 INLINE_CODE = re.compile(r"(?<!\\)(`+)(.*?)\1", re.DOTALL)
 REFERENCE_DEFINITION = re.compile(r"(?m)^[ \t]{0,3}\[([^\]\n]+)\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))")
 FRONT = re.compile(r"\A---\r?\n(?P<fields>.*?)\r?\n---\r?\n", re.DOTALL)
+
+
+@lru_cache(maxsize=1)
+def legacy_paths() -> dict[str, str]:
+    path = Path(__file__).with_name("mirror-paths.json")
+    return {old: new for new, old in json.loads(path.read_text()).items()}
 
 
 def resolve_link(root: Path, source: Path, raw: str) -> Path | None:
@@ -38,6 +46,11 @@ def resolve_link(root: Path, source: Path, raw: str) -> Path | None:
     candidate = candidate.resolve()
     if not candidate.is_relative_to(root):
         raise ValueError("link escapes repository: " + raw)
+    if not exists(candidate):
+        rel = candidate.relative_to(root).as_posix()
+        canonical = legacy_paths().get(rel) or legacy_paths().get(rel + ".md")
+        if canonical:
+            return root / canonical
     return candidate
 
 
@@ -92,24 +105,37 @@ def check_page(root: Path, path: Path) -> list[str]:
 
 
 def check_nav(root: Path) -> list[str]:
-    nav_path = root / ".wikijs" / "navigation.json"
+    nav_path = root / ".wikijs" / "navigation-v3.json"
     if not nav_path.is_file():
-        return ["missing .wikijs/navigation.json"]
+        return ["missing .wikijs/navigation-v3.json"]
     try:
         data = json.loads(nav_path.read_text(encoding="utf-8"))
     except (ValueError, OSError) as exc:
         return ["invalid navigation JSON: " + str(exc)]
+    try:
+        schema = json.loads((nav_path.parent / "navigation-v3.schema.json").read_text())
+        jsonschema.Draft202012Validator(schema).validate(data)
+    except (ValueError, OSError, jsonschema.ValidationError) as exc:
+        return ["invalid navigation schema or content: " + str(exc)]
+
+    def walk(items):
+        for item in items:
+            yield item
+            yield from walk(item.get("children", []))
+
     errors = []
     seen_ids = set()
     for locale in data.get("locales", []):
-        for item in locale.get("items", []):
+        for item in walk(locale.get("items", [])):
             ident = item.get("id")
             if not ident or ident in seen_ids:
                 errors.append("empty or duplicate navigation ID: " + str(ident))
             seen_ids.add(ident)
-            if item.get("targetType") != "page":
+            if item.get("type") != "link":
                 continue
             target = item.get("target")
+            if isinstance(target, str) and urlsplit(target).scheme in ("http", "https", "mailto", "tel"):
+                continue
             if not isinstance(target, str) or not target.startswith("/"):
                 errors.append("invalid page target: " + str(target))
                 continue
