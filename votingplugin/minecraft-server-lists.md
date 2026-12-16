@@ -2,7 +2,7 @@
 title: Minecraft Server Lists
 description: ''
 published: true
-date: '2026-11-10T23:32:54.711Z'
+date: '2026-12-16T21:46:49.034Z'
 tags: []
 editor: markdown
 dateCreated: '2025-08-30T22:18:13.937Z'
@@ -45,3 +45,4 @@ Domain - Service site
 * 9minecraftserver.com - 9minecraftserver.com
 * craftvote.com - CraftVote
 * radarmc.org - RadarMC
+* minecraftserverslist.org - minecraftserverslist.org
