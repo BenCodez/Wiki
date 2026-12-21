@@ -16,7 +16,7 @@ before and after the change.
 
 ## Ranking checks in 7.2-SNAPSHOT
 
-If startup or reload warns about an award with no loaded ranking, check the named `LoadTopVoter` setting against your configured prizes. See [top voter awards](/VotingPlugin/Special-Rewards#top-voter-awards) for the monthly exception.
+If startup or reload warns about an award with no loaded ranking, check the named `LoadTopVoter` setting against your configured prizes. See [top voter awards](/votingplugin/special-rewards#top-voter-awards) for the monthly exception.
 
 `HideTopVoterIfNotPlayedBefore` defaults to `false` in `Config.yml`. Set it to `true` to hide players confirmed never to have joined from current and historical displays. Unknown histories remain visible. Stored rankings and award eligibility are unchanged.
 
@@ -48,7 +48,7 @@ MaxiumNumberOfTopVotersToLoad: 1000
 
 Keep the `LoadTopVoter` categories enabled for features that use those loaded
 rankings. Monthly awards are an exception when the server uses date-based
-monthly totals as its primary totals; see [top voter awards](/VotingPlugin/Special-Rewards#top-voter-awards).
+monthly totals as its primary totals; see [top voter awards](/votingplugin/special-rewards#top-voter-awards).
 `MaxiumNumberOfTopVotersToLoad` caps the retained rankings. When awards use
 those rankings, keep enough entries for every prize position and any tied
 winners, or use `-1` to remove the cap.

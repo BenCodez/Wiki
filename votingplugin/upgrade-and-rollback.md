@@ -24,13 +24,13 @@ This checklist covers [7.2-SNAPSHOT](https://github.com/BenCodez/VotingPlugin/tr
 | Before you upgrade | What to verify on a staging copy |
 | --- | --- |
 | Standalone SQLite | VotingPlugin no longer bundles SQLite JDBC. Start with the platform driver. If Bukkit lacks one, install the standard [MySQLDriver v1.1](https://github.com/BenCodez/MySQLDriver/releases/tag/v1.1) plugin. Check a known player's totals before and after a restart. |
-| Velocity with SQL | Allow for a second proxy start if a missing driver is installed. Check the [proxy setup guide](/VotingPlugin/Proxy-Setups) before accepting votes. |
+| Velocity with SQL | Allow for a second proxy start if a missing driver is installed. Check the [proxy setup guide](/votingplugin/proxy-setups) before accepting votes. |
 | Redis or MQTT | Plan the shared key and authentication change across every participating node. Confirm a vote reaches each intended backend exactly once. |
-| Player commands | Check the registered root and aliases after a full restart. Review [commands and permissions](/VotingPlugin/Commands-Permissions) before renaming `/vote`. |
-| Queued rewards | Deliver two offline votes to one test player. Check both the per-vote grants and the single [shared reward](/VotingPlugin/Where-to-set-rewards). |
-| Resets and awards | Compare [time change settings](/VotingPlugin/Time-Changes) on the proxy and backends. Check [loaded rankings](/VotingPlugin/Performance-Settings) before the next award period. |
+| Player commands | Check the registered root and aliases after a full restart. Review [commands and permissions](/votingplugin/commands-permissions) before renaming `/vote`. |
+| Queued rewards | Deliver two offline votes to one test player. Check both the per-vote grants and the single [shared reward](/votingplugin/where-to-set-rewards). |
+| Resets and awards | Compare [time change settings](/votingplugin/time-changes) on the proxy and backends. Check [loaded rankings](/votingplugin/performance-settings) before the next award period. |
 
-Keep the existing storage type and player identity settings during the upgrade. Test optional [date events](/VotingPlugin/VoteMilestones) separately after ordinary votes, rewards and restarts pass.
+Keep the existing storage type and player identity settings during the upgrade. Test optional [date events](/votingplugin/votemilestones) separately after ordinary votes, rewards and restarts pass.
 
 ## 1. Identify the installation before touching files
 

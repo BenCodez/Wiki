@@ -672,7 +672,7 @@ These are reward placeholders for the streak or milestone being processed.
 
 ### Check a player's progress in 7.1.1
 
-`/vote streak` and the daily, weekly, and monthly streak placeholders in [PlaceholderAPI Support](/VotingPlugin/PlaceHolderAPI-placeholders) show legacy counters. They do not show the counters stored for a configured `VoteStreaks` definition or progress group. VotingPlugin 7.1.1 does not provide a PlaceholderAPI placeholder for a specific definition or group.
+`/vote streak` and the daily, weekly, and monthly streak placeholders in [PlaceholderAPI Support](/votingplugin/placeholderapi-placeholders) show legacy counters. They do not show the counters stored for a configured `VoteStreaks` definition or progress group. VotingPlugin 7.1.1 does not provide a PlaceholderAPI placeholder for a specific definition or group.
 
 To see the stored progress on 7.1.1, use `/av user <player> VoteStreaks Status <streak-or-group>` as an administrator. For the example above, use the group ID `DailyVoting`, not a milestone ID such as `ThreeDays`. `Status` reads the stored state without advancing the streak or running rewards.
 

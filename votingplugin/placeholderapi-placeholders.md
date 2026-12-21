@@ -104,7 +104,7 @@ Some placeholders take a dynamic segment:
 
 ## Date event placeholders in 7.2-SNAPSHOT
 
-For the [winter_drive example](/VotingPlugin/VoteMilestones#date-events-in-72-snapshot), use these snapshots. Handle `loading`, `remote`, `unavailable` and `invalid` separately from a numeric zero.
+For the [winter_drive example](/votingplugin/votemilestones#date-events-in-72-snapshot), use these snapshots. Handle `loading`, `remote`, `unavailable` and `invalid` separately from a numeric zero.
 
 | Placeholder | Value |
 | --- | --- |
@@ -143,7 +143,7 @@ For the [winter_drive example](/VotingPlugin/VoteMilestones#date-events-in-72-sn
 | `%votingplugin_sitesavailable%` | Get number of sites available to be voted on |
 | `%votingplugin_sitesavailabletotal%` | Get total number of sites available to be voted on |
 
-In VotingPlugin 7.1.1, these streak placeholders do not read configured `VoteStreaks` definitions or progress groups. See [Vote Streak System](/VotingPlugin/VoteStreak-System) for the administrator command that shows a specific group's stored progress.
+In VotingPlugin 7.1.1, these streak placeholders do not read configured `VoteStreaks` definitions or progress groups. See [Vote Streak System](/votingplugin/votestreak-system) for the administrator command that shows a specific group's stored progress.
 
 ### VoteSite placeholders (per-site)
 

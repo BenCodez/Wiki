@@ -33,9 +33,9 @@ To use `/voting` and `/voting gui`, set `VoteCommandName: voting` without a slas
 
 | Default command | Permission | Purpose |
 | --- | --- | --- |
-| `/vote streaks` | `VotingPlugin.Commands.Vote.Streaks` | Open the read-only [streak menu](/VotingPlugin/VoteStreak-System). |
+| `/vote streaks` | `VotingPlugin.Commands.Vote.Streaks` | Open the read-only [streak menu](/votingplugin/votestreak-system). |
 | `/vote dateevents` | `VotingPlugin.Commands.Vote.DateEvents` | Browse event progress and thresholds. |
-| `/av vm check <player>` | `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` | Evaluate stored totals and potentially **grant rewards**. See [VoteMilestones](/VotingPlugin/VoteMilestones). |
+| `/av vm check <player>` | `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` | Evaluate stored totals and potentially **grant rewards**. See [VoteMilestones](/votingplugin/votemilestones). |
 
 ### Default commands and aliases
 

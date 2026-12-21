@@ -66,5 +66,5 @@ In 7.1.1, the backend loads these rankings at startup. If the backend stays onli
 ## 🔍 Notes
 
 - For history without changing the primary counter, enable only `StoreMonthTotalsWithDate`. Before switching to primary mode on an existing server, back up user storage and verify the current month's dated totals. The backend reads a missing dated value as zero in primary mode.
-- If the proxy manages totals, configure the matching options in the proxy's `bungeeconfig.yml` and on each participating backend's `Config.yml`. See [Proxy Setups](/VotingPlugin/Proxy-Setups) for shared storage and routing.
+- If the proxy manages totals, configure the matching options in the proxy's `bungeeconfig.yml` and on each participating backend's `Config.yml`. See [Proxy Setups](/votingplugin/proxy-setups) for shared storage and routing.
 

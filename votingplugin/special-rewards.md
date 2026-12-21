@@ -122,7 +122,7 @@ MonthlyAwards:
 
 In VotingPlugin 7.1.1, daily and weekly awards use the corresponding loaded rankings. If you set `EnableDailyRewards: true` or `EnableWeeklyAwards: true` in `SpecialRewards.yml`, also set `LoadTopVoter.Daily` or `LoadTopVoter.Weekly`, respectively, to `true` in `Config.yml`.
 
-Monthly awards normally need `LoadTopVoter.Monthly: true`. If you already use `UseMonthDateTotalsAsPrimaryTotal: true` with `StoreMonthTotalsWithDate: true`, monthly awards instead calculate the rankings from the completed month's stored totals. See [Month Date Totals](/VotingPlugin/Month-Date-Totals) before changing how monthly totals are stored. Test award eligibility separately when using date-based totals; the live leaderboard is not a preview of those awards.
+Monthly awards normally need `LoadTopVoter.Monthly: true`. If you already use `UseMonthDateTotalsAsPrimaryTotal: true` with `StoreMonthTotalsWithDate: true`, monthly awards instead calculate the rankings from the completed month's stored totals. See [Month Date Totals](/votingplugin/month-date-totals) before changing how monthly totals are stored. Test award eligibility separately when using date-based totals; the live leaderboard is not a preview of those awards.
 
 ## Legacy sections
 
