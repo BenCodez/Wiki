@@ -8,14 +8,14 @@ editor: markdown
 dateCreated: '2025-08-30T22:18:02.764Z'
 ---
 
-> ⚙️ **Running on Velocity**
+> ⚙️ **Running on Velocity with VotingPlugin 7.1.1**
 >
 > Velocity requires the JDBC driver selected by `DbType`. Install the [MySQLDriver build](https://bencodez.com/job/MySQLDriver/) when the platform does not already provide the required driver.
 {.is-info}
 
 ### Preparing a network for 7.2-SNAPSHOT
 
-**Velocity drivers.** If automatic installation is enabled and the configured MySQL, MariaDB or PostgreSQL driver is missing, Velocity can stage the checksum-pinned standard [MySQLDriver v1.1](https://github.com/BenCodez/MySQLDriver/releases/tag/v1.1) JAR. Restart the proxy to load it. Existing installations are left in place. Install custom drivers manually and confirm the proxy connects to the intended database before testing delivery.
+**Velocity drivers.** The proxy setting `AutoDownloadMissingDatabaseDriver` in `bungeeconfig.yml` defaults to `true`. With this setting enabled, Velocity can supply a missing MySQL, MariaDB or PostgreSQL driver by staging the checksum-pinned standard [MySQLDriver v1.1](https://github.com/BenCodez/MySQLDriver/releases/tag/v1.1) JAR. **VotingPlugin cannot process votes while the required driver is missing.** After the download, restart the proxy to load the driver. Existing installations are left in place. Install custom drivers manually and confirm the proxy connects to the intended database before testing delivery.
 
 **Redis, MQTT and multi-proxy Redis.** The default `SharedTransportAuthentication: COMPATIBILITY` permits legacy unsigned traffic during upgrades. Restrict broker access. Schedule a coordinated change before requiring signed traffic.
 
@@ -23,7 +23,7 @@ dateCreated: '2025-08-30T22:18:02.764Z'
 2. Once every participant has the matching key and compatible build, set `SharedTransportAuthentication: REQUIRED` across the network in the proxy `bungeeconfig.yml` and backend `BungeeSettings.yml`. Reload or restart all participants together. Mixed signing modes can reject votes.
 3. Test an online vote, an offline vote followed by login, and a restart. Check totals and rewards on each intended backend and look for rejected messages or a growing delivery queue.
 
-`CommunicationEncryption` defaults to `false`. Enable it together on all participants if you need encrypted non-HTTP messages. HTTP uses TLS. Keep broker access controls in place in either case.
+`CommunicationEncryption` defaults to `false`. For encrypted non-HTTP messages, distribute the same key first, then enable encryption everywhere and restart all participants together. An enabled receiver rejects plaintext. HTTP uses TLS. Keep broker access controls in place in either case.
 
 > 💾 **Database Requirement**
 >

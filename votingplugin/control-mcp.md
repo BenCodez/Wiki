@@ -2,10 +2,10 @@
 title: VotingPlugin Control MCP
 description: Connect Codex to a scoped Control grant and review a proposed vote-site change in the WebUI
 published: true
-date: 2026-11-25T00:00:00.000Z
-tags:
+date: '2026-11-25T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2026-11-25T00:00:00.000Z
+dateCreated: '2026-11-25T00:00:00.000Z'
 ---
 
 # VotingPlugin Control MCP

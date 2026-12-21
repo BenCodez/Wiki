@@ -56,13 +56,13 @@ After reloading, open `/vote dateevents` or inspect progress with `/av DateVoteM
 
 ## Where VoteMilestones are configured
 
-All VoteMilestones are configured in:
+Regular milestones and their group options belong in the following file. The separate `DateVoteMilestones` section shown above goes at the same level as `VoteMilestones`.
 
 ```
 plugins/VotingPlugin/SpecialRewards.yml
 ```
 
-They live under two root sections:
+Use these two root sections for regular milestones.
 
 ```yml
 VoteMilestonesOptions:

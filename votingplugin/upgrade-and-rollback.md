@@ -23,7 +23,7 @@ This checklist covers [7.2-SNAPSHOT](https://github.com/BenCodez/VotingPlugin/tr
 
 | Before you upgrade | What to verify on a staging copy |
 | --- | --- |
-| Standalone SQLite | VotingPlugin no longer bundles SQLite JDBC. Start with the platform driver. If Bukkit lacks one, install the standard [MySQLDriver v1.1](https://github.com/BenCodez/MySQLDriver/releases/tag/v1.1) plugin. Check a known player's totals before and after a restart. |
+| Standalone SQLite | VotingPlugin no longer bundles SQLite JDBC. If the Bukkit platform does not expose a compatible driver, install [MySQLDriver-1.1.jar](https://github.com/BenCodez/MySQLDriver/releases/tag/v1.1) in `plugins/` **before replacing VotingPlugin**. Bukkit does not download it automatically. Keep the provider installed and retain `DataStorage: SQLITE` and the existing database. Check a known player's totals before and after a restart. |
 | Velocity with SQL | Allow for a second proxy start if a missing driver is installed. Check the [proxy setup guide](/votingplugin/proxy-setups) before accepting votes. |
 | Redis or MQTT | Plan the shared key and authentication change across every participating node. Confirm a vote reaches each intended backend exactly once. |
 | Player commands | Check the registered root and aliases after a full restart. Review [commands and permissions](/votingplugin/commands-permissions) before renaming `/vote`. |
