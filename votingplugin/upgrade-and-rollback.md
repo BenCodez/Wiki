@@ -17,6 +17,21 @@ This guide is for administrators **updating an existing installation**, includin
 > **Version baseline (November 2026):** The latest published stable release is **VotingPlugin 7.1.1**, published July 23, 2026, and compiled for **Java 21**. Changes on the `master`/7.2-SNAPSHOT development line may not exist in that stable release. Check the [release list](https://github.com/BenCodez/VotingPlugin/releases) and [Spigot resource](https://www.spigotmc.org/resources/votingplugin.15358/) for the exact artifact being installed.
 {.is-info}
 
+## Preparing for 7.2
+
+This checklist covers [7.2-SNAPSHOT](https://github.com/BenCodez/VotingPlugin/tree/ec2e5ee363bd070436553acc644a969c418c3321). Check the final release notes before deploying. Keep a copy of the working JAR, configuration, keys and matching database backup as described below.
+
+| Before you upgrade | What to verify on a staging copy |
+| --- | --- |
+| Standalone SQLite | VotingPlugin no longer bundles SQLite JDBC. Start with the platform driver. If Bukkit lacks one, install the standard [MySQLDriver v1.1](https://github.com/BenCodez/MySQLDriver/releases/tag/v1.1) plugin. Check a known player's totals before and after a restart. |
+| Velocity with SQL | Allow for a second proxy start if a missing driver is installed. Check the [proxy setup guide](/VotingPlugin/Proxy-Setups) before accepting votes. |
+| Redis or MQTT | Plan the shared key and authentication change across every participating node. Confirm a vote reaches each intended backend exactly once. |
+| Player commands | Check the registered root and aliases after a full restart. Review [commands and permissions](/VotingPlugin/Commands-Permissions) before renaming `/vote`. |
+| Queued rewards | Deliver two offline votes to one test player. Check both the per-vote grants and the single [shared reward](/VotingPlugin/Where-to-set-rewards). |
+| Resets and awards | Compare [time change settings](/VotingPlugin/Time-Changes) on the proxy and backends. Check [loaded rankings](/VotingPlugin/Performance-Settings) before the next award period. |
+
+Keep the existing storage type and player identity settings during the upgrade. Test optional [date events](/VotingPlugin/VoteMilestones) separately after ordinary votes, rewards and restarts pass.
+
 ## 1. Identify the installation before touching files
 
 Record:

@@ -13,6 +13,18 @@ dateCreated: '2025-08-30T22:18:02.764Z'
 > Velocity requires the JDBC driver selected by `DbType`. Install the [MySQLDriver build](https://bencodez.com/job/MySQLDriver/) when the platform does not already provide the required driver.
 {.is-info}
 
+### Preparing a network for 7.2-SNAPSHOT
+
+**Velocity drivers.** If automatic installation is enabled and the configured MySQL, MariaDB or PostgreSQL driver is missing, Velocity can stage the checksum-pinned standard [MySQLDriver v1.1](https://github.com/BenCodez/MySQLDriver/releases/tag/v1.1) JAR. Restart the proxy to load it. Existing installations are left in place. Install custom drivers manually and confirm the proxy connects to the intended database before testing delivery.
+
+**Redis, MQTT and multi-proxy Redis.** The default `SharedTransportAuthentication: COMPATIBILITY` permits legacy unsigned traffic during upgrades. Restrict broker access. Schedule a coordinated change before requiring signed traffic.
+
+1. Back up the current keys and settings. Upgrade all participants and securely copy the voting proxy's `secretkey.key` to the other proxies and backends. Keep this file out of support reports.
+2. Once every participant has the matching key and compatible build, set `SharedTransportAuthentication: REQUIRED` across the network in the proxy `bungeeconfig.yml` and backend `BungeeSettings.yml`. Reload or restart all participants together. Mixed signing modes can reject votes.
+3. Test an online vote, an offline vote followed by login, and a restart. Check totals and rewards on each intended backend and look for rejected messages or a growing delivery queue.
+
+`CommunicationEncryption` defaults to `false`. Enable it together on all participants if you need encrypted non-HTTP messages. HTTP uses TLS. Keep broker access controls in place in either case.
+
 > 💾 **Database Requirement**
 >
 > All VotingPlugin proxy methods require a shared SQL database, with the proxy and every participating backend using compatible connection and table settings.

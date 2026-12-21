@@ -20,7 +20,26 @@ dateCreated: '2025-08-30T22:18:03.502Z'
 > alias executors, but the commands declared in `plugin.yml` remain registered.
 {.is-warning}
 
-VotingPlugin always keeps these primary commands registered:
+### Player command settings in 7.2-SNAPSHOT
+
+The backend defaults in `Config.yml` preserve the usual command name.
+
+```yaml
+VoteCommandEnabled: true
+VoteCommandName: vote
+```
+
+To use `/voting` and `/voting gui`, set `VoteCommandName: voting` without a slash. To disable the player root, set `VoteCommandEnabled: false`. Fully restart the server, then check for conflicts with other plugins and update any menu commands or signs you maintain. `/adminvote` and `/av` remain available. Optional standalone aliases have their own setting below.
+
+| Default command | Permission | Purpose |
+| --- | --- | --- |
+| `/vote streaks` | `VotingPlugin.Commands.Vote.Streaks` | Open the read-only [streak menu](/VotingPlugin/VoteStreak-System). |
+| `/vote dateevents` | `VotingPlugin.Commands.Vote.DateEvents` | Browse event progress and thresholds. |
+| `/av vm check <player>` | `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` | Evaluate stored totals and potentially **grant rewards**. See [VoteMilestones](/VotingPlugin/VoteMilestones). |
+
+### Default commands and aliases
+
+VotingPlugin 7.1.1 registers these primary commands:
 
 - `/vote`
 - `/adminvote`
@@ -54,7 +73,7 @@ LoadCommandAliases: true
 On a development build containing PR #1548, set `LoadCommandAliases: false` and
 fully restart the server when those command names should be available to other
 plugins. VotingPlugin unregisters its optional command declarations and their
-short aliases while leaving the three primary commands above available. Use
+short aliases independently of the player root setting. Use
 the equivalent subcommands, such as `/vote gui` or `/av reload`, after
 disabling aliases.
 
