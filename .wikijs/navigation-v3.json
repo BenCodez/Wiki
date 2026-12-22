@@ -196,6 +196,15 @@
           "visibilityGroups": []
         },
         {
+          "id": "949aeb4a-6e76-4bdf-bd0e-27764f19f4d1",
+          "type": "link",
+          "label": "Control MCP",
+          "icon": "mdi:chevron-right",
+          "target": "/en/votingplugin/control-mcp",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
           "id": "ac44573e-0fa2-5a65-a318-b30bb499b851",
           "type": "link",
           "label": "Multi-Proxy",
