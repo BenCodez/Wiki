@@ -656,14 +656,25 @@ Users with the main VotingPlugin admin permission also have access when the serv
 
 ## Placeholder Reference
 
+These are reward placeholders for the streak or milestone being processed.
+
 | Placeholder | Description |
 |---|---|
 | `%player%` | Player name |
-| `%streak%` | Current streak amount |
+| `%id%` | Streak definition or milestone ID; group ID for lost-streak rewards |
+| `%streak%` | Current streak amount, or the amount before reset for lost-streak rewards |
 | `%type%` | Streak type, such as `DAILY`, `WEEKLY`, or `MONTHLY` |
-| `%amount%` | Required streak or milestone amount |
-| `%votesrequired%` | Votes required during each period |
-| `%currentvotes%` | Votes currently counted during the active period |
+| `%amount%` | Same value as `%streak%` |
+
+### Player menu in 7.2-SNAPSHOT
+
+`/vote streaks` opens a read-only view of daily, weekly and monthly progress and enabled milestones. It never claims rewards. Check `VotingPlugin.Commands.Vote.Streaks` and any custom command or alias named `streaks` if the menu does not open. An enabled custom match takes precedence. The singular `/vote streak` remains separate.
+
+### Check a player's progress in 7.1.1
+
+`/vote streak` and the daily, weekly, and monthly streak placeholders in [PlaceholderAPI Support](/votingplugin/placeholderapi-placeholders) show legacy counters. They do not show the counters stored for a configured `VoteStreaks` definition or progress group. VotingPlugin 7.1.1 does not provide a PlaceholderAPI placeholder for a specific definition or group.
+
+To see the stored progress on 7.1.1, use `/av user <player> VoteStreaks Status <streak-or-group>` as an administrator. For the example above, use the group ID `DailyVoting`, not a milestone ID such as `ThreeDays`. `Status` reads the stored state without advancing the streak or running rewards.
 
 ---
 

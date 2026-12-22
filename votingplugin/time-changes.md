@@ -16,6 +16,19 @@ VotingPlugin uses **Java’s LocalDateTime** with **ZoneId.of()** to handle time
 
 ## ⚙️ Configuration Options
 
+### Automatic resets in 7.2-SNAPSHOT
+
+Backend `Config.yml` and proxy `bungeeconfig.yml` each default to the following settings.
+
+```yaml
+AutomaticTimeChanges:
+  Day: true
+  Week: true
+  Month: true
+```
+
+Each flag controls automatic changes detected locally for that period. For example, `Month: false` leaves daily and weekly processing enabled with the other defaults above. Manual force commands still work. A backend can still process a proxy-directed change through `GlobalData` even when local detection is disabled. Check the proxy's flags before relying on a paused reset.
+
 ### 🕐 Time Offset
 
 You can shift the plugin’s internal time relative to your system clock:

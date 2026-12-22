@@ -26,6 +26,7 @@ Rewards can be defined inline or reference reward files.
 
 | Reward | Current section | Trigger |
 |---|---|---|
+| Shared vote effects | `AnySiteRewards` | For a standalone immediate vote, or once when replaying a player's nonempty backend offline queue |
 | First vote | `VoteMilestones` with `Total: AllTime` and `At: 1` | Player's first recorded vote |
 | Vote totals and repeating rewards | `VoteMilestones` with `At` or `Every` | Configured total matches |
 | All sites today | `VoteMilestones` with `Total: ALLSITES_TODAY` | Player reaches the configured number of sites |
@@ -39,6 +40,34 @@ Rewards can be defined inline or reference reward files.
 The old `FirstVote`, `FirstVoteToday`, `AllSites`, `AlmostAllSites`, `Cumulative`, `MileStones`, and `VoteStreak` sections are legacy. VotingPlugin compiles `AlmostAllSites` at load time as an `ALLSITES_TODAY` milestone that triggers at one fewer than the number of **enabled** vote sites (minimum 1) and is limited once per day. This compatibility mapping is in memory and does not rewrite `SpecialRewards.yml`.
 
 Use `VoteMilestones` and `VoteStreaks` for new configurations; after manually converting and testing a legacy reward, remove or empty the old section to avoid running both versions.
+
+## `AnySiteRewards` or `EverySiteReward`?
+
+Use `EverySiteReward` in `VoteSites.yml` for a reward that should run for each configured site vote the backend processes. When the backend replays its own offline queue, that reward runs for each queued vote whose site it can still resolve.
+
+Use `AnySiteRewards` in `SpecialRewards.yml` for a shared effect, such as a thank-you message. In 7.1.1 a standalone immediate vote invokes it. When the backend replays a player's own offline queue, it invokes the effect once for that nonempty queue and uses offline reward context even though the player has rejoined. Proxy forwarding can group several votes; do not rely on the shared effect for each forwarded vote.
+
+Add `AnySiteRewards` at the top level of `SpecialRewards.yml` if you want to use it. For example:
+
+```yaml
+AnySiteRewards:
+  Messages:
+    Player: '&aThanks for voting!'
+```
+
+If a grant belongs to every vote, keep it in `EverySiteReward` or the individual site's `Rewards` section. Putting the same grant in `AnySiteRewards` as well can give it twice.
+
+### Counting a batch in 7.2-SNAPSHOT
+
+On Bukkit, Paper or Folia, `%votes%` in an `AnySiteRewards` command is `1` for an immediate vote or the number of votes captured for that replay across all sites. For example, with three queued votes the following command runs once with an amount of three.
+
+```yaml
+AnySiteRewards:
+  Commands:
+    - 'give %player% minecraft:diamond %votes%'
+```
+
+Use this in place of the shared message example, or combine both under one key. Conditions and random rolls still run once per batch. Remove any equivalent per-site grant before testing.
 
 ## Reward files
 

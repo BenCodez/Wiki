@@ -36,6 +36,7 @@ dateCreated: '2026-01-27T00:14:29.606Z'
 - [Proxy Setups](https://github.com/BenCodez/VotingPlugin/wiki/Proxy-Setups)
 - [Dedicated Voting Proxy](https://github.com/BenCodez/VotingPlugin/wiki/Dedicated-Voting-Proxy)
 - [Control WebUI](https://github.com/BenCodez/VotingPlugin/wiki/Control-WebUI)
+- [Control MCP](https://github.com/BenCodez/VotingPlugin/wiki/Control-MCP)
 - [Global Data Handling](https://github.com/BenCodez/VotingPlugin/wiki/Global-Data-Handling)
 
 ### Proxy Methods

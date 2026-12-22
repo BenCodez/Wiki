@@ -20,7 +20,28 @@ dateCreated: '2025-08-30T22:18:03.502Z'
 > alias executors, but the commands declared in `plugin.yml` remain registered.
 {.is-warning}
 
-VotingPlugin always keeps these primary commands registered:
+### Player command settings in 7.2-SNAPSHOT
+
+The backend defaults in `Config.yml` preserve the usual command name.
+
+```yaml
+VoteCommandEnabled: true
+VoteCommandName: vote
+```
+
+To use `/voting` and `/voting gui`, set `VoteCommandName: voting` without a slash. Fully restart the server, check for conflicts with other plugins and update any menu commands or signs you maintain.
+
+Setting `VoteCommandEnabled: false` unregisters the player root, standalone player commands and aliases such as `/votegui` and `/vgui`, and their namespaced forms. `LoadCommandAliases: true` does not keep them available. `/adminvote` and `/av` remain available. Restart the server for the change to take effect.
+
+| Default command | Permission | Purpose |
+| --- | --- | --- |
+| `/vote streaks` | `VotingPlugin.Commands.Vote.Streaks` | Open the read-only [streak menu](/votingplugin/votestreak-system). |
+| `/vote dateevents` | `VotingPlugin.Commands.Vote.DateEvents` | Browse event progress and thresholds. |
+| `/av vm check <player>` | `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` | Evaluate stored totals and potentially **grant rewards**. See [VoteMilestones](/votingplugin/votemilestones). |
+
+### Default commands and aliases
+
+VotingPlugin 7.1.1 registers these primary commands:
 
 - `/vote`
 - `/adminvote`
@@ -54,9 +75,7 @@ LoadCommandAliases: true
 On a development build containing PR #1548, set `LoadCommandAliases: false` and
 fully restart the server when those command names should be available to other
 plugins. VotingPlugin unregisters its optional command declarations and their
-short aliases while leaving the three primary commands above available. Use
-the equivalent subcommands, such as `/vote gui` or `/av reload`, after
-disabling aliases.
+short aliases. Use `/av reload` for administrator reloads. If the player root is enabled, use `/vote gui` or the equivalent under your configured root.
 
 If startup logs `Unable to unregister disabled command aliases`, the server's
 command-map implementation prevented VotingPlugin from releasing them. Check

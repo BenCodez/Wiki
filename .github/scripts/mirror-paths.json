@@ -7,6 +7,7 @@
   "votingplugin/api.md": "VotingPlugin/API.md",
   "votingplugin/bedrock-player-support.md": "VotingPlugin/Bedrock-Player-Support.md",
   "votingplugin/commands-permissions.md": "VotingPlugin/Commands-&-Permissions.md",
+  "votingplugin/control-mcp.md": "VotingPlugin/Control-MCP.md",
   "votingplugin/control-webui.md": "VotingPlugin/Control-WebUI.md",
   "votingplugin/dedicated-voting-proxy.md": "VotingPlugin/Dedicated-Voting-Proxy.md",
   "votingplugin/delayed-reward-command.md": "VotingPlugin/Delayed-reward-command.md",

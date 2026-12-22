@@ -102,6 +102,17 @@ Some placeholders take a dynamic segment:
 
 ---
 
+## Date event placeholders in 7.2-SNAPSHOT
+
+For the [winter_drive example](/votingplugin/votemilestones#date-events-in-72-snapshot), use these snapshots. Handle `loading`, `remote`, `unavailable` and `invalid` separately from a numeric zero.
+
+| Placeholder | Value |
+| --- | --- |
+| `%votingplugin_DateVoteMilestones_votes_winter_drive%` | Counted event votes |
+| `%votingplugin_DateVoteMilestones_next_winter_drive%` | Next threshold |
+| `%votingplugin_DateVoteMilestones_status_winter_drive%` | Event status |
+| `%votingplugin_DateVoteMilestones_award_10_winter_drive%` | Award state at ten votes |
+
 ## 📜 Full Placeholder List
 
 | Placeholder | Description |
@@ -118,12 +129,12 @@ Some placeholders take a dynamic segment:
 | `%votingplugin_bestdailytotal%` | Best daily total |
 | `%votingplugin_bestweeklytotal%` | Best weekly total |
 | `%votingplugin_bestmonthlytotal%` | Best monthly total |
-| `%votingplugin_dailyvotestreak%` | Current daily votestreak |
-| `%votingplugin_weeklyvotestreak%` | Current weekly votestreak |
-| `%votingplugin_monthvotestreak%` | Current month votestreak |
-| `%votingplugin_bestdailyvotestreak%` | Best daily votestreak |
-| `%votingplugin_bestweeklyvotestreak%` | Best weekly votestreak |
-| `%votingplugin_bestmonthvotestreak%` | Best month votestreak |
+| `%votingplugin_dailyvotestreak%` | Current legacy daily streak |
+| `%votingplugin_weeklyvotestreak%` | Current legacy weekly streak |
+| `%votingplugin_monthvotestreak%` | Current legacy monthly streak |
+| `%votingplugin_bestdailyvotestreak%` | Best legacy daily streak |
+| `%votingplugin_bestweeklyvotestreak%` | Best legacy weekly streak |
+| `%votingplugin_bestmonthvotestreak%` | Best legacy monthly streak |
 | `%votingplugin_points%` | User points |
 | `%votingplugin_points_format%` | User points (formatted) |
 | `%votingplugin_canvote%` | Return true/false if player can vote on all sites |
@@ -131,6 +142,8 @@ Some placeholders take a dynamic segment:
 | `%votingplugin_next_anysite%` | How long until user can vote on anysite |
 | `%votingplugin_sitesavailable%` | Get number of sites available to be voted on |
 | `%votingplugin_sitesavailabletotal%` | Get total number of sites available to be voted on |
+
+In VotingPlugin 7.1.1, these streak placeholders do not read configured `VoteStreaks` definitions or progress groups. See [Vote Streak System](/votingplugin/votestreak-system) for the administrator command that shows a specific group's stored progress.
 
 ### VoteSite placeholders (per-site)
 

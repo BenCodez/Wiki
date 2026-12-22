@@ -18,15 +18,51 @@ This page explains **how VoteMilestones really work**, followed by **lots of rea
 
 ---
 
+## Checking an edited total in 7.2-SNAPSHOT
+
+On a standalone server, wait for a manual total edit to finish, then use `/av votemilestone check Alex` (short form `/av vm check Alex`). This requires `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` or `VotingPlugin.Admin`.
+
+**This can pay rewards.** The check uses the current all-time, daily, weekly and monthly totals, including legacy `MileStones`. It respects configured thresholds, groups and limits. It does not replay missed votes. With `Limit: NONE`, repeating a check at the same eligible total can pay again. Proxy mode refuses the check. Points, cumulative rewards, first votes, site completion, streaks, parties and date events are outside its scope.
+
+## Date events in 7.2-SNAPSHOT
+
+Use `DateVoteMilestones` in `SpecialRewards.yml` to count eligible votes during a fixed event independently of lifetime and monthly totals. The bundled example is disabled. For a standalone event, choose your own dates and add a unique ID under the existing section.
+
+```yaml
+DateVoteMilestones:
+  winter_drive:
+    Enabled: true
+    CountFakeVotes: false
+    DisplayName: 'Winter drive'
+    Start: '2027-01-01T00:00:00'
+    End: '2027-02-01T00:00:00'
+    Timezone: 'UTC'
+    AccountingServer: ''
+    VoteSites: []
+    Milestones:
+      TenVotes:
+        Enabled: true
+        At: 10
+        Rewards:
+          Messages:
+            Player: '&aThanks for ten winter votes!'
+```
+
+The start is inclusive and the end is exclusive. This event counts all configured sites throughout January UTC. To restrict it, list the keys from `VoteSites.yml`. The example excludes fake votes explicitly because `CountFakeVotes` defaults to `true`.
+
+On a proxy network, an empty `AccountingServer` disables new event counting. Choose one backend and put its exact, case-sensitive `Server` name from `BungeeSettings.yml` in every participating configuration. Use identified all-server delivery and matching reward definitions. Back up the event ledger on its owner. Changing the owner does not move that data.
+
+After reloading, open `/vote dateevents` or inspect progress with `/av DateVoteMilestone Status Alex winter_drive`. Check one eligible vote during the event and confirm the count increases once. After counting starts, use a new event ID for changes to dates, timezone, site filters, owner or thresholds. Preserve the original ledger and queued reward definitions.
+
 ## Where VoteMilestones are configured
 
-All VoteMilestones are configured in:
+Regular milestones and their group options belong in the following file. The separate `DateVoteMilestones` section shown above goes at the same level as `VoteMilestones`.
 
 ```
 plugins/VotingPlugin/SpecialRewards.yml
 ```
 
-They live under two root sections:
+Use these two root sections for regular milestones.
 
 ```yml
 VoteMilestonesOptions:
