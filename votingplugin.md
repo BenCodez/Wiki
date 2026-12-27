@@ -29,7 +29,7 @@ VotingPlugin is a highly configurable Minecraft voting and rewards system for **
 
 ## Default File Layout
 
-For VotingPlugin 7.1.1, use the [released default resources](https://github.com/BenCodez/VotingPlugin/tree/7.1.1/VotingPlugin/src/main/resources). The [master branch](https://github.com/BenCodez/VotingPlugin/tree/master/VotingPlugin/src/main/resources) contains development defaults that may differ.
+Use the default resources bundled with your installed VotingPlugin version, or select its matching tag from the [release list](https://github.com/BenCodez/VotingPlugin/releases) and open `VotingPlugin/src/main/resources`. The [master branch](https://github.com/BenCodez/VotingPlugin/tree/master/VotingPlugin/src/main/resources) contains development defaults that may differ.
 
 ### Backend server files
 
@@ -65,7 +65,7 @@ Path: `/plugins/VotingPlugin/`
 - [Proxy Network Quick Start](/VotingPlugin/Getting-Started-Proxy) — connect Velocity/BungeeCord, shared SQL storage, and backend rewards.
 - [Verify Your First Vote](/VotingPlugin/Getting-Started-Verification) — test VotingPlugin processing separately from the public vote listener and website.
 
-For individual settings, the [existing Setup reference](/VotingPlugin/setup) and [File Layout](/VotingPlugin/File-Layout) are still available. The current stable release is 7.1.1 (Java 21).
+For individual settings, the [existing Setup reference](/VotingPlugin/setup) and [File Layout](/VotingPlugin/File-Layout) are still available. Check the [release notes](https://github.com/BenCodez/VotingPlugin/releases/latest) for the current stable version and its Java requirements.
 
 ## How a Vote Is Processed
 
