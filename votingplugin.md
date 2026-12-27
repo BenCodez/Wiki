@@ -19,7 +19,7 @@ VotingPlugin is a highly configurable Minecraft voting and rewards system for **
 - Standalone-server and proxy-network support
 - PlaceholderAPI integration
 - In-game administration and configuration tools
-- SQLite and MySQL storage
+- SQLite and external SQL storage (MySQL, MariaDB, or PostgreSQL)
 
 ## Supported Platforms
 
@@ -29,7 +29,7 @@ VotingPlugin is a highly configurable Minecraft voting and rewards system for **
 
 ## Default File Layout
 
-The default resources are available in the [VotingPlugin repository](https://github.com/BenCodez/VotingPlugin/tree/master/VotingPlugin/src/main/resources).
+For VotingPlugin 7.1.1, use the [released default resources](https://github.com/BenCodez/VotingPlugin/tree/7.1.1/VotingPlugin/src/main/resources). The [master branch](https://github.com/BenCodez/VotingPlugin/tree/master/VotingPlugin/src/main/resources) contains development defaults that may differ.
 
 ### Backend server files
 
@@ -94,7 +94,7 @@ See [Commands and Permissions](/votingplugin/commands-permissions) for the full 
 VotingPlugin supports:
 
 - **SQLite** — default local storage in `Users.db`
-- **MySQL** — recommended for proxy networks and multi-server installations
+- **External SQL (`DataStorage: MYSQL`)** — recommended for proxy networks and multi-server installations. Select MySQL, MariaDB, or PostgreSQL using `Database.DbType` and ensure the corresponding JDBC driver is available. See [data storage and driver setup](/votingplugin/transferring-data-storage-within-plugin).
 
 ## Reward System
 
