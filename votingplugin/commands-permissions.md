@@ -139,9 +139,11 @@ This reference covers the built-in commands in **VotingPlugin 7.2**, including c
   VotingPlugin.Commands.Vote.DateEvents|VotingPlugin.Player
   Player only. View date-window vote milestone progress
 
-/vote GivePoints (player) (number)
+/vote GivePoints <player> <number>
   VotingPlugin.Commands.Vote.GivePoints
-  Player only. Transfer your own points when AllowVotePointTransfers is enabled
+  Player only. Transfer your own points to another player.
+  Available in 7.1.1 and 7.2+. Set AllowVotePointTransfers: true in Config.yml
+  and restart the server to register the command. The default is false.
 
 /vote GUI
   VotingPlugin.Commands.Vote.GUI|VotingPlugin.Player
