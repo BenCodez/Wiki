@@ -1,6 +1,6 @@
 ---
 title: Proxy Network Quick Start
-description: First-time Velocity and BungeeCord setup for VotingPlugin 7.1.1
+description: First-time Velocity and BungeeCord setup for VotingPlugin 7.2
 published: true
 date: '2026-11-29T20:47:16.667Z'
 tags: []
@@ -12,8 +12,10 @@ dateCreated: '2026-11-09T23:10:30.204Z'
 
 Use this guide if players connect through **Velocity or BungeeCord** to one or more **Paper/Spigot backend servers**. If you run only one Paper/Spigot server, follow the simpler [Standalone Quick Start](/VotingPlugin/Getting-Started-Standalone).
 
-> **Release baseline:** VotingPlugin **7.1.1** / **Java 21**. This guide shows the **standard single-proxy topology** with `PLUGINMESSAGING`. Other transports, multiple proxies, and experimental features belong in the [advanced proxy reference](/VotingPlugin/Proxy-Setups).
+> **Release baseline:** VotingPlugin **7.2** / **Java 21**. This guide shows the **standard single-proxy topology** with `PLUGINMESSAGING`. Other transports, multiple proxies, and experimental features belong in the [advanced proxy reference](/VotingPlugin/Proxy-Setups).
 {.is-info}
+
+In **7.2+**, Velocity may stage a missing database driver on first start. If it does, restart again and verify the database connection before accepting votes. See [proxy setup](/votingplugin/proxy-setups).
 
 ## Overview
 

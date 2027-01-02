@@ -44,15 +44,10 @@ must match the configured value.
 
 ## Supported names
 
-> **Availability:** The validation rules and rejection warning in this section
-> are available only in development builds containing
-> [VotingPlugin PR #1540](https://github.com/BenCodez/VotingPlugin/pull/1540),
-> merged after the latest public release, **7.1.1**. Release 7.1.1 supports
-> service-site matching and automatic creation but does not apply this new
-> validator.
+> In **7.2+**, incoming service names are validated before site creation. In 7.1.1, matching and automatic creation did not use this validator.
 {.is-warning}
 
-Development builds with this validator accept bounded, visible service-site
+In 7.2+, accepted service names include common domains, spaces, Unicode letters and
 names, including common domain names, spaces, Unicode letters, and
 URL-compatible punctuation such as `:`, `/`, `?`, `=`, `&`, `%`, `+`, and `#`.
 
@@ -86,13 +81,9 @@ After all intended sites are configured, set `AutoCreateVoteSites: false` in
 work, while a new, previously unmatched service identifier no longer generates
 another entry.
 
-If automatic creation fails, create the site through `/av gui`,
-VotingPluginEditor, or `VoteSites.yml`, then retry a vote. In release 7.1.1,
-`/av gui` uses the same `AutoCreateVoteSites` gate when creating a site. To add
-one through the GUI after disabling the setting, temporarily enable it and
-reload, create the site, then disable it and reload again. Directly editing
-`VoteSites.yml` does not require enabling automatic creation, but reload
-VotingPlugin (or restart the server) before retrying the vote.
+In **7.2+**, leave automatic creation disabled when deliberately adding sites through `/av gui` or administrative commands. The periodic warning stops once automatic creation is disabled. Manual names must still pass validation.
+
+In **7.1.1**, temporarily enable automatic creation and reload to add a site through the GUI, then disable it and reload again. On either version, you can edit `VoteSites.yml` directly and reload before testing.
 
 ## Enforce the vote delay
 
@@ -111,11 +102,7 @@ Enable this only when the voting website's real voting interval matches the
 configured delay. Otherwise a legitimate vote can be discarded without its
 normal rewards. `VotingPlugin.BypassWaitUntilVoteDelay` bypasses this check.
 
-> **Development-build availability:** Release **7.1.1** logs and rejects an
-> early real vote, but it has no configurable rejection reward. Development
-> builds containing
-> [VotingPlugin PR #1536](https://github.com/BenCodez/VotingPlugin/pull/1536)
-> add the standard reward section `WaitUntilVoteDelayRewards`:
+> In **7.2+**, use `WaitUntilVoteDelayRewards` for feedback when a real vote arrives too early. In **7.1.1**, the vote is logged and rejected without this reward.
 >
 > ```yaml
 > VoteSites:
@@ -127,7 +114,7 @@ normal rewards. `VotingPlugin.BypassWaitUntilVoteDelay` bypasses this check.
 > ```
 >
 > It supports `%ServiceSite%`, `%SiteName%`, `%VoteDelay%`, and `%VoteURL%`.
-> Proxy-side rejection feedback requires compatible development builds on the
+> Proxy-side rejection feedback requires VotingPlugin 7.2+ on the
 > proxy and receiving backend, `ProcessRewards: true` on the backend, and an
 > online player whose current backend is known. An offline proxy rejection is
 > still logged but does not send this reward to a backend.

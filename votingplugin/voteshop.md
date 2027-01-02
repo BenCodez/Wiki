@@ -145,18 +145,14 @@ Categories:
       Slot: -2
 ```
 
-In release 7.1.1, clicking a category back button returns the player to the
+In release 7.2, clicking a category back button returns the player to the
 main VoteShop menu. `Slot: -2` places it in the final GUI slot.
 
 `Categories.<category>.BackButtonItem` is an item definition; it does not run a
 custom command. The shared `CHEST.BackButton` in `GUI.yml` is a separate button
 used by the main VoteShop and other VotingPlugin GUIs.
 
-> **Development only — not in release 7.1.1:** unreleased
-> `7.1.2-SNAPSHOT` builds containing VotingPlugin commits
-> [`9644a140`](https://github.com/BenCodez/VotingPlugin/commit/9644a1400c4f997745ea60a1b06b51d1a91ea37a)
-> and [`4036db0c`](https://github.com/BenCodez/VotingPlugin/commit/4036db0c87dcc3636354952e11aa542332c16ed3)
-> can run a player command from the shared `GUI.yml` back button:
+> In **7.2+**, the shared `GUI.yml` back button can run a player command. In **7.1.1** it cannot.
 >
 > ```yaml
 > CHEST:
@@ -165,7 +161,7 @@ used by the main VoteShop and other VotingPlugin GUIs.
 > ```
 >
 > This does not add command handling to category-specific
-> `BackButtonItem` entries. Release users will not have this option yet.
+> `BackButtonItem` entries.
 {.is-warning}
 
 ---
@@ -290,3 +286,10 @@ The plugin will place the item at the end of the menu.
 - Use **DisplayItem** for cleaner configs.
 - Use **Limits** for daily or weekly rewards.
 
+## Purchase troubleshooting in 7.2+
+
+Check the player's permission, available points, cooldown and configured reward together. Compare the recorded balance before and after one purchase. If a command failed after a debit, check which effects completed before granting anything again.
+
+`/av user <player> ForceVoteShop <item>` runs the configured reward with `VotingPlugin.Commands.AdminVote.ForceVoteShop` or `VotingPlugin.Admin`. It can grant the reward again. Use a normal player purchase to test eligibility and payment.
+
+For external shops, `%votingplugin_points_nocache%` does not reserve funds. Wait for a confirmed debit before granting a reward. See [point balance integrations](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/point-shop-integrations.md).

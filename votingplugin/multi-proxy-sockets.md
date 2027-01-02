@@ -80,7 +80,7 @@ After fully restarting every proxy, run:
 Each proxy should log the status message. Test reconnect behavior and vote
 delivery in both directions before using the network in production.
 
-> Release 7.1.1's generated `bungeeconfig.yml` shows the singular value
+> Release 7.2's generated `bungeeconfig.yml` shows the singular value
 > `SOCKET`, but the released enum is `SOCKETS`. The unknown-value fallback
 > happens to select sockets. Use the explicit `SOCKETS` value shown above so
 > the configuration matches the implemented method name.

@@ -10,6 +10,8 @@ dateCreated: '2026-01-19T01:56:35.139Z'
 
 # Vote Reminders (New System)
 
+In **7.2+**, players can use `/vote togglereminders` with `VotingPlugin.Commands.Vote.ToggleReminders` to turn personal reminders off or back on. In 7.1.1 this command was unavailable.
+
 The **Vote Reminders** system reminds players when they are able to vote again.  
 This is a **fully redesigned replacement** for the old `VoteReminding` system, providing **greater flexibility, precision, and control**.
 

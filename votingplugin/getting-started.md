@@ -1,6 +1,6 @@
 ---
 title: Getting Started with VotingPlugin
-description: Choose a first-time server administrator setup path for VotingPlugin 7.1.1
+description: Choose a first-time server administrator setup path for VotingPlugin 7.2
 published: true
 date: '2026-11-12T02:42:56.332Z'
 tags: []
@@ -12,7 +12,7 @@ dateCreated: '2026-11-09T23:10:33.933Z'
 
 New to VotingPlugin? Start here. These guides take you from a new installation to a **verified vote and reward**. They are for **server owners and administrators**, not a guide for players using `/vote`.
 
-> **Release baseline:** These guides are checked against the latest published stable release, **VotingPlugin 7.1.1** (July 23, 2026). It requires **Java 21**. Some features in development builds are not available in 7.1.1.
+> **VotingPlugin 7.2** requires Java 21. For an experimental Minecraft 1.21.1 backend, use [NeoForge Setup](/votingplugin/neoforge-setup).
 {.is-info}
 
 ## Choose your setup
@@ -36,13 +36,13 @@ New to VotingPlugin? Start here. These guides take you from a new installation t
 
 ## Before you begin
 
-- A supported Paper/Spigot server and **Java 21** for VotingPlugin 7.1.1.
+- A supported Paper/Spigot server and **Java 21** for VotingPlugin 7.2.
 - Access to server files, console logs, and full restarts.
 - A public **TCP port separate from your Minecraft game port** that a voting website can reach. Your host may need to allocate an extra port.
 - One Minecraft server-list website that lets you set a Votifier address, port, and public key or token.
 - An operator/admin account and a test player name that has joined the server.
 
-Download VotingPlugin from [SpigotMC](https://www.spigotmc.org/resources/votingplugin.15358/) or the [published release](https://github.com/BenCodez/VotingPlugin/releases/tag/7.1.1). Download VotifierPlus from its [project page](https://github.com/BenCodez/VotifierPlus); NuVotifier is another compatible listener. Use compatible server and proxy artifacts for your topology.
+Download VotingPlugin from [SpigotMC](https://www.spigotmc.org/resources/votingplugin.15358/) or the [published release](https://github.com/BenCodez/VotingPlugin/releases/tag/7.2). Download VotifierPlus from its [project page](https://github.com/BenCodez/VotifierPlus); NuVotifier is another compatible listener. Use compatible server and proxy artifacts for your topology.
 
 ## A beginner-friendly setup order
 

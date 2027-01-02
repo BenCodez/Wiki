@@ -21,6 +21,12 @@ VotingPlugin is a highly configurable Minecraft voting and rewards system for **
 - In-game administration and configuration tools
 - SQLite and external SQL storage (MySQL, MariaDB, or PostgreSQL)
 
+## Choosing a setup
+
+In **7.2+**, start with [standalone setup](/votingplugin/getting-started-standalone), a [proxy network](/votingplugin/getting-started-proxy) or [experimental NeoForge 1.21.1](/votingplugin/neoforge-setup). Use [Control](/votingplugin/control-webui) for optional configuration management and diagnostics.
+
+For delayed votes, check [database startup](/votingplugin/database-startup-recovery), [proxy delivery](/votingplugin/proxy-vote-recovery) and [offline rewards](/votingplugin/offline-reward-recovery) in that order.
+
 ## Supported Platforms
 
 - **Spigot/Paper:** 1.19+

@@ -12,19 +12,19 @@ dateCreated: '2026-01-26T02:35:50.692Z'
 
 VoteMilestones allow you to run rewards when a player’s **vote totals, points, or site counts** reach specific conditions.
 
-This system replaces legacy milestone systems such as `FirstVote`, `Cumulative`, and `MileStones`. VotingPlugin 7.1.1 remains backward-compatible by compiling legacy sections into runtime milestones when the configuration loads.
+This system replaces legacy milestone systems such as `FirstVote`, `Cumulative`, and `MileStones`. VotingPlugin 7.2 remains backward-compatible by compiling legacy sections into runtime milestones when the configuration loads.
 
 This page explains **how VoteMilestones really work**, followed by **lots of real examples**.
 
 ---
 
-## Checking an edited total in 7.2-SNAPSHOT
+## Checking an edited total in 7.2+
 
 On a standalone server, wait for a manual total edit to finish, then use `/av votemilestone check Alex` (short form `/av vm check Alex`). This requires `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` or `VotingPlugin.Admin`.
 
 **This can pay rewards.** The check uses the current all-time, daily, weekly and monthly totals, including legacy `MileStones`. It respects configured thresholds, groups and limits. It does not replay missed votes. With `Limit: NONE`, repeating a check at the same eligible total can pay again. Proxy mode refuses the check. Points, cumulative rewards, first votes, site completion, streaks, parties and date events are outside its scope.
 
-## Date events in 7.2-SNAPSHOT
+## Date events in 7.2+
 
 Use `DateVoteMilestones` in `SpecialRewards.yml` to count eligible votes during a fixed event independently of lifetime and monthly totals. The bundled example is disabled. For a standalone event, choose your own dates and add a unique ID under the existing section.
 
@@ -53,6 +53,8 @@ The start is inclusive and the end is exclusive. This event counts all configure
 On a proxy network, an empty `AccountingServer` disables new event counting. Choose one backend and put its exact, case-sensitive `Server` name from `BungeeSettings.yml` in every participating configuration. Use identified all-server delivery and matching reward definitions. Back up the event ledger on its owner. Changing the owner does not move that data.
 
 After reloading, open `/vote dateevents` or inspect progress with `/av DateVoteMilestone Status Alex winter_drive`. Check one eligible vote during the event and confirm the count increases once. After counting starts, use a new event ID for changes to dates, timezone, site filters, owner or thresholds. Preserve the original ledger and queued reward definitions.
+
+In **7.2+**, use `/av DVM Preview Alex winter_drive` to inspect without paying rewards. See [date event commands and permissions](/votingplugin/commands-permissions) for count edits, forced grants and the duplicate payment risk of `ForceNoLimits`.
 
 ## Where VoteMilestones are configured
 
@@ -414,7 +416,7 @@ VoteMilestones:
 
 ## Legacy migration
 
-VotingPlugin 7.1.1 interprets the following legacy sections as runtime
+VotingPlugin 7.2 interprets the following legacy sections as runtime
 milestones when `SpecialRewards.yml` loads:
 
 ```

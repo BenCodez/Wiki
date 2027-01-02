@@ -82,7 +82,7 @@ AdvancedPriority:
 
 ## Placeholders and player context
 
-Reward-local placeholders such as `%player%`, `%money%`, `%exp%`, and date placeholders are replaced where supported. PlaceholderAPI expansion depends on the output path: ordinary player messages expand PlaceholderAPI values, while reward action bars and boss bars do not have a dedicated PlaceholderAPI pass under the default 7.1.1 JavaScript setting. See [PlaceholderAPI Support](/VotingPlugin/PlaceHolderAPI-placeholders).
+Reward-local placeholders such as `%player%`, `%money%`, `%exp%`, and date placeholders are replaced where supported. PlaceholderAPI expansion depends on the output path: ordinary player messages expand PlaceholderAPI values, while reward action bars and boss bars do not have a dedicated PlaceholderAPI pass under the default 7.2 JavaScript setting. See [PlaceholderAPI Support](/VotingPlugin/PlaceHolderAPI-placeholders).
 
 Requirements and effects that need an online Bukkit player cannot run with the same behavior while the player is offline. Test both online votes and queued/offline delivery when using permissions, worlds, GUI choices, action bars, boss bars, or player-executed commands.
 

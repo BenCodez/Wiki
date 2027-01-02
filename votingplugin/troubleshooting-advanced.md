@@ -12,7 +12,7 @@ dateCreated: '2026-11-10T00:46:24.861Z'
 
 # Advanced Troubleshooting — trace one vote from intake to reward
 
-This is a second-level diagnostic guide for administrators who already followed [first-vote verification](/VotingPlugin/Getting-Started-Verification). It targets **VotingPlugin 7.1.1** unless a section explicitly says otherwise.
+This is a second-level diagnostic guide for administrators who already followed [first-vote verification](/VotingPlugin/Getting-Started-Verification). It targets **VotingPlugin 7.2** unless a section explicitly says otherwise.
 
 The most useful question is: **At what stage does one known test vote stop progressing?** Fix the earliest failed stage before changing unrelated settings.
 
@@ -102,7 +102,7 @@ VoteSites:
 
 Compare the **actual received value** in logs or `/av servicesites`. Matching is case-insensitive but otherwise requires the received service identifier, not an assumed domain. Review the generated site if `AutoCreateVoteSites: true` is enabled, and **replace its placeholder URL/rewards**.
 
-Once intended sites work, set `AutoCreateVoteSites: false` and reload to avoid unknown service IDs automatically creating more entries. With 7.1.1, creating additional sites through `/av gui` after disabling auto-create may require temporarily re-enabling it; direct YAML edits do not.
+Once intended sites work, set `AutoCreateVoteSites: false` and reload. In **7.2+**, deliberate `/av gui` creation still works. In **7.1.1**, use direct YAML edits or temporarily enable automatic creation.
 
 ## 6. Vote is accepted, but no reward arrives
 
@@ -142,7 +142,15 @@ For the standard `PLUGINMESSAGING` topology:
 - The proxy key `AllowUnJoined` and backend `AllowUnjoined` differ in capitalization; the standard layout uses **proxy false, backend true**.
 - Check `BlockedServers`/`WhiteListedServers` and `SendVotesToAllServers` before blaming the transport.
 
-For HTTP transport or dedicated voting proxies, do **not** follow 7.1.1 instructions: those features are documented as development-build-only in their respective reference pages.
+In **7.2+**, check [HTTP enrollment](/votingplugin/proxy-method-http), [dedicated proxy presence](/votingplugin/dedicated-voting-proxy) or [transport security](/votingplugin/proxy-communication-security) for your topology. Control's [Network Doctor](/votingplugin/control-webui) reports configuration and connection state. Follow it with a real vote through your public listener.
+
+| Symptom | Next check |
+| --- | --- |
+| No commands or listener during MySQL startup | Check the initial connection error and [startup retries](/votingplugin/database-startup-recovery). |
+| Proxy accepted a vote but a backend is missing it | Check [proxy delivery and acknowledgments](/votingplugin/proxy-vote-recovery) before resending. |
+| Totals exceed the number of offline grants | Check [per-site limits](/votingplugin/offline-vote-limits) and whether AnySite ran once for a batch. |
+| Empty command, failed reward or partial delivery | Check the reward path and command list for blank entries. Compare logs with actual effects before [reconciling the batch](/votingplugin/offline-reward-recovery). |
+| Cooldown reward logged as attempted | Match the occurrence ID, player and site with downstream logs. An attempt alone cannot confirm delivery. See [cooldown reconciliation](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/cooldown-reward-reconciliation.md). |
 
 See [Proxy Setups](/VotingPlugin/Proxy-Setups) and [PLUGINMESSAGING](/VotingPlugin/Proxy-method-PLUGINMESSAGING).
 
@@ -173,7 +181,7 @@ See [Bedrock Player Support](/VotingPlugin/Bedrock-Player-Support) and [Online /
 - `VoteDelay` influences when `/vote next` considers a site available; it does **not automatically reject** an early real vote.
 - `WaitUntilVoteDelay: true` can **reject** early real votes; only use it when the website's actual cooldown matches your configuration.
 - Daily/weekly/monthly vote logic, milestones and streaks depend on the configured vote rules and period boundaries; inspect the matching reward section before changing timestamps or user data.
-- Shared reset coordination via `GlobalData` is **work in progress** in 7.1.1. Verify a consistent SQL backup and test on staging before enabling it.
+- Shared reset coordination via `GlobalData` is **work in progress** in 7.2. Verify a consistent SQL backup and test on staging before enabling it.
 
 See [Service Sites](/VotingPlugin/Service-sites), [Vote Streak System](/VotingPlugin/VoteStreak-System), and [Global Data Handling](/VotingPlugin/Global-Data-Handling).
 

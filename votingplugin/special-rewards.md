@@ -12,7 +12,7 @@ dateCreated: '2025-08-30T22:18:26.142Z'
 
 # Special Rewards
 
-> **Release baseline:** This page targets VotingPlugin **7.1.1**. Use the tagged default below for release behavior; `master` can contain unreleased 7.1.2-SNAPSHOT changes.
+> In **7.2+**, configure optional [date events](/votingplugin/votemilestones) separately from regular milestones. Use `%votes%` for the number of votes in an [AnySite batch](/votingplugin/where-to-set-rewards).
 {.is-info}
 
 `SpecialRewards.yml` contains rewards that are not tied to one individual vote site. The current systems are:
@@ -26,7 +26,7 @@ dateCreated: '2025-08-30T22:18:26.142Z'
 | `NameMCLikeReward` | Reward players after VotingPlugin confirms a NameMC server like |
 | `MonthlyAwards`, `WeeklyAwards`, `DailyAwards` | Reward the matching top voter positions |
 
-See the [VotingPlugin 7.1.1 `SpecialRewards.yml`](https://github.com/BenCodez/VotingPlugin/blob/7.1.1/VotingPlugin/src/main/resources/SpecialRewards.yml) for release defaults and examples.
+See the [VotingPlugin 7.2 `SpecialRewards.yml`](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/resources/SpecialRewards.yml) for release defaults and examples.
 
 ## VoteMilestones
 
@@ -120,7 +120,7 @@ MonthlyAwards:
         Player: "&aYou came in first place in %TopVoter%!"
 ```
 
-In VotingPlugin 7.1.1, daily and weekly awards use the corresponding loaded rankings. If you set `EnableDailyRewards: true` or `EnableWeeklyAwards: true` in `SpecialRewards.yml`, also set `LoadTopVoter.Daily` or `LoadTopVoter.Weekly`, respectively, to `true` in `Config.yml`.
+In VotingPlugin 7.2, daily and weekly awards use the corresponding loaded rankings. If you set `EnableDailyRewards: true` or `EnableWeeklyAwards: true` in `SpecialRewards.yml`, also set `LoadTopVoter.Daily` or `LoadTopVoter.Weekly`, respectively, to `true` in `Config.yml`.
 
 Monthly awards normally need `LoadTopVoter.Monthly: true`. If you already use `UseMonthDateTotalsAsPrimaryTotal: true` with `StoreMonthTotalsWithDate: true`, monthly awards instead calculate the rankings from the completed month's stored totals. See [Month Date Totals](/votingplugin/month-date-totals) before changing how monthly totals are stored. Test award eligibility separately when using date-based totals; the live leaderboard is not a preview of those awards.
 

@@ -12,7 +12,7 @@ dateCreated: '2026-08-17T00:34:17.762Z'
 
 # Dedicated Voting Proxy
 
-> **Development-build feature:** `DedicatedVotingProxy` is not available in the latest public release, VotingPlugin **7.1.1**. It requires a 7.1.2-SNAPSHOT development build containing merged commit [`6867c488`](https://github.com/BenCodez/VotingPlugin/commit/6867c4880631f0c9e140a27279d26d708876a96b) (PR [#1551](https://github.com/BenCodez/VotingPlugin/pull/1551)) and its backend-presence foundation from [`c916763e`](https://github.com/BenCodez/VotingPlugin/commit/c916763e0e2c059362638f62255558873c350820) (PR [#1550](https://github.com/BenCodez/VotingPlugin/pull/1550)). Release users will not have this setting yet.
+> In **7.2+**, enable `DedicatedVotingProxy` on a central voting proxy after upgrading all participating backends. In 7.2 the proxy lacks this mode and its backend presence tracking.
 {.is-warning}
 
 Use this mode when players connect through multiple regional or player-facing proxies, but one separate proxy should receive votes and coordinate VotingPlugin for the entire network.
@@ -27,15 +27,15 @@ Use a dedicated voting proxy when all of these are true:
 
 - one central BungeeCord or Velocity proxy runs VotingPlugin and receives votes;
 - regional/player-facing proxies route Minecraft players but do **not** run VotingPlugin;
-- every participating backend runs the same compatible VotingPlugin development build;
+- every participating backend runs the same compatible VotingPlugin 7.2+ release.
 - the dedicated proxy and backends share one SQL database and table configuration;
-- the dedicated proxy and backends communicate through `MYSQL`, `REDIS`, `MQTT`, or `SOCKETS`.
+- the dedicated proxy and backends communicate through `HTTP`, `MYSQL`, `REDIS`, `MQTT`, or `SOCKETS`.
 
 This is different from [Multi-Proxy Setup](/VotingPlugin/Multi-Proxy-Setup). `MultiProxySupport` coordinates multiple VotingPlugin proxies. Dedicated mode instead keeps VotingPlugin on one central proxy while the regional proxies remain outside VotingPlugin's vote-delivery path.
 
 ## Requirements
 
-1. Install the same compatible development build on the dedicated proxy and every backend.
+1. Install the same VotingPlugin 7.2+ release on the dedicated proxy and every backend.
 2. Run VotifierPlus or NuVotifier on the dedicated proxy in the standard layout.
 3. Configure the same non-`PLUGINMESSAGING` `BungeeMethod` on the dedicated proxy and every backend.
 4. Give each backend a unique `Server` value in `BungeeSettings.yml`; it must match the server name configured on the dedicated proxy.
@@ -50,10 +50,10 @@ This is different from [Multi-Proxy Setup](/VotingPlugin/Multi-Proxy-Setup). `Mu
 In the dedicated proxy's `bungeeconfig.yml`:
 
 ```yaml
-# Development builds containing merged PR #1551 only
+# VotingPlugin 7.2+
 DedicatedVotingProxy: true
 
-# Choose one: MYSQL, REDIS, MQTT, or SOCKETS
+# Choose one: HTTP, MYSQL, REDIS, MQTT, or SOCKETS
 BungeeMethod: MQTT
 
 # Normal routing behavior is preserved; choose the behavior you want
@@ -62,6 +62,7 @@ SendVotesToAllServers: false
 
 Configure the matching transport section and the normal `Database` section in the same file. See the method-specific guides:
 
+- [HTTP](/votingplugin/proxy-method-http)
 - [MQTT](/VotingPlugin/proxy-method-MQTT)
 - [Redis](/VotingPlugin/proxy-method-REDIS)
 - [MySQL](/VotingPlugin/proxy-method-MYSQL)
@@ -110,7 +111,7 @@ Dedicated mode changes where VotingPlugin obtains online-player and current-serv
 
 ## Backend presence and recovery
 
-For `MYSQL`, `REDIS`, `MQTT`, and `SOCKETS`, each backend reports its lifecycle and player presence through the same selected communication path:
+For `HTTP`, `MYSQL`, `REDIS`, `MQTT`, and `SOCKETS`, each backend reports its lifecycle and player presence through the same selected communication path:
 
 - backends announce start, stop, player login, player logout, and periodic heartbeats;
 - the dedicated proxy requests a fresh presence resynchronization shortly after startup;
@@ -134,7 +135,7 @@ Dedicated presence adds no separate presence password, secret file, or persisten
 ## Migration checklist
 
 1. Back up the proxy and backend VotingPlugin configuration and data.
-2. Install a development build containing commits `c916763e` and `6867c488` on the dedicated proxy and every backend.
+2. Install VotingPlugin 7.2+ on the dedicated proxy and every backend.
 3. Choose and secure one supported non-plugin-messaging transport.
 4. Configure the shared database, transport, backend names, and `SpigotServers` mapping.
 5. Set `DedicatedVotingProxy: true` only on the central proxy.
@@ -157,19 +158,19 @@ Test both routing modes before production use:
 
 | Symptom | Check |
 |---|---|
-| Severe warning says dedicated routing requires another method | Replace `PLUGINMESSAGING` with `MYSQL`, `REDIS`, `MQTT`, or `SOCKETS` on the dedicated proxy and all backends. |
+| Severe warning says dedicated routing requires another method | Replace `PLUGINMESSAGING` with `HTTP`, `MYSQL`, `REDIS`, `MQTT`, or `SOCKETS` on the dedicated proxy and all backends. |
 | Players are unknown immediately after proxy startup | Wait for the startup resynchronization and verify backend lifecycle/snapshot messages reach the dedicated proxy. Presence is intentionally not loaded from disk. |
 | One backend never becomes available | Verify its unique `Server` name, matching proxy server entry, selected method, credentials, prefix/topic/database, and firewall rules. |
 | MQTT clients repeatedly disconnect | Give the dedicated proxy and every backend a unique `ClientID`. |
 | Votes or broadcasts are duplicated | Ensure the vote enters VotingPlugin once, regional proxies do not run VotingPlugin, Votifier forwarding is not duplicating delivery, and `SendVotesToAllServers` matches the intended behavior. |
-| Offline rewards remain cached after recovery | Confirm the backend appears in status, a complete presence snapshot is accepted, the player is reported on the correct backend, and all instances contain merged PRs #1550 and #1551. |
+| Offline rewards remain cached after recovery | Confirm the backend appears in status, a complete presence snapshot is accepted, the player is reported on the correct backend, and all instances run compatible 7.2+ builds. |
 
 ## Source references
 
 - [Dedicated routing merge (PR #1551)](https://github.com/BenCodez/VotingPlugin/pull/1551)
 - [Backend presence foundation (PR #1550)](https://github.com/BenCodez/VotingPlugin/pull/1550)
-- [Development `bungeeconfig.yml`](https://github.com/BenCodez/VotingPlugin/blob/master/VotingPlugin/src/main/resources/bungeeconfig.yml)
-- [Development `BungeeSettings.yml`](https://github.com/BenCodez/VotingPlugin/blob/master/VotingPlugin/src/main/resources/BungeeSettings.yml)
-- [Development proxy implementation](https://github.com/BenCodez/VotingPlugin/blob/master/VotingPlugin/src/main/java/com/bencodez/votingplugin/proxy/VotingPluginProxy.java)
+- [7.2 `bungeeconfig.yml`](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/resources/bungeeconfig.yml)
+- [7.2 `BungeeSettings.yml`](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/resources/BungeeSettings.yml)
+- [7.2 proxy implementation](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/java/com/bencodez/votingplugin/proxy/VotingPluginProxy.java)
 
 

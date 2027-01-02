@@ -10,9 +10,9 @@ dateCreated: '2025-08-30T22:18:31.670Z'
 
 # Web Support
 
-VotingPlugin 7.1.1 does not include a first-party web dashboard. Third-party projects can read VotingPlugin's SQL data and display vote statistics, but their compatibility, maintenance status, and security model are separate from VotingPlugin.
+In **7.2+**, use the optional [VotingPlugin Control WebUI](/votingplugin/control-webui) for configuration, diagnostics, vote logs and staged updates. The 7.1.1 release lacks the connector and hosting settings.
 
-Development builds containing the Control connector can instead use the optional first-party [VotingPlugin Control WebUI](/VotingPlugin/Control-WebUI). Release users do not have those connector or hosting settings yet.
+For a public player leaderboard, the third-party projects below can read SQL data. Check their maintenance status and database requirements separately.
 
 ## Third-party integrations
 
@@ -20,17 +20,17 @@ Development builds containing the Control connector can instead use the optional
 - [VoteTop for NamelessMC](https://www.spigotmc.org/resources/vt-votetop-for-namelessmc.36872/) — older NamelessMC integration.
 - [Nameless-VotingPlugin](https://github.com/samerton/Nameless-VotingPlugin) — community NamelessMC module. An alternate package is available from the [NamelessMC resource page](https://namelessmc.com/resources/resource/2-namelessmc-voting-plugin-integration/).
 
-These links are provided as third-party options, not as guarantees that a project supports VotingPlugin 7.1.1 or the current NamelessMC release. Check the integration's supported schema and versions before deploying it.
+These links are provided as third-party options, not as guarantees that a project supports VotingPlugin 7.2 or the current NamelessMC release. Check the integration's supported schema and versions before deploying it.
 
 ## VotingPlugin storage
 
-For VotingPlugin 7.1.1, the backend storage key is:
+For VotingPlugin 7.2, the backend storage key is:
 
 ```yaml
 DataStorage: MYSQL
 ```
 
-Do **not** use `StorageType`; VotingPlugin does not read that key. Configure the matching `MySQL`/`DbType` and JDBC-driver settings from the bundled [7.1.1 `Config.yml`](https://github.com/BenCodez/VotingPlugin/blob/7.1.1/VotingPlugin/src/main/resources/Config.yml).
+Do **not** use `StorageType`; VotingPlugin does not read that key. Configure the matching `Database.DbType` and JDBC-driver settings from the bundled [7.2 `Config.yml`](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/resources/Config.yml).
 
 ## Database hardening
 

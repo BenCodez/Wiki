@@ -64,7 +64,7 @@ Configure the same SQL database and use:
 AllowUnjoined: true
 ```
 
-This lowercase-d spelling is the backend key. The proxy key is separately named `AllowUnJoined`; in the standard 7.1.1 proxy-managed layout it remains `false`, so the proxy validates the player before forwarding.
+This lowercase-d spelling is the backend key. The proxy key is separately named `AllowUnJoined`; in the standard 7.2 proxy-managed layout it remains `false`, so the proxy validates the player before forwarding.
 
 With `BungeeManageTotals: true` (the supported release default), totals are owned by the proxy. Set `SendVotesToAllServers: false` when one backend should execute the per-vote reward for the network.
 
@@ -86,3 +86,6 @@ With `BungeeManageTotals: true` (the supported release default), totals are owne
 
 For duplicates, verify unique backend `Server` names, unique MQTT client IDs, `SendVotesToAllServers`, backend `ProcessRewards`, and disabled Votifier forwarding.
 
+## Message authentication
+
+In **7.2+**, follow [Proxy Communication Security](/votingplugin/proxy-communication-security) to require authenticated messages after upgrading the network. Broker credentials and topic prefixes alone do not verify the sending plugin.

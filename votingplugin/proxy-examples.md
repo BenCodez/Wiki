@@ -1,6 +1,6 @@
 ---
 title: Proxy Network Configuration Examples
-description: Full example proxy and two-backend configuration for VotingPlugin 7.1.1
+description: Full example proxy and two-backend configuration for VotingPlugin 7.2
 published: true
 date: '2026-11-29T20:47:18.120Z'
 tags: []
@@ -10,7 +10,7 @@ dateCreated: '2026-11-10T00:06:01.270Z'
 
 # Proxy Network Configuration Examples — two backends
 
-This guide extends the [Proxy Network Quick Start](/VotingPlugin/Getting-Started-Proxy) with a concrete **single-proxy, two-backend** setup for VotingPlugin **7.1.1 / Java 21**. It uses the recommended `PLUGINMESSAGING` transport. The values here are **illustrative**, not secrets or production addresses.
+This guide extends the [Proxy Network Quick Start](/VotingPlugin/Getting-Started-Proxy) with a concrete **single-proxy, two-backend** setup for VotingPlugin **7.2 / Java 21**. It uses the recommended `PLUGINMESSAGING` transport. The values here are **illustrative**, not secrets or production addresses.
 
 > This is **not a complete replacement for the generated configuration files**. Edit the indicated keys in each existing file, preserve unrelated settings, and fully restart each node after changing proxy communication or database settings.
 {.is-warning}
@@ -90,9 +90,9 @@ PluginMessageEncryption: false
 ```
 
 - The proxy's real database credentials must be provided privately.
-- `BungeeManageTotals: true` is the supported 7.1.1 setting for central totals/points.
+- `BungeeManageTotals: true` is the supported 7.2 setting for central totals/points.
 - `WaitForUserOnline: true` and plugin messaging allow vote delivery after a player connects; messages typically need an online player connection.
-- `SendVotesToAllServers: false` is an **example policy**: it selects one eligible player server rather than each eligible backend. The 7.1.1 default is **true**, so change this only intentionally.
+- `SendVotesToAllServers: false` is an **example policy**: it selects one eligible player server rather than each eligible backend. The 7.2 default is **true**, so change this only intentionally.
 - `BlockedServers` defaults to excluding `hub`. Review or remove that block if your network has different names.
 - `WhiteListedServers` takes precedence when configured. Keep empty until you explicitly need a whitelist.
 

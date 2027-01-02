@@ -16,7 +16,7 @@ VotingPlugin identifies a Bedrock player by the prefix used by Geyser/Floodgate.
 The default is a period, so a Bedrock player whose base name is `Example` votes
 as `.Example`.
 
-> These instructions describe the latest public release, VotingPlugin 7.1.1.
+> In **7.2+**, username validation accepts the configured Bedrock prefix. Exact known Java names take priority over a prefixed fallback.
 {.is-info}
 
 ## Proxy and backend configuration
@@ -45,22 +45,17 @@ Choose the prefix before players begin voting and keep it consistent. Changing
 it later can leave existing vote data under the old player name; back up the
 VotingPlugin data and plan an identity/data migration before doing so.
 
-## Development-build changes
+## Change the Floodgate prefix
 
-> **Development only — not in release 7.1.1:** the unreleased
-> `7.1.2-SNAPSHOT` line adds strict validation for usernames received from
-> Votifier while allowing the configured Bedrock prefix (VotingPlugin commits
-> [`935ea656`](https://github.com/BenCodez/VotingPlugin/commit/935ea656d265f2ac2ddea28e8e9fc2f0a2676cc3),
-> [`8aaf1eb9`](https://github.com/BenCodez/VotingPlugin/commit/8aaf1eb909e4a6feec1e12e397e5006ee039eab1),
-> and [`0a344625`](https://github.com/BenCodez/VotingPlugin/commit/0a3446255be089f70539c99896e793b97ebdafd8)).
-> It also preserves an exact known Java identity before trying a prefixed
-> Bedrock fallback, preventing a shared base name from redirecting that vote
-> (AdvancedCore commit
-> [`4e81f7d4`](https://github.com/BenCodez/AdvancedCore/commit/4e81f7d4) and
-> VotingPlugin commit
-> [`2ac38e81`](https://github.com/BenCodez/VotingPlugin/commit/2ac38e81)).
-> Release users do not have these hardening changes yet.
-{.is-warning}
+In **7.2+**, back up player data and pause voting before changing the prefix. Leave `OnlineMode` unchanged. This command updates Floodgate UUID records. It skips name-based offline-mode records and Java players.
+
+1. Temporarily disable `AllowUnjoined` to prevent duplicate records. Change Floodgate's prefix and match `BedrockPlayerPrefix` in `Config.yml` and the proxy's `bungeeconfig.yml`.
+2. Restart and run `/av ChangeBedrockPrefix <old> <new>` once per database, for example `/av ChangeBedrockPrefix _ .`. Use a backend sharing the proxy database. A proxy-only database cannot be updated by this backend command.
+3. Review skipped name collisions. Prefixes must differ and neither may start with the other. Restart other servers and proxies sharing those records, verify a known account and restore the intended voting policy.
+
+Permission is `VotingPlugin.Commands.AdminVote.ChangeBedrockPrefix`. In **7.1.1**, the bulk command is unavailable. Stored names may remain unchanged until players rejoin.
+
+[Prefix change details](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/bedrock-prefix-change.md)
 
 ## Troubleshooting
 

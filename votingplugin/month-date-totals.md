@@ -12,7 +12,7 @@ dateCreated: '2025-08-30T22:18:14.680Z'
 
 ## 🧪 Feature Overview
 
-In VotingPlugin **7.1.1**, storing dated monthly totals and using them as the primary monthly total are separate options. Both default to `false`. The primary mode is experimental.
+In VotingPlugin **7.2**, storing dated monthly totals and using them as the primary monthly total are separate options. Both default to `false`. The primary mode is experimental.
 
 By default, **VotingPlugin** stores monthly totals under the key `MonthTotal`, which resets automatically each month.  
 The default rollover keeps the previous month's total separately but does not build the dated history used by the command below.
@@ -39,7 +39,7 @@ With `StoreMonthTotalsWithDate` enabled, regular vote updates also record the da
 
 After enabling `StoreMonthTotalsWithDate` on the backend and restarting, run `/vote PreviousMonthsTotals` in game. The command requires `VotingPlugin.Commands.Vote.PreviousMonthsTotals` and opens rankings for previous months with stored dated totals. If no prior month is available, there is no history to display yet.
 
-In 7.1.1, the backend loads these rankings at startup. If the backend stays online through a month change, restart it to add the newly finished month to this view.
+In **7.2+**, check the stored dated totals and loaded historical rankings after a month change. If a month is missing, confirm collection was enabled for that period before attempting a reset. In **7.1.1**, restart the backend to load the newly finished month.
 
 ---
 

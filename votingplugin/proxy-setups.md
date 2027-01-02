@@ -8,12 +8,12 @@ editor: markdown
 dateCreated: '2025-08-30T22:18:02.764Z'
 ---
 
-> ⚙️ **Running on Velocity with VotingPlugin 7.1.1**
+> **Velocity on older versions (7.1.1)**
 >
 > Velocity requires the JDBC driver selected by `DbType`. Install the [MySQLDriver build](https://bencodez.com/job/MySQLDriver/) when the platform does not already provide the required driver.
 {.is-info}
 
-### Preparing a network for 7.2-SNAPSHOT
+### Preparing a network in 7.2+
 
 **Velocity drivers.** The proxy setting `AutoDownloadMissingDatabaseDriver` in `bungeeconfig.yml` defaults to `true`. With this setting enabled, Velocity can supply a missing MySQL, MariaDB or PostgreSQL driver by staging the checksum-pinned standard [MySQLDriver v1.1](https://github.com/BenCodez/MySQLDriver/releases/tag/v1.1) JAR. **VotingPlugin cannot process votes while the required driver is missing.** After the download, restart the proxy to load the driver. Existing installations are left in place. Install custom drivers manually and confirm the proxy connects to the intended database before testing delivery.
 
@@ -23,13 +23,13 @@ dateCreated: '2025-08-30T22:18:02.764Z'
 2. Once every participant has the matching key and compatible build, set `SharedTransportAuthentication: REQUIRED` across the network in the proxy `bungeeconfig.yml` and backend `BungeeSettings.yml`. Reload or restart all participants together. Mixed signing modes can reject votes.
 3. Test an online vote, an offline vote followed by login, and a restart. Check totals and rewards on each intended backend and look for rejected messages or a growing delivery queue.
 
-`CommunicationEncryption` defaults to `false`. For encrypted non-HTTP messages, distribute the same key first, then enable encryption everywhere and restart all participants together. An enabled receiver rejects plaintext. HTTP uses TLS. Keep broker access controls in place in either case.
+For `CommunicationEncryption`, Redis TLS and coordinated key changes, follow [Proxy Communication Security](/votingplugin/proxy-communication-security). For delayed acknowledgments or failed manual votes, see [Proxy Vote Recovery](/votingplugin/proxy-vote-recovery).
 
 > 💾 **Database Requirement**
 >
-> All VotingPlugin proxy methods require a shared SQL database, with the proxy and every participating backend using compatible connection and table settings.
+> For standard Bukkit networks, use shared SQL with matching connection and table settings. The experimental [NeoForge backend](/votingplugin/neoforge-setup) keeps player data in local SQLite.
 >
-> With the released default `BungeeManageTotals: true`, the **proxy** manages user vote totals and points. If it is false, each backend adds its own totals; the 7.1.1 default configuration describes that layout as unsupported.
+> With the released default `BungeeManageTotals: true`, the **proxy** manages user vote totals and points. If it is false, each backend adds its own totals; the 7.2 default configuration describes that layout as unsupported.
 >
 > Backend servers process rewards, milestones, streaks, and other gameplay behavior according to their own settings.
 {.is-info}
@@ -43,18 +43,18 @@ dateCreated: '2025-08-30T22:18:02.764Z'
 
 # Proxy Methods
 
-**Looking for a worked example?** [Single proxy + survival/skyblock network configuration](/VotingPlugin/Proxy-Examples) shows matching proxy and backend YAML, routing policies, listener setup, and first-vote tests for 7.1.1.
+**Looking for a worked example?** [Single proxy + survival/skyblock network configuration](/VotingPlugin/Proxy-Examples) shows matching proxy and backend YAML, routing policies, listener setup, and first-vote tests for 7.2.
 
 VotingPlugin supports multiple communication methods between your **proxy (BungeeCord/Velocity)** and backend servers. Select one `BungeeMethod` and configure it consistently on the proxy and participating backends.
 
 | Method | Description |
 |--------|-------------|
-| [PLUGINMESSAGING](/VotingPlugin/Proxy-method-PLUGINMESSAGING) | Uses the proxy plugin-message channel; this is the 7.1.1 release default. |
-| [HTTP](/VotingPlugin/proxy-method-HTTP) | Development-only transport using one proxy TLS listener and outbound mutually authenticated backend connections. VotingPlugin 7.1.1 does not include it. |
+| [PLUGINMESSAGING](/VotingPlugin/Proxy-method-PLUGINMESSAGING) | Uses the proxy plugin-message channel; this is the 7.2 release default. |
+| [HTTP](/votingplugin/proxy-method-http) | In 7.2+, backends connect outbound to a single proxy listener using mutual TLS. |
 | [REDIS](/VotingPlugin/proxy-method-REDIS) | Uses a private Redis service for cross-server messages. |
 | [MQTT](/VotingPlugin/proxy-method-MQTT) | Uses an MQTT broker for cross-server messages. |
 | [SOCKETS](/VotingPlugin/proxy-method-SOCKETS) | Uses direct TCP socket connections and requires explicit peer addresses, secrets, and firewall rules. |
-| [MYSQL](/VotingPlugin/proxy-method-MYSQL) | Uses the shared database as the communication path; the 7.1.1 defaults do not recommend this method. |
+| [MYSQL](/VotingPlugin/proxy-method-MYSQL) | Uses the shared database as the communication path; the 7.2 defaults do not recommend this method. |
 
 ---
 
@@ -92,7 +92,7 @@ VotingPlugin’s proxy integration provides network-wide support for:
 
 ## Dedicated Voting Proxy
 
-> **Development builds only:** A dedicated voting proxy is not available in VotingPlugin 7.1.1. Development builds containing merged PRs [#1550](https://github.com/BenCodez/VotingPlugin/pull/1550) and [#1551](https://github.com/BenCodez/VotingPlugin/pull/1551) can run VotingPlugin on one central proxy while separate regional proxies carry players.
+> In **7.2+**, one central proxy can handle votes while regional proxies carry players.
 >
 > See [Dedicated Voting Proxy](/VotingPlugin/Dedicated-Voting-Proxy) for the architecture, prerequisites, routing behavior, configuration, security model, migration, and validation steps.
 {.is-warning}
@@ -101,7 +101,7 @@ VotingPlugin’s proxy integration provides network-wide support for:
 
 ## Control WebUI
 
-> **Development builds only:** VotingPlugin 7.1.1 does not include Control connector or hosting settings. Compatible development builds can enroll proxies and backends in the optional [VotingPlugin Control WebUI](/VotingPlugin/Control-WebUI) for reviewed configuration changes and bounded diagnostics. Control does not replace the selected vote transport.
+> In **7.2+**, enroll proxies and backends in the optional [Control WebUI](/votingplugin/control-webui) for reviewed changes and diagnostics. Keep your selected vote transport enabled.
 {.is-warning}
 
 ---
@@ -110,7 +110,7 @@ VotingPlugin’s proxy integration provides network-wide support for:
 
 For networks with multiple proxies, `MultiProxyMethod` supports **SOCKETS** or **REDIS** synchronization between proxies. This is separate from the backend `BungeeMethod` selected for communication between a proxy and its backend servers.
 
-> ⚠️ **Note:** The 7.1.1 bundled configuration labels multi-proxy support as work in progress. Test vote delivery and duplicate prevention before using it in production.
+> ⚠️ **Note:** The 7.2 bundled configuration labels multi-proxy support as work in progress. Test vote delivery and duplicate prevention before using it in production.
 >
 > See [Multi-Proxy Setup](/VotingPlugin/Multi-Proxy-Setup).
 {.is-warning}
@@ -140,7 +140,7 @@ The proxy receives and manages votes from Votifier before forwarding them to bac
 ### Common Config Keys
 | Key | File/location | Description |
 |-----|---------------|-------------|
-| `BungeeManageTotals` | Proxy `bungeeconfig.yml` | Enables proxy-managed totals; true is the supported 7.1.1 default. |
+| `BungeeManageTotals` | Proxy `bungeeconfig.yml` | Enables proxy-managed totals; true is the supported 7.2 default. |
 | `SendVotesToAllServers` | Proxy `bungeeconfig.yml` | Sends votes to all eligible backends or only the player’s selected/current server. |
 | `AllowUnJoined` | Proxy `bungeeconfig.yml` | When false, the proxy validates that the player has joined before accepting the vote. Capitalization is significant. |
 | `AllowUnjoined` | Backend `Config.yml` | When true, a backend accepts forwarded votes without repeating the proxy’s joined-player check. |
@@ -160,5 +160,5 @@ This compact version preserves the older proxy-flow overview. The detailed archi
 
 ---
 
-*For the release implementation, see [`VotingPluginProxy.java` at tag 7.1.1](https://github.com/BenCodez/VotingPlugin/blob/7.1.1/VotingPlugin/src/main/java/com/bencodez/votingplugin/proxy/VotingPluginProxy.java).*
+*For the release implementation, see [`VotingPluginProxy.java` at tag 7.2](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/java/com/bencodez/votingplugin/proxy/VotingPluginProxy.java).*
 

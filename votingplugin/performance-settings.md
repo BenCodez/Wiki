@@ -14,7 +14,7 @@ VotingPlugin's defaults are suitable for most servers. Change one group of
 settings at a time, restart when a setting requires it, and compare timings
 before and after the change.
 
-## Ranking checks in 7.2-SNAPSHOT
+## Ranking checks in 7.2+
 
 If startup or reload warns about an award with no loaded ranking, check the named `LoadTopVoter` setting against your configured prizes. See [top voter awards](/votingplugin/special-rewards#top-voter-awards) for the monthly exception.
 
@@ -169,3 +169,6 @@ actively uses should not be disabled solely for theoretical performance gains.
 Use `/av status`, `/av debug`, server timings, and database metrics to confirm
 whether a change actually helps.
 
+## Database availability
+
+In **7.2+**, [database startup recovery](/votingplugin/database-startup-recovery) can wait for temporary MySQL outages. Check total pool demand across all servers if connections are repeatedly exhausted. Retrying startup does not increase database capacity.

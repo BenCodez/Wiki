@@ -13,12 +13,7 @@ dateCreated: '2026-08-12T02:28:52.993Z'
 VotingPlugin can send reward messages and maintain all-time, monthly, weekly,
 and daily top-voter leaderboards through DiscordSRV.
 
-> **Availability:** DiscordSRV leaderboards and the manual message-ID clear
-> command are available in the latest public release, **7.1.1**. The
-> `AutoRecoverMessageOnFailure` option and automatic recovery behavior are
-> available only in development builds containing
-> [VotingPlugin PR #1542](https://github.com/BenCodez/VotingPlugin/pull/1542),
-> merged after 7.1.1.
+> In **7.2+**, enable `AutoRecoverMessageOnFailure` to recover a deleted leaderboard message. In **7.1.1**, clear the stored message ID manually.
 {.is-warning}
 
 Install and configure DiscordSRV first, then enable the integration in
@@ -29,7 +24,7 @@ DiscordSRV:
   Enabled: true
 
   TopVoter:
-    # Development builds after 7.1.1: recover if a stored message was deleted
+    # In 7.2+, recover if a stored message was deleted
     AutoRecoverMessageOnFailure: true
 
     Monthly:
