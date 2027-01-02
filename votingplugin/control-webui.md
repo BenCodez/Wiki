@@ -41,15 +41,7 @@ For older nodes, install VotingPlugin 7.2+ manually before using Control. Keep c
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    A[Administrator browser] -->|WebUI over HTTPS or trusted local HTTP| C[One hosted Control service]
-    P[Proxy VotingPlugin connector] -->|Outbound HTTP or HTTPS| C
-    B1[Backend VotingPlugin connector] -->|Outbound HTTP or HTTPS| C
-    B2[Other backend connectors] -->|Outbound HTTP or HTTPS| C
-    P -.->|Existing selected vote transport| B1
-    P -.->|Existing selected vote transport| B2
-```
+![The browser and all VotingPlugin nodes reach one hosted Control service. Votes travel directly from the proxy to the backends.](/assets/VotingPlugin/control-webui-connections.svg)
 
 Run one Control service for the network. It can be supervised by either one BungeeCord/Velocity proxy or one Bukkit/Paper backend. Every participating proxy or backend initiates its own outbound connection to Control; enabling Control does not open an inbound listener inside a Minecraft process.
 
