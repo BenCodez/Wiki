@@ -17,7 +17,7 @@ In **7.2+**, choose settings for the transport you use. Apply proxy settings in 
 | `SharedTransportAuthentication` | `COMPATIBILITY` | Redis, MQTT and multi-proxy Redis messages |
 | `CommunicationEncryption` | `false` | Proxy/backend and multi-proxy message contents |
 | `Redis.SSL` | `false` | Each client's connection to its Redis endpoint |
-| `MultiProxyRedis.SSL` | `false` | The separate Redis link between proxies |
+| `MultiProxyRedis.SSL` | `false` | Separate proxy link only. Ignored when `MultiProxyRedis.UseExistingConnection` is `true`. |
 
 [HTTP](/votingplugin/proxy-method-http) already uses mutually authenticated TLS. Follow its enrollment steps for each backend. [NeoForge](/votingplugin/neoforge-setup) also requires transport-specific proof of proxy identity.
 
@@ -34,6 +34,11 @@ After all nodes have the same key, set `CommunicationEncryption: true` across th
 
 ## Enable Redis TLS
 
-In **7.2+**, set `SSL: true` inside the existing `Redis` section on each client connecting to a TLS endpoint. Match the provider's hostname and TLS port. For multi-proxy Redis, configure the separate `MultiProxyRedis` section on each proxy. Verify connectivity and certificate trust before reopening intake. **7.1.1** clients need a protected connection such as a local TLS tunnel when crossing untrusted networks.
+In **7.2+**, set `SSL: true` inside the existing `Redis` section on each client connecting to a TLS endpoint. Match the provider's hostname and TLS port. For multi-proxy Redis, check `MultiProxyRedis.UseExistingConnection` on each proxy.
+
+- With `false` (the default), configure the separate TLS endpoint and set `MultiProxyRedis.SSL: true`.
+- With `true`, the shared connection uses `Redis.SSL`. Set `Redis.SSL: true` because the proxy ignores `MultiProxyRedis.SSL` in this mode.
+
+Verify connectivity and certificate trust before reopening intake. **7.1.1** clients need a protected connection such as a local TLS tunnel when crossing untrusted networks.
 
 See [Redis setup](/votingplugin/proxy-method-redis) and the [7.2 transport reference](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/shared-transport-authentication.md).

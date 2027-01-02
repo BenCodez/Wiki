@@ -22,7 +22,7 @@ av OfflineVoteRecovery <uuid|name> status
 av NameMCLikeRecovery <uuid> status
 ```
 
-Use a UUID if the exact stored name is ambiguous. Compare the pending batch, queued votes and completed stages with logs, economy transactions, inventory records and external command results. A matching queue proves which votes were captured. It does not prove delivery.
+Use a UUID if the exact stored name is ambiguous. Compare the pending batch, queued votes and completed stages with logs, economy transactions, inventory records and external command results. Legacy queues store site names without unique vote IDs. A matching prefix confirms only the sequence and count of site names. Repeated names or newly appended votes can produce the same sequence. Verify the original batch and its effects independently before removing or retrying any entries.
 
 ## Resolve a batch
 
@@ -37,7 +37,7 @@ Use a UUID if the exact stored name is ambiguous. Compare the pending batch, que
 | No effects ran | `retry` | Clears the marker and retains the votes for normal processing. Completed stages prevent whole-batch retry. |
 | An audit confirms the original prefix was already removed | `already-cleared` | Removes an orphaned marker. A different queue alone is insufficient evidence. |
 
-For example, if status shows 36 pending out of 144 queued and all 36 were delivered, resolving the original prefix leaves 108 later votes. Never clear the entire queue to resolve that batch.
+For example, if status shows 36 pending out of 144 queued and independent records confirm the original 36 are still at the front and were fully delivered, resolving the original prefix leaves 108 later votes. If the evidence is inconclusive, keep all 144 queued and the batch quarantined. Never clear the entire queue to resolve that batch.
 
 For NameMC use `av NameMCLikeRecovery <uuid> delivered <token>` or `av NameMCLikeRecovery <uuid> retry <token>`. The token is mandatory. Leave uncertain deliveries pending.
 
