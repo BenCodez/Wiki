@@ -400,6 +400,15 @@
           "visibilityGroups": []
         },
         {
+          "id": "f8c494e0-a469-4ae1-bea8-67639d5cf73b",
+          "type": "menu",
+          "label": "assets",
+          "icon": "mdi:folder-outline",
+          "targetNavId": "7a50675f-6d67-4794-bb9e-ed7e86705bb6",
+          "showLink": true,
+          "visibilityGroups": []
+        },
+        {
           "id": "5e751a61-c256-5342-bfdf-6347c84c6995",
           "type": "link",
           "label": "Time changes",
