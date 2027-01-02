@@ -911,7 +911,8 @@ av ForceTimeChange (TimeType)
 
 /av Javascript (List)
   VotingPlugin.Javascript|VotingPlugin.Admin
-  Run JavaScript when JavascriptEngine.Enabled and JavascriptEngine.CommandEnabled are both enabled
+  Operator only. The sender must also pass the command permission check.
+  Registration requires both JavascriptEngine.Enabled and JavascriptEngine.CommandEnabled.
 
 /av Purge
   VotingPlugin.Purge|VotingPlugin.Admin
