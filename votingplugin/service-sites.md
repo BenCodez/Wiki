@@ -47,18 +47,17 @@ must match the configured value.
 > In **7.2+**, incoming service names are validated before site creation. In 7.1.1, matching and automatic creation did not use this validator.
 {.is-warning}
 
-In 7.2+, accepted service names include common domains, spaces, Unicode letters and
-names, including common domain names, spaces, Unicode letters, and
-URL-compatible punctuation such as `:`, `/`, `?`, `=`, `&`, `%`, `+`, and `#`.
+In **7.2+**, service names can include domain names, spaces, Unicode letters and
+URL punctuation such as `:`, `/`, `?`, `=`, `&`, `%`, `+` and `#`.
 
-A received name is rejected before vote processing when it:
+The [standard 7.2 validator](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/java/com/bencodez/votingplugin/util/ServiceSiteValidator.java) applies these rules to new names:
 
-- is empty, whitespace-only, or made only of combining/invisible filler
-  characters;
-- exceeds 2,048 UTF-16 code units;
-- contains square brackets, a single or double quote, a backtick, or a
-  backslash; or
-- contains control or formatting characters, including tabs and line breaks.
+- Include at least one visible base character. Whitespace, combining marks and invisible fillers alone do not qualify.
+- Use at most 2,048 UTF-16 code units.
+- Avoid square brackets, single and double quotes, backticks, backslashes and the section sign (`§`).
+- Control and formatting characters, line and paragraph separators, and unpaired surrogates are invalid.
+
+The legacy check for already configured identifiers allows the delimiters in the third rule. The [7.2 proxy](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/java/com/bencodez/votingplugin/proxy/VotingPluginProxy.java) applies the standard check to incoming votes even if a backend already has that name configured.
 
 Rejected values produce a bounded warning beginning with
 `Rejected vote with invalid service site`. Correct the service-site value at
