@@ -21,15 +21,9 @@ HTTP transports VotingPlugin's normal proxy messages. It does not receive public
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    V[Vote site] -->|Votifier vote| L[VotifierPlus listener]
-    L --> P[VotingPlugin on proxy]
-    P -->|One TLS 1.3 listener| E[Public endpoint and proxy port]
-    B1[Backend: lobby] -->|Outbound HTTPS + client certificate| E
-    B2[Backend: survival] -->|Outbound HTTPS + client certificate| E
-    B3[Other backends] -->|Outbound HTTPS + client certificate| E
-```
+![Vote sites send votes through VotifierPlus to VotingPlugin. Each backend connects outbound with its own client certificate to one TLS 1.3 listener on the proxy.](/assets/VotingPlugin/http-proxy-connections.svg)
+
+The green arrows show which side opens each connection. Votes travel back to the servers over those connections.
 
 The proxy generates a private certificate authority, proxy identity, and short-lived enrollment codes. Each backend enrolls once and receives a client identity bound to its configured `Server` name.
 
