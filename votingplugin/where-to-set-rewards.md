@@ -10,7 +10,7 @@ dateCreated: '2025-08-30T22:18:32.400Z'
 
 # Where to Set Rewards
 
-All VotingPlugin reward locations use the same AdvancedCore reward syntax, but the location determines when the reward runs. This page targets VotingPlugin 7.1.1.
+All VotingPlugin reward locations use the same AdvancedCore reward syntax, but the location determines when the reward runs. This page targets VotingPlugin 7.2.
 
 ## `VoteSites.yml`
 
@@ -45,7 +45,7 @@ Use `VoteMilestones` and `VoteStreaks` for new configurations; after manually co
 
 Use `EverySiteReward` in `VoteSites.yml` for a reward that should run for each configured site vote the backend processes. When the backend replays its own offline queue, that reward runs for each queued vote whose site it can still resolve.
 
-Use `AnySiteRewards` in `SpecialRewards.yml` for a shared effect, such as a thank-you message. In 7.1.1 a standalone immediate vote invokes it. When the backend replays a player's own offline queue, it invokes the effect once for that nonempty queue and uses offline reward context even though the player has rejoined. Proxy forwarding can group several votes; do not rely on the shared effect for each forwarded vote.
+Use `AnySiteRewards` in `SpecialRewards.yml` for a shared effect, such as a thank-you message. In 7.2 a standalone immediate vote invokes it. When the backend replays a player's own offline queue, it invokes the effect once for that nonempty queue and uses offline reward context even though the player has rejoined. Proxy forwarding can group several votes; do not rely on the shared effect for each forwarded vote.
 
 Add `AnySiteRewards` at the top level of `SpecialRewards.yml` if you want to use it. For example:
 
@@ -57,7 +57,7 @@ AnySiteRewards:
 
 If a grant belongs to every vote, keep it in `EverySiteReward` or the individual site's `Rewards` section. Putting the same grant in `AnySiteRewards` as well can give it twice.
 
-### Counting a batch in 7.2-SNAPSHOT
+### Counting a batch in 7.2+
 
 On Bukkit, Paper or Folia, `%votes%` in an `AnySiteRewards` command is `1` for an immediate vote or the number of votes captured for that replay across all sites. For example, with three queued votes the following command runs once with an amount of three.
 
@@ -88,3 +88,6 @@ See [Reward File](/VotingPlugin/Reward-File) and [AdvancedPriority Rewards](/Vot
 - [VoteStreak System](/VotingPlugin/VoteStreak-System)
 - [Special Rewards](/VotingPlugin/Special-Rewards)
 
+## Rejected and queued votes
+
+In **7.2+**, configure `WaitUntilVoteDelayRewards` under the individual [vote site](/votingplugin/service-sites) for early-vote feedback. Keep the ordinary grant in the accepted-vote reward section. For locally queued votes, check [offline limits](/votingplugin/offline-vote-limits) if a player has fewer queued rewards than votes. For uncertain command results, inspect [offline recovery](/votingplugin/offline-reward-recovery) before repeating a grant.

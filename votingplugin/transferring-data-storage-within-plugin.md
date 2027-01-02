@@ -31,7 +31,7 @@ DataStorage: SQLITE
 ```
 
 `FLAT` remains a deprecated legacy conversion source in the code, but it is
-not listed as a current storage choice in the 7.1.1 default configuration. Do
+not listed as a current storage choice in the 7.2 default configuration. Do
 not select it for a new installation.
 
 ### MySQL, MariaDB, and PostgreSQL
@@ -50,7 +50,7 @@ Database:
   DbType: POSTGRESQL
 ```
 
-Valid `DbType` values in release 7.1.1 are `MYSQL`, `MARIADB`, and
+Valid `DbType` values in release 7.2 are `MYSQL`, `MARIADB`, and
 `POSTGRESQL`. A matching JDBC driver must be present:
 
 | `DbType` | Driver class |

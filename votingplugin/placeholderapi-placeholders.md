@@ -25,7 +25,7 @@ Install **PlaceholderAPI** and then install the VotingPlugin expansion.
 
 ### Inside VotingPlugin reward outputs
 
-PlaceholderAPI expansion is output-path specific in VotingPlugin 7.1.1:
+PlaceholderAPI expansion is output-path specific in VotingPlugin 7.2:
 
 - player `Messages` pass their final text through PlaceholderAPI;
 - reward `ActionBar.Message` and `BossBar.Message` do not have a dedicated PlaceholderAPI pass;
@@ -45,7 +45,7 @@ You can modify placeholder behavior using suffixes:
 | `_process` | Processes the placeholder when no cached result is available; an existing cached result can still be returned. *(Use only asynchronously.)* |
 | `_nocache` | Bypasses the placeholder-result cache and calls the matching placeholder directly. *(Use only asynchronously.)* |
 
-These suffixes are available in VotingPlugin 7.1.1. Neither guarantees a fresh
+These suffixes are available in VotingPlugin 7.2. Neither guarantees a fresh
 storage query: the matching placeholder can still read cached user data or
 precomputed totals and leaderboard data. Do not use a suffix as a substitute
 for diagnosing stale underlying data.
@@ -80,7 +80,7 @@ CachedPlaceholders: []
 # - Total_AllTime
 ```
 
-All five modes are accepted by VotingPlugin 7.1.1. The `ALL` variants retain
+All five modes are accepted by VotingPlugin 7.2. The `ALL` variants retain
 cached player entries after logout; they do not force live processing on every
 request or mean a value is already cached. `AUTO` is the release default.
 
@@ -102,9 +102,9 @@ Some placeholders take a dynamic segment:
 
 ---
 
-## Date event placeholders in 7.2-SNAPSHOT
+## Date event placeholders in 7.2+
 
-For the [winter_drive example](/votingplugin/votemilestones#date-events-in-72-snapshot), use these snapshots. Handle `loading`, `remote`, `unavailable` and `invalid` separately from a numeric zero.
+For the [winter_drive example](/votingplugin/votemilestones#date-events-in-72), use these snapshots. Handle `loading`, `remote`, `unavailable` and `invalid` separately from a numeric zero.
 
 | Placeholder | Value |
 | --- | --- |
@@ -135,6 +135,8 @@ For the [winter_drive example](/votingplugin/votemilestones#date-events-in-72-sn
 | `%votingplugin_bestdailyvotestreak%` | Best legacy daily streak |
 | `%votingplugin_bestweeklyvotestreak%` | Best legacy weekly streak |
 | `%votingplugin_bestmonthvotestreak%` | Best legacy monthly streak |
+| `%votingplugin_votestreakamount_<id>%` | In 7.2+, current amount for a streak ID or progress group |
+| `%votingplugin_votestreakbestamount_<id>%` | In 7.2+, best amount for that streak ID or group |
 | `%votingplugin_points%` | User points |
 | `%votingplugin_points_format%` | User points (formatted) |
 | `%votingplugin_canvote%` | Return true/false if player can vote on all sites |
@@ -143,7 +145,7 @@ For the [winter_drive example](/votingplugin/votemilestones#date-events-in-72-sn
 | `%votingplugin_sitesavailable%` | Get number of sites available to be voted on |
 | `%votingplugin_sitesavailabletotal%` | Get total number of sites available to be voted on |
 
-In VotingPlugin 7.1.1, these streak placeholders do not read configured `VoteStreaks` definitions or progress groups. See [Vote Streak System](/votingplugin/votestreak-system) for the administrator command that shows a specific group's stored progress.
+For example, use `%votingplugin_votestreakamount_DailyVoting%` for the configured `DailyVoting` group. Legacy period placeholders still show separate counters. In **7.1.1**, inspect configured groups with the [streak status command](/votingplugin/votestreak-system).
 
 ### VoteSite placeholders (per-site)
 

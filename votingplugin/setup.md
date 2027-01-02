@@ -13,10 +13,10 @@ dateCreated: '2025-08-31T03:20:39.536Z'
 > **New to VotingPlugin?** Follow the dedicated [Getting Started](/VotingPlugin/Getting-Started) guides first: [Standalone](/VotingPlugin/Getting-Started-Standalone), [Proxy Network](/VotingPlugin/Getting-Started-Proxy), and [First-vote Verification](/VotingPlugin/Getting-Started-Verification). This page remains a configuration reference.
 {.is-info}
 
-> **Release baseline:** This guide targets VotingPlugin **7.1.1**, released July 23, 2026. The 7.1.1 plugin and proxy artifacts are compiled for **Java 21**.
+> **VotingPlugin 7.2** requires Java 21 on servers and proxies. For experimental modded servers, follow [NeoForge Setup](/votingplugin/neoforge-setup).
 {.is-info}
 
-**Testing 7.2-SNAPSHOT?** Start with the [7.2 upgrade checklist](/votingplugin/upgrade-and-rollback#preparing-for-72), especially for SQLite or Velocity. After verifying the service names for all intended sites, set `AutoCreateVoteSites: false` in `Config.yml` to stop automatic site creation and its periodic warning. The default remains `true`.
+**Upgrading to 7.2+?** Start with the [7.2 upgrade checklist](/votingplugin/upgrade-and-rollback#preparing-for-72), especially for SQLite or Velocity. After verifying the service names for all intended sites, set `AutoCreateVoteSites: false` in `Config.yml` to stop automatic site creation and its periodic warning. The default remains `true`.
 
 **Upgrading an existing server?** Follow [Upgrading and Rollback](/VotingPlugin/Upgrade-and-Rollback) before replacing JARs or migrating data.
 
@@ -40,8 +40,9 @@ Choose one `BungeeMethod` value and use it consistently across the connected ser
 - `MQTT`
 - `MYSQL`
 - `SOCKETS`
+- [HTTP](/votingplugin/proxy-method-http) in 7.2+
 
-These names match the 7.1.1 `BungeeSettings.yml` defaults.
+The default is `PLUGINMESSAGING`. Follow the [method-specific instructions](/votingplugin/proxy-setups) before switching.
 
 See [Proxy Setups](/VotingPlugin/Proxy-Setups).
 
@@ -78,10 +79,7 @@ Use `/av servicesites` or the console output from a received vote to confirm the
 Once every intended site is configured and tested, set
 `AutoCreateVoteSites: false` in `Config.yml` and reload VotingPlugin. This keeps
 the configured sites while preventing unexpected service identifiers from
-automatically creating additional entries. In release 7.1.1, temporarily
-re-enable the setting and reload before creating another site through
-`/av gui`; see [Service Sites](/VotingPlugin/Service-sites) for the complete
-workflow.
+automatically creating additional entries. In **7.2+**, you can still add a site through `/av gui`. For **7.1.1**, follow the older [service site instructions](/votingplugin/service-sites).
 
 ## 4. Configure rewards
 

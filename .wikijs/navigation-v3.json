@@ -108,11 +108,47 @@
           "visibilityGroups": []
         },
         {
+          "id": "8b76a1d2-a1b3-417e-9bc5-b7e8c9d01105",
+          "type": "link",
+          "label": "NeoForge Setup",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/NeoForge-Setup",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
           "id": "a35463cc-56da-58a8-af76-f1577ab019df",
           "type": "link",
           "label": "Votifier Troubleshooting",
           "icon": "mdi:chevron-right",
           "target": "/en/VotingPlugin/Votifier-Troubleshooting",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8b76a1d2-a1b3-417e-9bc5-b7e8c9d01103",
+          "type": "link",
+          "label": "Database Startup Recovery",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Database-Startup-Recovery",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8b76a1d2-a1b3-417e-9bc5-b7e8c9d01101",
+          "type": "link",
+          "label": "Proxy Vote Recovery",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Proxy-Vote-Recovery",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8b76a1d2-a1b3-417e-9bc5-b7e8c9d01100",
+          "type": "link",
+          "label": "Offline Reward Recovery",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Offline-Reward-Recovery",
           "openInNewWindow": false,
           "visibilityGroups": []
         },
@@ -174,6 +210,15 @@
           "label": "Proxy Setups",
           "icon": "mdi:chevron-right",
           "target": "/en/VotingPlugin/Proxy-Setups",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8b76a1d2-a1b3-417e-9bc5-b7e8c9d01104",
+          "type": "link",
+          "label": "Proxy Communication Security",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Proxy-Communication-Security",
           "openInNewWindow": false,
           "visibilityGroups": []
         },
@@ -405,6 +450,15 @@
           "label": "Online/Offline Mode",
           "icon": "mdi:chevron-right",
           "target": "/en/VotingPlugin/Online-Offline-Mode",
+          "openInNewWindow": false,
+          "visibilityGroups": []
+        },
+        {
+          "id": "8b76a1d2-a1b3-417e-9bc5-b7e8c9d01102",
+          "type": "link",
+          "label": "Offline Vote Limits",
+          "icon": "mdi:chevron-right",
+          "target": "/en/VotingPlugin/Offline-Vote-Limits",
           "openInNewWindow": false,
           "visibilityGroups": []
         },

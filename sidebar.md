@@ -25,8 +25,10 @@ dateCreated: '2026-01-27T00:14:29.606Z'
 
 ## ⚙️ Setup & Configuration
 - [Setup](https://github.com/BenCodez/VotingPlugin/wiki/setup)
+- [NeoForge Setup](https://github.com/BenCodez/VotingPlugin/wiki/NeoForge-Setup)
 - [File Layout](https://github.com/BenCodez/VotingPlugin/wiki/File-Layout)
 - [Online / Offline Mode](https://github.com/BenCodez/VotingPlugin/wiki/Online-Offline-Mode)
+- [Offline Vote Limits](https://github.com/BenCodez/VotingPlugin/wiki/Offline-Vote-Limits)
 - [Item Configuration](https://github.com/BenCodez/VotingPlugin/wiki/Item-Configuration)
 - [Performance Settings](https://github.com/BenCodez/VotingPlugin/wiki/Performance-Settings)
 
@@ -34,6 +36,7 @@ dateCreated: '2026-01-27T00:14:29.606Z'
 
 ## 🌐 Proxy & Network Setups
 - [Proxy Setups](https://github.com/BenCodez/VotingPlugin/wiki/Proxy-Setups)
+- [Proxy Communication Security](https://github.com/BenCodez/VotingPlugin/wiki/Proxy-Communication-Security)
 - [Dedicated Voting Proxy](https://github.com/BenCodez/VotingPlugin/wiki/Dedicated-Voting-Proxy)
 - [Control WebUI](https://github.com/BenCodez/VotingPlugin/wiki/Control-WebUI)
 - [Control MCP](https://github.com/BenCodez/VotingPlugin/wiki/Control-MCP)
@@ -97,6 +100,9 @@ dateCreated: '2026-01-27T00:14:29.606Z'
 
 ## 🛠 Troubleshooting
 - [Votifier Troubleshooting](https://github.com/BenCodez/VotingPlugin/wiki/Votifier-Troubleshooting)
+- [Database Startup Recovery](https://github.com/BenCodez/VotingPlugin/wiki/Database-Startup-Recovery)
+- [Proxy Vote Recovery](https://github.com/BenCodez/VotingPlugin/wiki/Proxy-Vote-Recovery)
+- [Offline Reward Recovery](https://github.com/BenCodez/VotingPlugin/wiki/Offline-Reward-Recovery)
 - [Service Sites](https://github.com/BenCodez/VotingPlugin/wiki/Service-sites)
 - [FAQ](https://github.com/BenCodez/VotingPlugin/wiki/faq)
 

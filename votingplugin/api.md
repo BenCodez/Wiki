@@ -10,14 +10,14 @@ dateCreated: '2025-08-30T22:17:53.911Z'
 
 # VotingPlugin Developer API
 
-> **Release baseline:** The signatures and source links on this page target VotingPlugin **7.1.1**. The hosted Javadocs and `master` source can include unreleased 7.1.2-SNAPSHOT changes. VotingPlugin 7.1.1 requires Java 21.
+> Examples target [VotingPlugin 7.2](https://github.com/BenCodez/VotingPlugin/tree/7.2) on Java 21. Hosted Javadocs may track a later build.
 {.is-info}
 
 VotingPlugin exposes user, vote-site, command, reward-extension, and event APIs for Bukkit plugins.
 
 - [Current VotingPlugin Javadocs](https://bencodez.github.io/VotingPlugin/)
 - [Current AdvancedCore Javadocs](https://bencodez.github.io/AdvancedCore/)
-- [VotingPlugin 7.1.1 source](https://github.com/BenCodez/VotingPlugin/tree/7.1.1)
+- [VotingPlugin 7.2 source](https://github.com/BenCodez/VotingPlugin/tree/7.2)
 
 Add VotingPlugin as a dependency or soft dependency in your plugin metadata before accessing it.
 
@@ -35,7 +35,7 @@ VotingPluginHooks hooks = VotingPluginHooks.getInstance();
 UserManager userManager = hooks.getUserManager();
 ```
 
-Release 7.1.1 `VotingPluginHooks` methods include:
+Release 7.2 `VotingPluginHooks` methods include:
 
 | Method | Purpose |
 |---|---|
@@ -45,7 +45,7 @@ Release 7.1.1 `VotingPluginHooks` methods include:
 | `addCustomReward(RewardInject)` | Registers a custom AdvancedCore reward |
 | `addCustomRequirement(RequirementInject)` | Registers a custom reward requirement |
 
-See [`VotingPluginHooks.java` at 7.1.1](https://github.com/BenCodez/VotingPlugin/blob/7.1.1/VotingPlugin/src/main/java/com/bencodez/votingplugin/VotingPluginHooks.java) for the released contract.
+See [`VotingPluginHooks.java` at 7.2](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/java/com/bencodez/votingplugin/VotingPluginHooks.java) for the released contract.
 
 ## User objects
 
@@ -82,7 +82,7 @@ if (site != null && site.isEnabled()) {
 }
 ```
 
-The second `getVoteSite` argument requests enabled-site filtering. In release
+The second `getVoteSite` argument requests enabled-site filtering. In older versions such as
 7.1.1, a direct key or display-name lookup can still return a disabled site,
 so also check `site.isEnabled()` as shown above. Reward delivery also needs the
 correct online and proxy/Bungee context; do not blindly copy the example when
@@ -111,7 +111,7 @@ plugin.getVoteCommand().add(new CommandHandler(
 
 Use `plugin.getAdminVoteCommand()` to add an `/adminvote` (`/av`) subcommand. For production code, validate argument counts, console access, permissions, and player lookup behavior.
 
-Released examples are available in [`CommandLoader.java` at 7.1.1](https://github.com/BenCodez/VotingPlugin/blob/7.1.1/VotingPlugin/src/main/java/com/bencodez/votingplugin/commands/CommandLoader.java).
+Released examples are available in [`CommandLoader.java` at 7.2](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/java/com/bencodez/votingplugin/commands/CommandLoader.java).
 
 ## VotingPlugin events
 
@@ -124,7 +124,7 @@ public void onVote(PlayerPostVoteEvent event) {
 }
 ```
 
-VotingPlugin 7.1.1 event classes include:
+VotingPlugin 7.2 event classes include:
 
 | Event | When it is used |
 |---|---|
@@ -138,7 +138,7 @@ VotingPlugin 7.1.1 event classes include:
 | `VoteMilestoneRewardEvent` | A VoteMilestone reward completes successfully |
 | `VoteShopPurchaseEvent` | A player attempts a VoteShop purchase |
 
-Use the [7.1.1 `events` source directory](https://github.com/BenCodez/VotingPlugin/tree/7.1.1/VotingPlugin/src/main/java/com/bencodez/votingplugin/events) as the release-authoritative list. AdvancedCore also publishes reward and lifecycle events; check the exact dependency version before depending on one.
+Use the [7.2 `events` source directory](https://github.com/BenCodez/VotingPlugin/tree/7.2/VotingPlugin/src/main/java/com/bencodez/votingplugin/events) as the release-authoritative list. AdvancedCore also publishes reward and lifecycle events; check the exact dependency version before depending on one.
 
 ## Compatibility guidance
 
@@ -148,3 +148,10 @@ Use the [7.1.1 `events` source directory](https://github.com/BenCodez/VotingPlug
 - Avoid reflection when a public API is available.
 - Test integrations with both cached/offline votes and normal online votes.
 
+## Event handling in 7.2+
+
+Cancel `PlayerVoteEvent` before `MONITOR` to prevent the native listener from applying totals and rewards. Cancellation cannot undo work that has already run. Keep asynchronous event handling in mind and schedule player operations on the appropriate server or entity thread.
+
+For VoteShop integrations, avoid assuming purchase callbacks run on an arbitrary worker thread. Keep blocking I/O out of the player callback. The deprecated `BungeeHandler` API remains available for existing integrations in 7.2.
+
+[PlayerVoteEvent cancellation](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/player-vote-event.md)

@@ -12,7 +12,7 @@ dateCreated: '2026-09-20T04:06:01.286Z'
 
 # HTTP Proxy Transport
 
-> **Development-build feature:** `BungeeMethod: HTTP` is not available in the latest public VotingPlugin release, **7.1.1**. [VotingPlugin PR #1594](https://github.com/BenCodez/VotingPlugin/pull/1594) is merged into development at commit [`46088736`](https://github.com/BenCodez/VotingPlugin/commit/460887368d2a980b79bb8cebd518d5a5bd3f5913), but it has not shipped in a public release. Release users do not have the `HTTP` method, its configuration keys, or its proxy commands. Use a build containing `46088736` or later only for development testing; production networks should wait for a compatible public VotingPlugin release.
+> In **7.2+**, set `BungeeMethod: HTTP` on the proxy and participating Bukkit backends. Upgrade 7.1.1 nodes before switching. Keep your current transport until all nodes are ready.
 {.is-warning}
 
 The HTTP proxy method gives every backend an **outbound**, encrypted connection to one HTTPS listener on the BungeeCord or Velocity proxy. Only the proxy listener port needs to be reachable. Backend servers do not expose an HTTP transport port.
@@ -21,15 +21,9 @@ HTTP transports VotingPlugin's normal proxy messages. It does not receive public
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    V[Vote site] -->|Votifier vote| L[VotifierPlus listener]
-    L --> P[VotingPlugin on proxy]
-    P -->|One TLS 1.3 listener| E[Public endpoint and proxy port]
-    B1[Backend: lobby] -->|Outbound HTTPS + client certificate| E
-    B2[Backend: survival] -->|Outbound HTTPS + client certificate| E
-    B3[Other backends] -->|Outbound HTTPS + client certificate| E
-```
+![Vote sites send votes through VotifierPlus to VotingPlugin. Each backend connects outbound with its own client certificate to one TLS 1.3 listener on the proxy.](/assets/VotingPlugin/http-proxy-connections.svg)
+
+The green arrows show which side opens each connection. Votes travel back to the servers over those connections.
 
 The proxy generates a private certificate authority, proxy identity, and short-lived enrollment codes. Each backend enrolls once and receives a client identity bound to its configured `Server` name.
 
@@ -58,7 +52,7 @@ HTTP:
 ```
 
 - `Host` is the local interface on which VotingPlugin listens. Use a narrower address when the network design permits it.
-- `Port` defaults to `1297` in the development configuration.
+- `Port` defaults to `1297` in the 7.2 configuration.
 - `PublicEndpoint` has no usable default. Set the HTTPS origin that every backend can reach directly.
 
 `PublicEndpoint` must point to this VotingPlugin listener. Do not use an HTTP URL, a path below the origin, embedded credentials, a fragment, or a TLS-terminating CDN/reverse proxy.
@@ -150,9 +144,9 @@ To roll back, select the previous method on the proxy and every backend, restore
 
 ## Control WebUI compatibility
 
-Control **v1.0.2** includes negotiated `config.proxy-method.v2` support for HTTP. The latest public VotingPlugin release, 7.1.1, does not advertise that capability and cannot use HTTP. Configure this development transport manually unless every selected node runs a development build containing merged commit `46088736` or later.
+With Control v1.0.2, verify the proxy and every selected backend advertise `config.proxy-method.v2` before selecting HTTP. Nodes offering only v1 cannot configure HTTP.
 
-Control [PR #13](https://github.com/BenCodez/VotingPlugin-Control/pull/13) has been included since v1.0.0 and remains available in v1.0.2, while the merged-but-unreleased VotingPlugin commit `46088736` provides the node-side `config.proxy-method.v2` workflow for HTTP. The proxy-method workflow previews the change and then asks for browser confirmation before applying it. Verify that the proxy and every selected backend advertise v2 before using the WebUI. For production networks, wait for a compatible public VotingPlugin release. Retain console access and external backups for rollback.
+Preview the change, confirm it in the browser and verify backend enrollment. Keep console access and backups for rollback. See [proxy recovery](/votingplugin/proxy-vote-recovery) if deliveries remain pending.
 
 ## Troubleshooting
 
@@ -179,8 +173,7 @@ Control [PR #13](https://github.com/BenCodez/VotingPlugin-Control/pull/13) has b
 
 ## Source references
 
-- [VotingPlugin HTTP transport PR #1594](https://github.com/BenCodez/VotingPlugin/pull/1594)
-- [Merged HTTP transport guide](https://github.com/BenCodez/VotingPlugin/blob/460887368d2a980b79bb8cebd518d5a5bd3f5913/docs/http-transport.md)
-- [Merged proxy configuration](https://github.com/BenCodez/VotingPlugin/blob/460887368d2a980b79bb8cebd518d5a5bd3f5913/VotingPlugin/src/main/resources/bungeeconfig.yml)
-- [Merged backend configuration](https://github.com/BenCodez/VotingPlugin/blob/460887368d2a980b79bb8cebd518d5a5bd3f5913/VotingPlugin/src/main/resources/BungeeSettings.yml)
+- [7.2 HTTP transport guide](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/http-transport.md)
+- [7.2 proxy configuration](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/resources/bungeeconfig.yml)
+- [7.2 backend configuration](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/resources/BungeeSettings.yml)
 

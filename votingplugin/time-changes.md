@@ -16,7 +16,7 @@ VotingPlugin uses **Java’s LocalDateTime** with **ZoneId.of()** to handle time
 
 ## ⚙️ Configuration Options
 
-### Automatic resets in 7.2-SNAPSHOT
+### Automatic resets in 7.2+
 
 Backend `Config.yml` and proxy `bungeeconfig.yml` each default to the following settings.
 
@@ -28,6 +28,8 @@ AutomaticTimeChanges:
 ```
 
 Each flag controls automatic changes detected locally for that period. For example, `Month: false` leaves daily and weekly processing enabled with the other defaults above. Manual force commands still work. A backend can still process a proxy-directed change through `GlobalData` even when local detection is disabled. Check the proxy's flags before relying on a paused reset.
+
+In **7.2+**, shared MySQL backends with local schedules can coordinate the database rollover even without GlobalData. See [shared storage behavior](/votingplugin/global-data-handling). In **7.1.1**, the three independent automatic switches are unavailable.
 
 ### 🕐 Time Offset
 
@@ -96,7 +98,7 @@ You can view the time VotingPlugin is currently using:
 
 ### 🧨 Forcing Time Changes
 
-VotingPlugin 7.1.1 provides two manual commands with different scopes.
+VotingPlugin 7.2 provides two manual commands with different scopes.
 
 On a standalone or backend server, run this command from the server console:
 
@@ -108,7 +110,7 @@ On BungeeCord or Velocity, set `GlobalData.Enabled: true` in the proxy's `bungee
 
     /votingpluginproxy forcetimechange <DAY|WEEK|MONTH>
 
-Run it from the proxy console or as a proxy command sender with `votingpluginproxy.admin`. The proxy coordinates the selected change with participating backend servers. When GlobalData is disabled, VotingPlugin 7.1.1 logs that the proxy time-change event is ignored and does not instruct a backend to process it.
+Use the proxy console or `votingpluginproxy.admin`. The proxy coordinates participating servers only when GlobalData is enabled. Local automatic rollovers are separate.
 
 Use either command only during controlled testing or maintenance, with current backups.
 

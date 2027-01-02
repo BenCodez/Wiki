@@ -76,4 +76,6 @@ Redis runs on the same machine as every connecting proxy.
 > Multi-proxy support is advanced. Test vote forwarding, duplicate prevention, reconnect behavior, and reward delivery before using it in production.
 {.is-warning}
 
+## Protect the proxy link
 
+In **7.2+**, check `MultiProxyRedis.UseExistingConnection` on each proxy before enabling TLS. With `false` (the default), set `MultiProxyRedis.SSL: true` for the separate connection. With `true`, the proxy reuses the ordinary Redis connection and ignores `MultiProxyRedis.SSL`. Set `Redis.SSL: true` instead. Use the TLS hostname and port on the active connection. Coordinate `SharedTransportAuthentication` and `CommunicationEncryption` across proxies using the [security guide](/votingplugin/proxy-communication-security).

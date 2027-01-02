@@ -10,7 +10,7 @@ dateCreated: '2026-11-10T00:06:03.644Z'
 
 # Rewards Cookbook — copyable recipes for server administrators
 
-These examples target **stable VotingPlugin 7.1.1** and its bundled AdvancedCore reward system. Pick the correct file and merge the example into the existing section; do not paste duplicate top-level YAML keys.
+These examples target **stable VotingPlugin 7.2** and its bundled AdvancedCore reward system. Pick the correct file and merge the example into the existing section; do not paste duplicate top-level YAML keys.
 
 > **Before editing:** Back up your files, use spaces instead of tabs, reload only when the relevant setting supports it, and test with a known player. A successful `/av vote <player> <site>` checks internal reward handling, **not** the public Votifier port. Follow [first-vote verification](/VotingPlugin/Getting-Started-Verification) for an end-to-end test.
 {.is-info}
@@ -114,7 +114,7 @@ VoteMilestones:
         Player: '&aThanks for your very first vote!'
 ```
 
-The 7.1.1 defaults already contain a first-vote milestone. **Edit the existing entry** rather than adding another enabled first-vote milestone. The first vote brings the lifetime total to 1.
+The 7.2 defaults already contain a first-vote milestone. **Edit the existing entry** rather than adding another enabled first-vote milestone. The first vote brings the lifetime total to 1.
 
 ## 6. Reward every 25 lifetime votes
 
@@ -203,7 +203,7 @@ Shop:
           Amount: 1
 ```
 
-This is the ordinary `Shop:` item structure in 7.1.1. Only merge one item, not a duplicate `Shop:` root. Players can use `/vote shop` to open the shop. Vote points are configured separately in `Config.yml`. See [VoteShop](/VotingPlugin/voteshop).
+This is the ordinary `Shop:` item structure in 7.2. Only merge one item, not a duplicate `Shop:` root. Players can use `/vote shop` to open the shop. Vote points are configured separately in `Config.yml`. See [VoteShop](/VotingPlugin/voteshop).
 
 ## 10. Give a better reward to VIPs
 

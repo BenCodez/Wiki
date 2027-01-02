@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" role="img" aria-labelledby="title desc">
+  <title id="title">VotingPlugin HTTP proxy connections</title>
+  <desc id="desc">The vote site sends votes to VotifierPlus on the proxy, which passes them to VotingPlugin. Lobby, survival and other backends each initiate outbound HTTPS with a client certificate to one shared TLS 1.3 listener on the proxy.</desc>
+  <rect width="1080" height="640" rx="22" fill="#f5f8fc"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#122d47" text-anchor="middle">
+    <text x="42" y="57" text-anchor="start" font-size="34" font-weight="bold">VotingPlugin HTTP connections</text>
+    <rect x="322" y="87" width="718" height="280" rx="22" fill="#122d47"/>
+    <text x="681" y="128" fill="#cde7ff" font-size="21" font-weight="bold">Velocity or BungeeCord proxy</text>
+    <g fill="#fff" stroke="#b9d1ec" stroke-width="2">
+      <rect x="40" y="149" width="176" height="92" rx="14"/>
+      <rect x="354" y="149" width="258" height="92" rx="14"/>
+      <rect x="742" y="149" width="266" height="92" rx="14"/>
+    </g>
+    <g stroke="#205ca3" stroke-width="2.4" fill="none">
+      <circle cx="128" cy="177" r="17"/><ellipse cx="128" cy="177" rx="8" ry="17"/>
+      <path d="M111 177H145M114 168H142M114 186H142"/>
+    </g>
+    <g font-size="23" font-weight="bold">
+      <text x="128" y="224">Vote site</text>
+      <text x="483" y="189">VotifierPlus</text>
+      <text x="875" y="203">VotingPlugin</text>
+    </g>
+    <text x="483" y="218" font-size="20">Vote listener</text>
+    <text x="269" y="176" font-size="18" fill="#205ca3">Votifier</text>
+    <path fill="#205ca3" d="M216 192H322V198H216Z"/>
+    <path fill="#95caff" d="M322 192H336V183L354 195 336 207V198H322Z"/>
+    <path fill="#95caff" d="M612 192H723V183L742 195 723 207V198H612Z"/>
+    <text x="677" y="176" font-size="18" fill="#e0efff">Vote</text>
+    <path stroke="#66e2cc" stroke-width="4" d="M875 241V269"/>
+    <rect x="354" y="269" width="654" height="75" rx="13" fill="#c4f6eb"/>
+    <g stroke="#08675c" stroke-width="4" fill="none">
+      <rect x="383" y="300" width="31" height="26" rx="5"/><path d="M389 300V293a10 10 0 0 1 20 0V300"/>
+    </g>
+    <text x="699" y="300" fill="#07584f" font-size="22" font-weight="bold">One TLS 1.3 listener</text>
+    <text x="699" y="328" fill="#07584f" font-size="20">Shared public endpoint and proxy port</text>
+    <g fill="none" stroke="#087d71" stroke-width="5">
+      <path d="M190 518V419Q190 400 209 400H399Q418 400 418 381V366"/>
+      <path d="M540 518V366M890 518V366"/>
+    </g>
+    <g fill="#087d71"><path d="M406 370L418 350 430 370ZM528 370L540 350 552 370ZM878 370L890 350 902 370Z"/></g>
+    <rect x="168" y="433" width="744" height="58" rx="29" fill="#075f58"/>
+    <text x="540" y="470" fill="#fff" font-size="22" font-weight="bold">Outbound HTTPS · One client certificate per server</text>
+    <g transform="translate(40 518)">
+      <rect width="300" height="82" rx="15" fill="#fff" stroke="#81c7bb" stroke-width="2"/>
+      <g fill="#087d71"><rect x="24" y="23" width="40" height="16" rx="4"/><rect x="24" y="43" width="40" height="16" rx="4"/></g>
+      <g fill="#fff"><circle cx="33" cy="31" r="3"/><circle cx="33" cy="51" r="3"/></g>
+      <text x="178" y="49" font-size="22" font-weight="bold">Lobby</text>
+    </g>
+    <g transform="translate(390 518)">
+      <rect width="300" height="82" rx="15" fill="#fff" stroke="#81c7bb" stroke-width="2"/>
+      <g fill="#087d71"><rect x="24" y="23" width="40" height="16" rx="4"/><rect x="24" y="43" width="40" height="16" rx="4"/></g>
+      <g fill="#fff"><circle cx="33" cy="31" r="3"/><circle cx="33" cy="51" r="3"/></g>
+      <text x="178" y="49" font-size="22" font-weight="bold">Survival</text>
+    </g>
+    <g transform="translate(740 518)">
+      <rect width="300" height="82" rx="15" fill="#fff" stroke="#81c7bb" stroke-width="2"/>
+      <g fill="#087d71"><rect x="24" y="23" width="40" height="16" rx="4"/><rect x="24" y="43" width="40" height="16" rx="4"/></g>
+      <g fill="#fff"><circle cx="33" cy="31" r="3"/><circle cx="33" cy="51" r="3"/></g>
+      <text x="178" y="49" font-size="22" font-weight="bold">Other backends</text>
+    </g>
+  </g>
+</svg>

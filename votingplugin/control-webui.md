@@ -12,8 +12,8 @@ dateCreated: '2026-09-14T22:11:24.266Z'
 
 # VotingPlugin Control WebUI
 
-> **Development-build feature:** Control integration is not available in the latest public VotingPlugin release, **7.1.1**. Unless a section requires a later development build, the management and inspection suite described here requires a development build containing merged commit [`034e39aa`](https://github.com/BenCodez/VotingPlugin/commit/034e39aae5890db249a51109fa0ee2d2561b7142) or later and [VotingPlugin-Control v1.0.2](https://github.com/BenCodez/VotingPlugin-Control/releases/tag/v1.0.2). Release users do not have the VotingPlugin connector or hosting settings yet. Details may change before a compatible VotingPlugin release.
-{.is-warning}
+> **In 7.2+**, enable the optional connector on each node you want to manage. In 7.1.1 the hosting and connector settings are unavailable. Control has its own release cycle.
+{.is-info}
 
 VotingPlugin Control is an optional, local-first management application for a VotingPlugin network. Its WebUI can show enrolled proxies and backends, coordinate reviewed configuration changes, and request bounded read-only diagnostics from capable backend nodes.
 
@@ -21,8 +21,8 @@ Control does **not** receive votes or replace VotingPlugin's existing proxy comm
 
 ## Control v1.0.2 compatibility boundary
 
-> **VotingPlugin 7.1.1 is not compatible with these workflows:** Control v1.0.2 includes the scope-first WebUI, network-aware visual General Settings, Vote Sites and Rewards editors, the Full YAML workbench, negotiated HTTP proxy-method switching, a private VotingPlugin artifact store, and VotingPlugin JAR staging. Existing named reward-file editing requires merged VotingPlugin commit [`4fd3b439`](https://github.com/BenCodez/VotingPlugin/commit/4fd3b4396c0c475f4adecfd6f1c70fa06d13c157) or later. Verified JAR staging requires merged commit [`e89e60bd`](https://github.com/BenCodez/VotingPlugin/commit/e89e60bd064f96c90499b6b5cabfe1ea2ae143e9) or later. HTTP and its negotiated `config.proxy-method.v2` workflow require merged development commit [`46088736`](https://github.com/BenCodez/VotingPlugin/commit/460887368d2a980b79bb8cebd518d5a5bd3f5913) or later. These changes are merged into development but have not shipped in a public VotingPlugin release. Installing Control v1.0.2 alone does not add them to release VotingPlugin nodes; wait for a compatible public VotingPlugin release.
-{.is-warning}
+> This guide describes [Control v1.0.2](https://github.com/BenCodez/VotingPlugin-Control/releases/tag/v1.0.2) workflows. Check the capabilities advertised by each connected node before editing reward files, switching HTTP transport or staging an update.
+{.is-info}
 
 Control v1.0.2 includes these bounded workflows without changing Control's role in vote processing:
 
@@ -37,19 +37,11 @@ Control v1.0.2 includes these bounded workflows without changing Control's role 
 - The Full YAML workbench identifies the source node, file, and retained revision; shows synchronized line numbers, document size, cursor position, and confirmed or unsaved state; and provides bounded in-document search. These browser-side aids do not parse, normalize, save, or bypass the connector's redaction and preview validation.
 - The full YAML editor and guided configuration workflows now say that nothing has been saved after a successful preview, focus **Approve and apply** when it is available, and treat Ctrl/Command+S in the full YAML editor as preview-only. Proxy-method switching uses its separate preview and browser-confirmation flow.
 
-Continue using manual VotingPlugin updates and manual HTTP configuration unless every selected node runs a compatible development build and advertises the required capability. For production networks, wait for a compatible public VotingPlugin release.
+For older nodes, install VotingPlugin 7.2+ manually before using Control. Keep console access and a backup until each selected node reconnects and reports the expected capabilities.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    A[Administrator browser] -->|WebUI over HTTPS or trusted local HTTP| C[One hosted Control service]
-    P[Proxy VotingPlugin connector] -->|Outbound HTTP or HTTPS| C
-    B1[Backend VotingPlugin connector] -->|Outbound HTTP or HTTPS| C
-    B2[Other backend connectors] -->|Outbound HTTP or HTTPS| C
-    P -.->|Existing selected vote transport| B1
-    P -.->|Existing selected vote transport| B2
-```
+![The browser and all VotingPlugin nodes reach one hosted Control service. Votes travel directly from the proxy to the backends.](/assets/VotingPlugin/control-webui-connections.svg)
 
 Run one Control service for the network. It can be supervised by either one BungeeCord/Velocity proxy or one Bukkit/Paper backend. Every participating proxy or backend initiates its own outbound connection to Control; enabling Control does not open an inbound listener inside a Minecraft process.
 
@@ -62,7 +54,7 @@ Hosting and enrollment are separate:
 ## Before you start
 
 1. Back up the VotingPlugin configuration on every participating node.
-2. Install the same compatible VotingPlugin development build on the proxy and backends you will manage.
+2. Install the same VotingPlugin 7.2+ release on the proxy and backends you will manage.
 3. Decide which **one** proxy or backend will host Control.
 4. Decide how every enrolled node will reach that listener.
 5. Use loopback or a trusted private network for HTTP. Use HTTPS or a private authenticated tunnel across an untrusted network.
@@ -70,7 +62,7 @@ Hosting and enrollment are separate:
 
 Control authentication does not encrypt traffic. Never expose a plaintext Control listener directly to the public internet.
 
-For agent-assisted vote-site previews, see [VotingPlugin Control MCP](/votingplugin/control-mcp). That workflow uses Control v1.1.2 and a compatible VotingPlugin development build.
+For agent-assisted vote-site previews, see [VotingPlugin Control MCP](/votingplugin/control-mcp). That workflow uses Control v1.1.2 and VotingPlugin 7.2+.
 
 ## Host Control on a proxy
 
@@ -166,7 +158,7 @@ Each node receives a separate credential bound to its stable node ID. A credenti
 
 When the proxy hosts Control and enrolls itself through the same local listener, VotingPlugin can generate the proxy credential and install only its SHA-256 verifier into Control automatically.
 
-> **Development builds only:** Cross-transport backend enrollment requires merged VotingPlugin commit [`0b90ca3e`](https://github.com/BenCodez/VotingPlugin/commit/0b90ca3e9b5bc133927d40fc5c0b63d68f061329) or later. VotingPlugin 7.1.1 does not include automatic Control enrollment.
+> In **7.2+**, backend enrollment can use the existing proxy transport. Verify the backend name and connection before enabling enrollment.
 {.is-warning}
 
 Automatic backend enrollment can use the selected `BungeeMethod`: `PLUGINMESSAGING`, `HTTP`, `REDIS`, `MQTT`, `SOCKETS`, or `MYSQL`. Each backend uses:
@@ -284,7 +276,7 @@ Control v1.0.2 retains `MYSQL`, `PLUGINMESSAGING`, `REDIS`, `MQTT`, and `SOCKETS
 
 Control v1.0.2 provides a **Plugin update** workspace. It can accept one bounded local VotingPlugin JAR or download the latest successful development build from a fixed bencodez.com Jenkins job; administrators cannot supply an arbitrary remote URL. Control verifies the embedded plugin identity, computes the SHA-256, stores the artifact by that digest, and shows which connected nodes currently advertise `plugin.deploy.v1` before an operation is created. Direct plain-HTTP uploads require the actual client socket to be loopback, link-local, private IPv4, or IPv6 ULA. Uploads through a reverse proxy require HTTPS, secure cookies, and an explicitly trusted proxy that overwrites `X-Forwarded-Proto`.
 
-VotingPlugin 7.1.1 does not advertise `plugin.deploy.v1`. Manually install a development build containing merged commit `e89e60bd` or later once on every intended node. Endpoint eligibility is enforced by the installed connector build: use HTTPS unless that build explicitly documents and enables another supported local/private policy, and follow its initialization diagnostic when the capability is withheld. Windows proxy nodes remain ineligible and must be updated manually. After eligible nodes reconnect, Control can stage later VotingPlugin JARs.
+VotingPlugin 7.1.1 does not advertise `plugin.deploy.v1`. Manually install VotingPlugin 7.2+ once on every intended node. Use HTTPS for remote staging. In 7.2+, loopback or verified same-node localhost can use HTTP. Private HTTP staging requires explicit opt-in through `Control.AllowInsecureHttpPluginDeployment`, disabled by default. Review connector startup diagnostics if staging is unavailable. Windows proxy nodes remain ineligible and must be updated manually. After eligible nodes reconnect, Control can stage later VotingPlugin JARs.
 
 Each selected node downloads the exact verified artifact through a session- and attempt-bound lease, stages it for the next process start, and reports either `RESTART_REQUIRED` or a bounded failure. Bukkit backends preserve the filename of the currently installed VotingPlugin JAR when placing the update in the server update folder. Control never hot reloads VotingPlugin, restarts a server, or turns a failed target into an automatic retry. Review the per-node result, then restart successful targets through the normal server-management process.
 
@@ -330,7 +322,7 @@ These views do not allow SQL, arbitrary player enumeration, raw configuration or
 
 VoteLog views contain retained **logged events**, not a complete packet or command trace. A correlation timeline does not prove that every transport hop or reward command was recorded.
 
-On VotingPlugin development builds containing `241584e2` or later, the backend reports a VoteLog read failure during a summary, search, or trace as unavailable. If a source is unavailable, check database connectivity and whether the backend can read the VoteLog table before trusting the result. A successful empty search means no matching retained events for that query. A trace with unavailable sources can still show events from other nodes.
+In VotingPlugin 7.2+, the backend reports a VoteLog read failure during a summary, search, or trace as unavailable. If a source is unavailable, check database connectivity and whether the backend can read the VoteLog table before trusting the result. A successful empty search means no matching retained events for that query. A trace with unavailable sources can still show events from other nodes.
 
 > Changing `VoteLogging.Enabled` writes and reloads `Config.yml`, but the runtime VoteLog manager is created or closed only during plugin startup. Restart VotingPlugin after changing this setting. A newly enabled node can report enabled but unavailable until restart.
 {.is-warning}
@@ -360,7 +352,7 @@ On VotingPlugin development builds containing `241584e2` or later, the backend r
 | VoteLog says enabled but unavailable | Restart VotingPlugin after enabling VoteLogging, then check database connectivity and table readability. |
 | Network Doctor is healthy but votes still fail | Run a real Votifier vote through the complete public listener and delivery path. Network Doctor is not a synthetic vote test. |
 | The hosted update rolled back | Inspect the hosted log and retained failed candidate. Do not bypass digest or health verification. |
-| No connected node is eligible for a VotingPlugin deployment | VotingPlugin 7.1.1 lacks `plugin.deploy.v1`. Manually install a development build containing merged commit `e89e60bd` or later once, then reconnect the node. Use HTTPS unless that connector build explicitly documents and enables another supported local/private policy, and check its initialization diagnostic for the exact reason staging was withheld. Windows proxy nodes are intentionally ineligible and require manual updates. |
+| No connected node is eligible for a VotingPlugin deployment | VotingPlugin 7.1.1 lacks `plugin.deploy.v1`. Manually install VotingPlugin 7.2+ once, then reconnect the node. Use HTTPS unless that connector build explicitly documents and enables another supported local/private policy, and check its initialization diagnostic for the exact reason staging was withheld. Windows proxy nodes are intentionally ineligible and require manual updates. |
 | A VotingPlugin deployment says `RESTART_REQUIRED` | The JAR was staged successfully but is not active yet. Restart that node through the normal server-management process. |
 
 ## Disable Control
@@ -389,7 +381,7 @@ On a proxy, set `Control.Enabled: false` as well. Disabling or removing Control 
 
 ## Source references
 
-- [VotingPlugin Control connector implementation notes](https://github.com/BenCodez/VotingPlugin/blob/master/docs/control-connector.md)
+- [VotingPlugin Control connector implementation notes](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/control-connector.md)
 - [VotingPlugin Control management reference](https://github.com/BenCodez/VotingPlugin-Control/blob/main/docs/control-management.md)
 - [VotingPlugin Control v1.0.2](https://github.com/BenCodez/VotingPlugin-Control/releases/tag/v1.0.2)
 - [Automatic settings and HTTP v2 merge (Control PR #13)](https://github.com/BenCodez/VotingPlugin-Control/pull/13)
@@ -404,7 +396,6 @@ On a proxy, set `Control.Enabled: false` as well. Disabling or removing Control 
 - [Network-aware General Settings (Control PR #25)](https://github.com/BenCodez/VotingPlugin-Control/pull/25)
 - [Named reward-file connector capability (VotingPlugin PR #1612)](https://github.com/BenCodez/VotingPlugin/pull/1612)
 - [VotingPlugin deployment capability (VotingPlugin PR #1609)](https://github.com/BenCodez/VotingPlugin/pull/1609)
-- [VotingPlugin HTTP and deployment capabilities (PR #1594)](https://github.com/BenCodez/VotingPlugin/pull/1594)
-- [VotingPlugin proxy configuration management merge (PR #1596)](https://github.com/BenCodez/VotingPlugin/pull/1596)
-- [Development backend `Config.yml`](https://github.com/BenCodez/VotingPlugin/blob/master/VotingPlugin/src/main/resources/Config.yml)
-- [Development proxy `bungeeconfig.yml`](https://github.com/BenCodez/VotingPlugin/blob/master/VotingPlugin/src/main/resources/bungeeconfig.yml)
+- [VotingPlugin 7.2 connector guide](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/control-connector.md)
+- [7.2 backend `Config.yml`](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/resources/Config.yml)
+- [7.2 proxy `bungeeconfig.yml`](https://github.com/BenCodez/VotingPlugin/blob/7.2/VotingPlugin/src/main/resources/bungeeconfig.yml)

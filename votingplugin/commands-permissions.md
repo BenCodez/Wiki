@@ -12,15 +12,12 @@ dateCreated: '2025-08-30T22:18:03.502Z'
 
 ## Primary commands and optional aliases
 
-> **Availability:** The full command-unregistration behavior described below is
-> available only in development builds containing
-> [VotingPlugin PR #1548](https://github.com/BenCodez/VotingPlugin/pull/1548),
-> merged after the latest public release, **7.1.1**. In 7.1.1,
-> `LoadCommandAliases: false` prevents VotingPlugin from wiring the optional
-> alias executors, but the commands declared in `plugin.yml` remain registered.
+> In **7.2+**, disabling optional aliases releases their command names at startup. In **7.1.1**, `LoadCommandAliases: false` skips wiring alias executors but leaves declarations registered.
 {.is-warning}
 
-### Player command settings in 7.2-SNAPSHOT
+### Player command settings in 7.2+
+
+The examples use the default `/vote` root. If you rename it, use the configured name for player subcommands.
 
 The backend defaults in `Config.yml` preserve the usual command name.
 
@@ -37,11 +34,26 @@ Setting `VoteCommandEnabled: false` unregisters the player root, standalone play
 | --- | --- | --- |
 | `/vote streaks` | `VotingPlugin.Commands.Vote.Streaks` | Open the read-only [streak menu](/votingplugin/votestreak-system). |
 | `/vote dateevents` | `VotingPlugin.Commands.Vote.DateEvents` | Browse event progress and thresholds. |
-| `/av vm check <player>` | `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` | Evaluate stored totals and potentially **grant rewards**. See [VoteMilestones](/votingplugin/votemilestones). |
+| `/av votemilestone check <player>` or `/av vm check <player>` | `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` | Evaluate stored totals on standalone servers. Can **grant rewards**. |
+| `/vote togglereminders` | `VotingPlugin.Commands.Vote.ToggleReminders` | Toggle personal [vote reminders](/votingplugin/votereminders). |
+| `/av changebedrockprefix <old> <new>` | `VotingPlugin.Commands.AdminVote.ChangeBedrockPrefix` | [Update Floodgate names](/votingplugin/bedrock-player-support). |
+| `av OfflineVoteRecovery list` or `av OfflineVoteRecovery <player> status` | `VotingPlugin.Commands.AdminVote.OfflineVoteRecovery` | Inspect interrupted offline batches from the console. |
+| `av NameMCLikeRecovery <uuid> status` | `VotingPlugin.Commands.AdminVote.NameMCLikeRecovery` | Inspect an interrupted NameMC reward from the console. |
+
+See [Offline Reward Recovery](/votingplugin/offline-reward-recovery) before resolving a batch. For date events, use `/av DateVoteMilestone` or `/av DVM` followed by an action below. Each action requires `VotingPlugin.Commands.AdminVote.DateVoteMilestone.<action>` or `VotingPlugin.Admin`.
+
+| Action and arguments | Effect |
+| --- | --- |
+| `Status <player-id> <event>` or `Preview <player-id> <event>` | Inspect progress without submitting rewards. |
+| `SetVotes <player-id> <event> <count>` | Set 0–4096 votes while preserving receipts and prior reward decisions. |
+| `Force <player-id> <event> <milestone>` | Submit the selected reward while respecting prior submissions. |
+| `ForceNoLimits <player-id> <event> <milestone>` | Can repeat submitted rewards. Uncertain reservations remain blocked. |
+
+See [date event configuration](/votingplugin/votemilestones) before changing counts.
 
 ### Default commands and aliases
 
-VotingPlugin 7.1.1 registers these primary commands:
+With the default settings, VotingPlugin registers these primary commands:
 
 - `/vote`
 - `/adminvote`
@@ -72,7 +84,7 @@ by VotingPlugin:
 LoadCommandAliases: true
 ```
 
-On a development build containing PR #1548, set `LoadCommandAliases: false` and
+In 7.2+, set `LoadCommandAliases: false` and
 fully restart the server when those command names should be available to other
 plugins. VotingPlugin unregisters its optional command declarations and their
 short aliases. Use `/av reload` for administrator reloads. If the player root is enabled, use `/vote gui` or the equivalent under your configured root.
@@ -718,3 +730,12 @@ to view a specific player's permissions. For another page, use
     /votingpluginproxy multiproxystatus
 ```
 
+### Additional proxy commands in 7.2+
+
+Use `votingpluginproxy.admin` or the proxy console.
+
+| Command | Purpose |
+| --- | --- |
+| `/votingpluginproxy retryvote <player> <site> <id>` | [Finish an interrupted manual vote](/votingplugin/proxy-vote-recovery) with its original ID. |
+| `/votingpluginproxy httpcode <server>` | Create a one-time enrollment code for one [HTTP backend](/votingplugin/proxy-method-http). |
+| `/votingpluginproxy httprevoke <server>` | Revoke that backend's identity before re-enrollment. |

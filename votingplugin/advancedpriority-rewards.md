@@ -10,7 +10,7 @@ dateCreated: '2026-02-16T22:48:52.659Z'
 
 # AdvancedPriority Rewards
 
-`AdvancedPriority` is available in VotingPlugin 7.1.1 through its bundled AdvancedCore reward system. It evaluates child rewards in YAML order and runs the **first** child whose requirements pass.
+`AdvancedPriority` is available in VotingPlugin 7.2 through its bundled AdvancedCore reward system. It evaluates child rewards in YAML order and runs the **first** child whose requirements pass.
 
 Use it for mutually exclusive rank tiers, ordered chance attempts, or a final fallback.
 

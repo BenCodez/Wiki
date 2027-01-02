@@ -12,7 +12,7 @@ dateCreated: '2026-11-09T23:10:31.492Z'
 
 This walkthrough is for **one Paper/Spigot server**, without Velocity or BungeeCord. By the end, a real vote from one configured website should be received and rewarded.
 
-> **Version:** VotingPlugin **7.1.1**, requiring **Java 21**. You do **not** need MySQL, `BungeeSettings.yml`, or a proxy for this setup; the default `DataStorage: SQLITE` is fine.
+> **VotingPlugin 7.2** requires Java 21. Keep `DataStorage: SQLITE` for standalone use. In **7.2+**, SQLite JDBC must be provided by the platform or a [compatible driver](/votingplugin/upgrade-and-rollback). No proxy or MySQL is required.
 {.is-info}
 
 ## 1. Install VotingPlugin and a vote listener
@@ -64,7 +64,7 @@ Or search for a matching preset using the real voting-page URL:
 /av VotePresets https://your-server-list.example/vote
 ```
 
-Follow the prompts and review the generated `VoteSites.yml` entry. The URL must include `https://` or `http://`; not every listing has a preset. This 7.1.1 feature needs access to GitHub to load presets. See [VotingPlugin Presets](/VotingPlugin/VotingPlugin-Presets).
+Follow the prompts and review the generated `VoteSites.yml` entry. The URL must include `https://` or `http://`; not every listing has a preset. The preset lookup needs access to GitHub to load presets. See [VotingPlugin Presets](/VotingPlugin/VotingPlugin-Presets).
 
 ### Option B — automatically detect the service-site name
 
@@ -120,7 +120,7 @@ See [Verify Your First Vote](/VotingPlugin/Getting-Started-Verification) for exa
 ## 5. Finish safely
 
 - Once **all intended sites** exist and work, set `AutoCreateVoteSites: false` in VotingPlugin's `Config.yml` and reload. This stops unexpected, unknown service identifiers from creating new site entries.
-- In **7.1.1**, temporarily re-enable `AutoCreateVoteSites` before adding a new site **through `/av gui`**; direct `VoteSites.yml` editing still works when disabled. See [Service Sites](/VotingPlugin/Service-sites).
+- In **7.2+**, leave `AutoCreateVoteSites: false` when adding sites through `/av gui`. In 7.1.1 the GUI required automatic creation. See [Service Sites](/votingplugin/service-sites).
 - Back up your configurations and test both online and offline rewards before making more complex changes.
 - Move on to [Reward Examples](/VotingPlugin/Reward-Examples) or [VoteShop](/VotingPlugin/voteshop).
 

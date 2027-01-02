@@ -10,7 +10,7 @@ dateCreated: '2026-11-25T00:00:00.000Z'
 
 # VotingPlugin Control MCP
 
-> **Development builds only:** This guide uses [VotingPlugin Control v1.1.2](https://github.com/BenCodez/VotingPlugin-Control/releases/tag/v1.1.2) with a compatible VotingPlugin development build. The connector is present in development commit `d9d64569` and is unavailable in VotingPlugin 7.1.1. Installing the Control release alone does not add the connector to a 7.1.1 server.
+> In **7.2+**, enable the VotingPlugin connector before following this guide for [Control v1.1.2](https://github.com/BenCodez/VotingPlugin-Control/releases/tag/v1.1.2). Installing Control alone cannot add the connector to a 7.1.1 server.
 {.is-warning}
 
 Use this guide to let Codex read one named vote site on a backend and prepare a change for you to review. The agent can propose edits and follow their status. You approve and apply the proposal in the Control WebUI.

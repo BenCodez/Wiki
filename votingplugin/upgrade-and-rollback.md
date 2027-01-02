@@ -14,12 +14,12 @@ dateCreated: '2026-11-10T00:46:26.337Z'
 
 This guide is for administrators **updating an existing installation**, including standalone Paper servers and Velocity/BungeeCord networks. It focuses on preserving voting data and having a tested rollback before replacing a JAR.
 
-> **Version baseline (November 2026):** The latest published stable release is **VotingPlugin 7.1.1**, published July 23, 2026, and compiled for **Java 21**. Changes on the `master`/7.2-SNAPSHOT development line may not exist in that stable release. Check the [release list](https://github.com/BenCodez/VotingPlugin/releases) and [Spigot resource](https://www.spigotmc.org/resources/votingplugin.15358/) for the exact artifact being installed.
+> **VotingPlugin 7.2** requires Java 21. Keep your current player identity settings, including `OnlineMode`, and coordinate proxy and backend upgrades.
 {.is-info}
 
 ## Preparing for 7.2
 
-This checklist covers [7.2-SNAPSHOT](https://github.com/BenCodez/VotingPlugin/tree/ec2e5ee363bd070436553acc644a969c418c3321). Check the final release notes before deploying. Keep a copy of the working JAR, configuration, keys and matching database backup as described below.
+In **7.2+**, check the [tagged configuration](https://github.com/BenCodez/VotingPlugin/tree/7.2/VotingPlugin/src/main/resources) against your existing files. Preserve the working JAR, keys, data directories and matching database backup.
 
 | Before you upgrade | What to verify on a staging copy |
 | --- | --- |
@@ -30,7 +30,10 @@ This checklist covers [7.2-SNAPSHOT](https://github.com/BenCodez/VotingPlugin/tr
 | Queued rewards | Deliver two offline votes to one test player. Check both the per-vote grants and the single [shared reward](/votingplugin/where-to-set-rewards). |
 | Resets and awards | Compare [time change settings](/votingplugin/time-changes) on the proxy and backends. Check [loaded rankings](/votingplugin/performance-settings) before the next award period. |
 
-Keep the existing storage type and player identity settings during the upgrade. Test optional [date events](/votingplugin/votemilestones) separately after ordinary votes, rewards and restarts pass.
+Keep the existing storage type and player identity settings. Verify ordinary votes before enabling optional [date events](/votingplugin/votemilestones) or [Control](/votingplugin/control-webui).
+
+Existing configurations without [MySQL startup recovery](/votingplugin/database-startup-recovery) still fail immediately on a startup connection error. Preserve the proxy outbox, backend receipts, pending reward markers and local rollover files. Review [proxy deliveries](/votingplugin/proxy-vote-recovery) and [interrupted rewards](/votingplugin/offline-reward-recovery) before replaying anything.
+
 
 ## 1. Identify the installation before touching files
 
@@ -119,7 +122,7 @@ Rollback can lose activity between the backup and failure. A recoverable backup 
 
 The [storage migration guide](/VotingPlugin/Transferring-data-storage-within-plugin) documents `/av converttodata <storage>` and `/av convertfromdata <storage>`. These commands **copy** user data and do not change `DataStorage` automatically. Back up source and destination, pause vote intake, verify the copy, switch storage, and restart only after confirmation.
 
-For existing proxy networks, keep the supported shared-SQL layout; a local SQLite backend is not a drop-in replacement for the shared database.
+For existing Bukkit proxy networks, keep the supported shared-SQL layout; a local SQLite backend is not a drop-in replacement for the shared database.
 
 ### Player identities (online/offline-mode and Bedrock)
 

@@ -65,7 +65,7 @@ Configure the same SQL database and use:
 AllowUnjoined: true
 ```
 
-This lowercase-d spelling is the backend key. The proxy key is separately named `AllowUnJoined`; in the standard 7.1.1 proxy-managed layout it remains `false`, so the proxy validates the player before forwarding.
+This lowercase-d spelling is the backend key. The proxy key is separately named `AllowUnJoined`; in the standard 7.2 proxy-managed layout it remains `false`, so the proxy validates the player before forwarding.
 
 With `BungeeManageTotals: true` (the supported release default), totals are owned by the proxy. Set `SendVotesToAllServers: false` when one backend should execute the per-vote reward for the network.
 
@@ -75,7 +75,7 @@ With `BungeeManageTotals: true` (the supported release default), totals are owne
 - Require a dedicated Redis ACL user and non-empty password with only the commands/channels VotingPlugin needs.
 - Do not expose port 6379 to the public Internet or publish credentials in screenshots and logs.
 - `Host: localhost` works only when Redis or a local tunnel/TLS wrapper listener is reachable in the same network namespace as that VotingPlugin instance. For a host service or sibling container in a separate network namespace, use an address that is routable from the VotingPlugin instance instead.
-- VotingPlugin 7.1.1 has no direct Redis SSL/TLS option. Direct Redis TLS is planned for the next release and is currently available only in unreleased 7.1.2-SNAPSHOT builds containing commit `3354cc70` or newer. Until that release, use a trusted private tunnel or a local TLS wrapper that accepts VotingPlugin's local plaintext connection and initiates TLS toward Redis when traffic must cross untrusted networks.
+- In **7.2+**, set `Redis.SSL: true` on each client using a Redis TLS endpoint. Confirm its hostname, port and certificate trust. The default is `false`. In **7.1.1**, use a trusted tunnel or TLS wrapper for untrusted links. See [authentication and encryption](/votingplugin/proxy-communication-security).
 
 ## Testing
 
