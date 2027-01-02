@@ -90,4 +90,4 @@ See [Reward File](/VotingPlugin/Reward-File) and [AdvancedPriority Rewards](/Vot
 
 ## Rejected and queued votes
 
-In **7.2+**, configure `WaitUntilVoteDelayRewards` under the individual [vote site](/votingplugin/service-sites) for early-vote feedback. Keep the ordinary grant in the accepted-vote reward section. Check [offline limits](/votingplugin/offline-vote-limits) if a player has fewer queued rewards than votes. For uncertain command results, inspect [offline recovery](/votingplugin/offline-reward-recovery) before repeating a grant.
+In **7.2+**, configure `WaitUntilVoteDelayRewards` under the individual [vote site](/votingplugin/service-sites) for early-vote feedback. Keep the ordinary grant in the accepted-vote reward section. For locally queued votes, check [offline limits](/votingplugin/offline-vote-limits) if a player has fewer queued rewards than votes. For uncertain command results, inspect [offline recovery](/votingplugin/offline-reward-recovery) before repeating a grant.

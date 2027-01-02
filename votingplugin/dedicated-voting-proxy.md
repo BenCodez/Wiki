@@ -12,7 +12,7 @@ dateCreated: '2026-08-17T00:34:17.762Z'
 
 # Dedicated Voting Proxy
 
-> In **7.2+**, enable `DedicatedVotingProxy` on a central voting proxy after upgrading all participating backends. In 7.2 the proxy lacks this mode and its backend presence tracking.
+> In **7.2+**, enable `DedicatedVotingProxy` on a central voting proxy after upgrading all participating backends. In **7.1.1**, dedicated mode and backend presence tracking are unavailable.
 {.is-warning}
 
 Use this mode when players connect through multiple regional or player-facing proxies, but one separate proxy should receive votes and coordinate VotingPlugin for the entire network.

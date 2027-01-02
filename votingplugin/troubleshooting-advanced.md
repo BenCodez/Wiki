@@ -148,7 +148,7 @@ In **7.2+**, check [HTTP enrollment](/votingplugin/proxy-method-http), [dedicate
 | --- | --- |
 | No commands or listener during MySQL startup | Check the initial connection error and [startup retries](/votingplugin/database-startup-recovery). |
 | Proxy accepted a vote but a backend is missing it | Check [proxy delivery and acknowledgments](/votingplugin/proxy-vote-recovery) before resending. |
-| Totals exceed the number of offline grants | Check [per-site limits](/votingplugin/offline-vote-limits) and whether AnySite ran once for a batch. |
+| Totals exceed the number of offline grants | For locally queued votes, check [per-site limits](/votingplugin/offline-vote-limits) and whether AnySite ran once for a batch. |
 | Empty command, failed reward or partial delivery | Check the reward path and command list for blank entries. Compare logs with actual effects before [reconciling the batch](/votingplugin/offline-reward-recovery). |
 | Cooldown reward logged as attempted | Match the occurrence ID, player and site with downstream logs. An attempt alone cannot confirm delivery. See [cooldown reconciliation](https://github.com/BenCodez/VotingPlugin/blob/7.2/docs/cooldown-reward-reconciliation.md). |
 

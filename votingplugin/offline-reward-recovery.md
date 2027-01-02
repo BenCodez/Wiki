@@ -17,9 +17,9 @@ In **7.2+**, a pending marker can survive a crash or failed storage write. It pr
 Omit the leading slash in the console. Use `VotingPlugin.Admin` or the corresponding `VotingPlugin.Commands.AdminVote.OfflineVoteRecovery` or `VotingPlugin.Commands.AdminVote.NameMCLikeRecovery` permission.
 
 ```text
-/av OfflineVoteRecovery list
-/av OfflineVoteRecovery <uuid|name> status
-/av NameMCLikeRecovery <uuid> status
+av OfflineVoteRecovery list
+av OfflineVoteRecovery <uuid|name> status
+av NameMCLikeRecovery <uuid> status
 ```
 
 Use a UUID if the exact stored name is ambiguous. Compare the pending batch, queued votes and completed stages with logs, economy transactions, inventory records and external command results. A matching queue proves which votes were captured. It does not prove delivery.
@@ -28,7 +28,7 @@ Use a UUID if the exact stored name is ambiguous. Compare the pending batch, que
 
 1. Pause vote intake and reward processing. Let callbacks finish, stop all backends sharing the database and take a consistent backup. Bring up only the recovery server with intake and player access paused.
 2. Run `status` again. The single-use preview expires after five minutes. If the queue changes, inspect it again.
-3. Run `/av OfflineVoteRecovery <uuid|name> <action> [token]`. The same console can omit the token after previewing. Choose the action using the evidence below.
+3. Run `av OfflineVoteRecovery <uuid|name> <action> [token]`. The same console can omit the token after previewing. Choose the action using the evidence below.
 
 | Evidence | Action | Result |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Use a UUID if the exact stored name is ambiguous. Compare the pending batch, que
 
 For example, if status shows 36 pending out of 144 queued and all 36 were delivered, resolving the original prefix leaves 108 later votes. Never clear the entire queue to resolve that batch.
 
-For NameMC use `/av NameMCLikeRecovery <uuid> delivered <token>` or `/av NameMCLikeRecovery <uuid> retry <token>`. The token is mandatory. Leave uncertain deliveries pending.
+For NameMC use `av NameMCLikeRecovery <uuid> delivered <token>` or `av NameMCLikeRecovery <uuid> retry <token>`. The token is mandatory. Leave uncertain deliveries pending.
 
 On shared storage the first mutation request prompts for confirmation without changing data. After verifying other writers are stopped, repeat the identical command from the same console within 30 seconds. Confirmation does not lock other servers. Recheck status before restoring traffic.
 

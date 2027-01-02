@@ -37,8 +37,8 @@ Setting `VoteCommandEnabled: false` unregisters the player root, standalone play
 | `/av votemilestone check <player>` or `/av vm check <player>` | `VotingPlugin.Commands.AdminVote.VoteMilestone.Check` | Evaluate stored totals on standalone servers. Can **grant rewards**. |
 | `/vote togglereminders` | `VotingPlugin.Commands.Vote.ToggleReminders` | Toggle personal [vote reminders](/votingplugin/votereminders). |
 | `/av changebedrockprefix <old> <new>` | `VotingPlugin.Commands.AdminVote.ChangeBedrockPrefix` | [Update Floodgate names](/votingplugin/bedrock-player-support). |
-| `/av OfflineVoteRecovery list` or `/av OfflineVoteRecovery <player> status` | `VotingPlugin.Commands.AdminVote.OfflineVoteRecovery` | Inspect interrupted offline batches from the console. |
-| `/av NameMCLikeRecovery <uuid> status` | `VotingPlugin.Commands.AdminVote.NameMCLikeRecovery` | Inspect an interrupted NameMC reward from the console. |
+| `av OfflineVoteRecovery list` or `av OfflineVoteRecovery <player> status` | `VotingPlugin.Commands.AdminVote.OfflineVoteRecovery` | Inspect interrupted offline batches from the console. |
+| `av NameMCLikeRecovery <uuid> status` | `VotingPlugin.Commands.AdminVote.NameMCLikeRecovery` | Inspect an interrupted NameMC reward from the console. |
 
 See [Offline Reward Recovery](/votingplugin/offline-reward-recovery) before resolving a batch. For date events, use `/av DateVoteMilestone` or `/av DVM` followed by an action below. Each action requires `VotingPlugin.Commands.AdminVote.DateVoteMilestone.<action>` or `VotingPlugin.Admin`.
 
